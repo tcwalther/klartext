@@ -4,6 +4,7 @@
  * weil man dem Gegenüber über die Schulter schaut.
  */
 import { useState } from 'preact/hooks';
+import { allesLoeschen } from '../lib/antworten';
 
 const KEY = 'klartext:feedback:v1';
 
@@ -15,6 +16,14 @@ const FRAGEN: Frage[] = [
 ];
 
 type Eintrag = { zeit: number; antworten: Record<string, string>; text: string };
+
+function lese(): Eintrag[] {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) ?? '[]');
+  } catch {
+    return [];
+  }
+}
 
 function speichere(e: Eintrag) {
   try {
@@ -53,9 +62,19 @@ export default function Feedback() {
           ))}
           {eintrag.text && <li class="pt-1 italic">„{eintrag.text}“</li>}
         </ul>
-        <a href="/" class="mt-6 inline-block rounded-xl bg-white text-[#0b0c0c] font-bold px-5 py-3 no-underline">
-          Zur Startseite
-        </a>
+        {/* Für Tests mit dem eigenen Handy: Spielstand löschen, Rückmeldungen behalten */}
+        <button
+          type="button"
+          class="mt-6 w-full rounded-xl bg-white text-[#0b0c0c] font-bold px-5 py-3.5"
+          onClick={() => {
+            allesLoeschen();
+            location.href = '/';
+          }}
+        >
+          Nächste Person: alles zurücksetzen
+        </button>
+        <p class="mt-2 text-xs opacity-85">Löscht Antworten und Runden auf diesem Gerät. Die Rückmeldungen bleiben.</p>
+        <Alle />
       </div>
     );
   }
@@ -106,5 +125,25 @@ export default function Feedback() {
       </button>
       <p class="text-xs text-muted text-center">Deine Antworten bleiben auf diesem Gerät. Es gibt keinen Server, der sie sammelt.</p>
     </div>
+  );
+}
+
+/** Alle Rückmeldungen, die auf diesem Gerät abgegeben wurden (für den, der die Tests macht). */
+function Alle() {
+  const alle = lese().filter((e) => Object.keys(e.antworten).length > 0).reverse();
+  if (alle.length < 2) return null;
+  const zeit = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+  return (
+    <details class="mt-5 text-left bg-white/15 rounded-xl px-4 py-3 text-[0.9rem]">
+      <summary class="cursor-pointer font-semibold">Alle Rückmeldungen auf diesem Gerät ({alle.length})</summary>
+      <ul class="mt-3 space-y-3">
+        {alle.map((e) => (
+          <li key={e.zeit} class="border-t border-white/25 pt-2">
+            <span class="opacity-80">{zeit.format(e.zeit)}:</span> {FRAGEN.map((f) => e.antworten[f.id] ?? '–').join(' · ')}
+            {e.text && <span class="block italic">„{e.text}“</span>}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

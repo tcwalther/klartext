@@ -80,6 +80,13 @@ test('Feedback: drei Fragen antippen, Danke', async ({ page }) => {
   const gespeichert = await page.evaluate(() => JSON.parse(localStorage.getItem('klartext:feedback:v1') ?? '[]'));
   expect(gespeichert[0].antworten).toEqual({ gefallen: 'Gut', gelernt: 'Ein bisschen', empfehlen: 'Ja' });
   expect(gespeichert[0].text).toBe('Mehr Videos');
+
+  // Nächste Person: Spielstand weg, Rückmeldung bleibt
+  await page.evaluate(() => localStorage.setItem('klartext:antworten:v1', JSON.stringify({ x: { wahl: 'egal', zeit: 1 } })));
+  await page.getByRole('button', { name: /Nächste Person/ }).click();
+  await expect(page).toHaveURL(/\/$/);
+  const danach = await page.evaluate(() => [localStorage.getItem('klartext:antworten:v1'), JSON.parse(localStorage.getItem('klartext:feedback:v1') ?? '[]').length]);
+  expect(danach).toEqual([null, 1]);
 });
 
 test('Hebel-Rechner: Klick auf eine Maßnahme ändert die Summe', async ({ page }) => {
