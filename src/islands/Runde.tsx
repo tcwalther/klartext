@@ -13,7 +13,7 @@ type Option = { id: string; titel: string; buchstabe: string; pro: string | null
 type Props = {
   frage: { id: string; kurzfrage: string; genauUrl: string; bereich: string };
   kapitel: { nr: number; von: number };
-  naechste: { url: string; titel: string } | null;
+  naechste: { url: string; titel: string; runde: boolean } | null;
   optionen: Option[];
   kurzErklaert: { typ: string; html: string }[];
   schaetzen: { frage: string; einheit: string; min: number; max: number; schritt: number; antwort: number; aufloesung: string; quelle: Quelle }[];
@@ -512,7 +512,7 @@ function Auswertung(props: { p: Props; karten: Karte[]; bauch?: string | undefin
       <div class="grid gap-2 mt-2">
         {p.naechste && (
           <a href={p.naechste.url} class="btn btn-primary">
-            Nächste Runde: {p.naechste.titel}
+            {p.naechste.runde ? 'Nächste Runde' : 'Nächste Frage'}: {p.naechste.titel}
           </a>
         )}
         <a href={p.frage.genauUrl} class="btn btn-ghost">

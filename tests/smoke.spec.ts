@@ -52,16 +52,17 @@ test('alle Fragen- und „Genau wissen“-Seiten laden, nichts wird abgeschnitte
   }
 });
 
-test('Durchlauf: unentschieden → tiefer → entscheiden → Mein Bild', async ({ page }) => {
+test('Durchlauf: Runden zuerst, dann unentschieden → tiefer → entscheiden → Mein Bild', async ({ page }) => {
+  // Der Durchlauf beginnt mit den Runden: er leitet direkt zum Kartenstapel weiter
   await page.goto('/gesundheit/fragen/');
-  const frage = await page.locator('h2').first().innerText();
+  await expect(page).toHaveURL(/\/gesundheit\/finanzierung-[a-z-]+\/$/);
+  await expect(page.locator('section.karte')).toBeVisible();
 
+  // Fragen ohne Runde laufen weiter im Durchlauf
+  await page.goto('/gesundheit/fragen/?frage=krankenhaus-standorte');
+  const frage = await page.locator('h2').first().innerText();
   await page.locator('label.wahl', { hasText: 'noch nicht entscheiden' }).click();
   await expect(page.getByRole('heading', { name: /Kurz erklärt|Worum geht’s\?/ })).toBeVisible();
-
-  // Die ersten Fragen sind Runden: der Link führt zum Kartenstapel
-  await page.getByRole('link', { name: /Als Runde spielen/ }).click();
-  await expect(page.locator('section.karte')).toBeVisible();
 
   // Fragen ohne Runde: Ebenen, Quellen und Antwortbox
   await page.goto('/gesundheit/krankenhaus-standorte/#argumente');
@@ -92,7 +93,7 @@ test('Durchlauf: unentschieden → tiefer → entscheiden → Mein Bild', async 
 });
 
 test('Durchlauf: Pfeiltasten wechseln die Auswahl, ohne weiterzuspringen', async ({ page }) => {
-  await page.goto('/gesundheit/fragen/');
+  await page.goto('/gesundheit/fragen/?frage=krankenhaus-standorte');
   const erste = page.getByRole('radio').first();
   const frage = await page.locator('h2').first().innerText();
   await erste.focus();

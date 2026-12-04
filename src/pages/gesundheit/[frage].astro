@@ -47,7 +47,13 @@ if (r) {
       bereich: bereiche.find((b) => b.id === d.bereich)?.data.titel ?? '',
     },
     kapitel: { nr: nr + 1, von: kapitel.length },
-    naechste: naechste ? { url: frageUrl(naechste.id), titel: naechste.data.kurzfrage ?? naechste.data.titel } : null,
+    // Nach der letzten Runde des Kapitels geht es im Fragen-Durchlauf weiter
+    naechste: naechste
+      ? { url: frageUrl(naechste.id), titel: naechste.data.kurzfrage ?? naechste.data.titel, runde: true }
+      : (() => {
+          const f = fragen[fragen.findIndex((x) => x.id === frage.id) + 1];
+          return f ? { url: `/gesundheit/fragen/?frage=${f.id}`, titel: f.data.kurzfrage ?? f.data.titel, runde: !!f.data.runde } : null;
+        })(),
     optionen: d.optionen.map((o, i) => ({ id: o.id, titel: o.titel, buchstabe: buchstabe(i), pro: o.kurz_pro ?? null, contra: o.kurz_contra ?? null })),
     kurzErklaert: (d.kurz_erklaert ?? []).map((a) => ({ typ: a.typ, html: md(a.text) })),
     schaetzen: r.schaetzen.map((s) => ({ ...s, quelle: quelle(s.quelle) })),

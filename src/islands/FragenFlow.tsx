@@ -38,7 +38,13 @@ export default function FragenFlow({ fragen, bereiche }: Props) {
 
   const beantwortet = useMemo(() => fragen.filter((f) => antworten[f.id]).length, [antworten, fragen]);
 
-  if (index === null) return <div class="card p-6 h-80 animate-pulse" aria-busy="true" />;
+  // Fragen mit Runde werden als Kartenstapel gespielt, nicht hier
+  const runde = index !== null && index < fragen.length && fragen[index]!.runde;
+  useEffect(() => {
+    if (runde) location.replace(fragen[index!]!.url);
+  }, [runde, index]);
+
+  if (index === null || runde) return <div class="card p-6 h-80 animate-pulse" aria-busy="true" />;
 
   // Abschluss
   if (index >= fragen.length) {
