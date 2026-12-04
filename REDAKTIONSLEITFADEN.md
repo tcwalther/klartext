@@ -157,7 +157,7 @@ quellen:
 
 Das vollständige Schema steht in `src/content.config.ts`.
 
-## Spielkarten (Runden)
+## 9. Spielkarten (Runden)
 
 Eine Runde zeigt nur eine Auswahl. Diese Auswahl darf nicht kippen, auch wenn jede einzelne Karte stimmt.
 
