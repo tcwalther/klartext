@@ -156,3 +156,13 @@ quellen:
 ```
 
 Das vollständige Schema steht in `src/content.config.ts`.
+
+## Spielkarten (Runden)
+
+Eine Runde zeigt nur eine Auswahl. Diese Auswahl darf nicht kippen, auch wenn jede einzelne Karte stimmt.
+
+- **Ausgewogen auswählen.** Bei „Stimmt das?“ stützen gleich viele Karten die eine wie die andere Seite der Frage. Mindestens eine Karte zeigt, warum die naheliegende Lösung schwieriger ist, als sie klingt (Übergang, Recht, Nebenwirkungen, Größenordnung).
+- **Gleich viele richtige und falsche Aussagen,** damit man nicht raten kann.
+- **Prüffrage:** Wer die Runde spielt und vorher keine Meinung hatte, darf am Ende nicht nur bei einer Antwort landen können. Lesen eine Testerin oder ein Tester aus der Runde eine Empfehlung heraus, wird die Auswahl überarbeitet.
+- **Interessenquellen nennen.** Stammt eine Zahl von einem Verband, steht das in der Erklärung („laut einem Institut der Privatversicherer“).
+- **Kurz:** Aussage höchstens 140 Zeichen, Erklärung höchstens 220, ein Gedanke pro Karte.

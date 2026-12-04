@@ -558,20 +558,22 @@ runde:
       antwort: 6450
       aufloesung: Ab 6.450 € im Monat (2026). Beamte und Selbstständige dürfen unabhängig vom Einkommen wählen.
       quelle: bundesregierung-rechengroessen-2026
+  # Ausgewogen: je zwei Karten, die für eine Versicherung für alle sprechen,
+  # und zwei, die zeigen, warum der Umbau nicht so einfach ist.
   stimmt_das:
     - aussage: Wer privat versichert ist, kann jederzeit zurück in die gesetzliche Kasse.
       stimmt: false
       erklaerung: Zurück kommt nur, wer wieder versicherungspflichtig wird. Ab 55 Jahren ist auch das praktisch ausgeschlossen.
       quelle: iaq-wechsel-gkv-pkv
+    - aussage: Privatversicherte bringen Arztpraxen und Kliniken zusätzliches Geld.
+      stimmt: true
+      erklaerung: Für sie gelten höhere Gebühren. Laut einem Institut der Privatversicherer sind das rund 15 Mrd. € im Jahr. Ohne PKV fiele das weg oder müsste ersetzt werden.
+      quelle: pkv-mehrumsatz-2026
     - aussage: In der gesetzlichen Kasse zahlen Kranke und Gesunde mit gleichem Einkommen gleich viel.
       stimmt: true
       erklaerung: Der Beitrag hängt nur vom Einkommen ab. Privat zählen Tarif und Gesundheitszustand beim Eintritt.
       quelle: bertelsmann-iges-2020
-    - aussage: Auch andere Länder lassen Gutverdienende aus der gesetzlichen Versicherung aussteigen.
+    - aussage: Eine Versicherung für alle würde den Beitragssatz um mehrere Prozentpunkte senken.
       stimmt: false
-      erklaerung: Unter den Vergleichsländern gibt nur Deutschland diese Wahl. Die anderen versichern alle in einem System, finanzieren es aber sehr unterschiedlich.
-      quelle: observatory-nl-2024
-    - aussage: Wer sehr gut verdient, zahlt in der gesetzlichen Kasse nicht auf sein ganzes Gehalt Beiträge.
-      stimmt: true
-      erklaerung: Oberhalb von rund 5.800 € im Monat ist jeder weitere Euro beitragsfrei. Wer viel verdient, zahlt deshalb einen kleineren Anteil.
-      quelle: bundesregierung-rechengroessen-2026
+      erklaerung: Eine Modellrechnung kommt auf 0,2 bis 0,6 Punkte. Bekommen Praxen die wegfallenden Privathonorare ersetzt, bleibt noch weniger.
+      quelle: bertelsmann-iges-2020
