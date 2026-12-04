@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const seiten = ['/', '/gesundheit/', '/gesundheit/fragen/', '/mein-bild/', '/methodik/', '/quellen/'];
+const seiten = ['/', '/gesundheit/', '/gesundheit/fragen/', '/mein-bild/', '/methodik/', '/quellen/', '/feedback/'];
 
 for (const pfad of seiten) {
   test(`${pfad} lädt ohne Fehler und ohne horizontales Scrollen`, async ({ page }) => {
@@ -52,58 +52,34 @@ test('alle Fragen- und „Genau wissen“-Seiten laden, nichts wird abgeschnitte
   }
 });
 
-test('Durchlauf: Runden zuerst, dann unentschieden → tiefer → entscheiden → Mein Bild', async ({ page }) => {
-  // Der Durchlauf beginnt mit den Runden: er leitet direkt zum Kartenstapel weiter
+test('Durchlauf: führt zur ersten offenen Runde, am Ende zum Feedback', async ({ page }) => {
   await page.goto('/gesundheit/fragen/');
   await expect(page).toHaveURL(/\/gesundheit\/finanzierung-[a-z-]+\/$/);
   await expect(page.locator('section.karte')).toBeVisible();
 
-  // Fragen ohne Runde laufen weiter im Durchlauf
-  await page.goto('/gesundheit/fragen/?frage=krankenhaus-standorte');
-  const frage = await page.locator('h2').first().innerText();
-  await page.locator('label.wahl', { hasText: 'noch nicht entscheiden' }).click();
-  await expect(page.getByRole('heading', { name: /Kurz erklärt|Worum geht’s\?/ })).toBeVisible();
-
-  // Fragen ohne Runde: Ebenen, Quellen und Antwortbox
-  await page.goto('/gesundheit/krankenhaus-standorte/#argumente');
-  await expect(page.locator('#argumente')).toHaveAttribute('open', '');
-
-  // Quelle anklicken öffnet die Quellen-Ebene
-  const ref = page.locator('#argumente .src-ref, #worum-gehts .src-ref').first();
-  if (await ref.count()) {
-    await ref.click();
-    await expect(page.locator('#quellen')).toHaveAttribute('open', '');
-  }
-
-  // Entscheiden: erste echte Option in der oberen Antwortbox
-  const box = page.getByRole('region', { name: 'Deine Einschätzung' }).first();
-  const option = box.getByRole('radio').first();
-  await box.locator('label.wahl').first().click();
-  await expect(option).toBeChecked();
-  // Zurücksetzen hebt die Auswahl wieder auf
-  await box.getByRole('button', { name: 'Antwort zurücksetzen' }).click();
-  await expect(option).not.toBeChecked();
-  await box.locator('label.wahl').first().click();
-  await expect(option).toBeChecked();
-
-  await page.goto('/mein-bild/');
-  await expect(page.getByText('mit Position')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Deine Antworten' })).toBeVisible();
-  expect(frage.length).toBeGreaterThan(0);
+  // Alle Runden beantwortet: Der Durchlauf zeigt das Ende mit Feedback-Link
+  await page.evaluate(() => {
+    const ids = ['finanzierung-versicherungssystem', 'finanzierung-kostenanstieg', 'finanzierung-kassenvielfalt'];
+    localStorage.setItem('klartext:antworten:v1', JSON.stringify(Object.fromEntries(ids.map((id) => [id, { wahl: 'egal', zeit: 1 }]))));
+  });
+  await page.goto('/gesundheit/fragen/');
+  await page.getByRole('link', { name: /Feedback/ }).click();
+  await expect(page).toHaveURL(/\/feedback\/$/);
 });
 
-test('Durchlauf: Pfeiltasten wechseln die Auswahl, ohne weiterzuspringen', async ({ page }) => {
-  await page.goto('/gesundheit/fragen/?frage=krankenhaus-standorte');
-  const erste = page.getByRole('radio').first();
-  const frage = await page.locator('h2').first().innerText();
-  await erste.focus();
-  await page.keyboard.press('ArrowDown');
-  await expect(page.getByRole('radio').nth(1)).toBeChecked();
-  await page.waitForTimeout(400);
-  expect(await page.locator('h2').first().innerText()).toBe(frage);
-  // Ein Klick dagegen geht zur nächsten Frage
-  await page.locator('label.wahl').nth(2).click();
-  await expect(page.locator('h2').first()).not.toHaveText(frage);
+test('Feedback: drei Fragen antippen, Danke', async ({ page }) => {
+  await page.goto('/feedback/');
+  const fertig = page.getByRole('button', { name: /Fertig|Erst die drei/ });
+  await expect(fertig).toBeDisabled();
+  await page.getByRole('group', { name: 'Wie hat es dir gefallen?' }).getByRole('button', { name: 'Gut', exact: true }).click();
+  await page.getByRole('group', { name: 'Hast du etwas gelernt?' }).getByRole('button', { name: /Ein bisschen/ }).click();
+  await page.getByRole('group', { name: 'Würdest du es weiterempfehlen?' }).getByRole('button', { name: /^Ja$/ }).click();
+  await page.locator('textarea').fill('Mehr Videos');
+  await fertig.click();
+  await expect(page.getByRole('heading', { name: 'Danke!' })).toBeVisible();
+  const gespeichert = await page.evaluate(() => JSON.parse(localStorage.getItem('klartext:feedback:v1') ?? '[]'));
+  expect(gespeichert[0].antworten).toEqual({ gefallen: 'Gut', gelernt: 'Ein bisschen', empfehlen: 'Ja' });
+  expect(gespeichert[0].text).toBe('Mehr Videos');
 });
 
 test('Hebel-Rechner: Klick auf eine Maßnahme ändert die Summe', async ({ page }) => {

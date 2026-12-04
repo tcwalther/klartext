@@ -30,10 +30,15 @@ export async function getBereiche() {
 }
 
 /** Alle Fragen in Anzeige-Reihenfolge: nach Bereich, dann nach `reihenfolge`. */
+/** Solange true, erscheinen nur Fragen mit Runde. */
+export const NUR_RUNDEN = true;
+
 export async function getFragen() {
   const bereiche = await getBereiche();
   const order = new Map(bereiche.map((b, i) => [b.id, i]));
-  const fragen = await getCollection('fragen');
+  // Demo-Phase: nur Fragen mit spielbarer Runde sind sichtbar. Die übrigen bleiben im Repo,
+  // werden aber nicht gebaut oder verlinkt, bis sie auch eine Runde haben.
+  const fragen = (await getCollection('fragen')).filter((f) => !NUR_RUNDEN || f.data.runde);
   return fragen.sort(
     (a, b) => (order.get(a.data.bereich) ?? 99) - (order.get(b.data.bereich) ?? 99) || a.data.reihenfolge - b.data.reihenfolge,
   );

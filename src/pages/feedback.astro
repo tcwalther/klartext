@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Feedback from '../islands/Feedback.tsx';
+---
+
+<Layout title="Feedback" description="Wie fandest du Klartext? Drei schnelle Fragen.">
+  <div class="mx-auto max-w-md px-3 sm:px-4 pt-5 pb-10">
+    <p class="text-xs font-bold uppercase tracking-[0.1em] text-muted">Das war’s fürs Erste</p>
+    <h1 class="mt-2 text-[1.8rem] font-bold leading-tight tracking-tight">Mehr gibt es noch nicht.</h1>
+    <p class="mt-2 text-muted">Klartext ist eine Baustelle. Sag uns mit drei Klicks, wie du es fandest.</p>
+    <div class="mt-5">
+      <Feedback client:load />
+    </div>
+  </div>
+</Layout>

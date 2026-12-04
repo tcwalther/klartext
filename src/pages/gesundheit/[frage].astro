@@ -47,12 +47,14 @@ if (r) {
       bereich: bereiche.find((b) => b.id === d.bereich)?.data.titel ?? '',
     },
     kapitel: { nr: nr + 1, von: kapitel.length },
-    // Nach der letzten Runde des Kapitels geht es im Fragen-Durchlauf weiter
+    // Nach der letzten Runde: weiter im Durchlauf, oder (solange es nur Runden gibt) zum Feedback
     naechste: naechste
-      ? { url: frageUrl(naechste.id), titel: naechste.data.kurzfrage ?? naechste.data.titel, runde: true }
+      ? { url: frageUrl(naechste.id), label: 'Nächste Runde', titel: naechste.data.kurzfrage ?? naechste.data.titel }
       : (() => {
           const f = fragen[fragen.findIndex((x) => x.id === frage.id) + 1];
-          return f ? { url: `/gesundheit/fragen/?frage=${f.id}`, titel: f.data.kurzfrage ?? f.data.titel, runde: !!f.data.runde } : null;
+          return f
+            ? { url: `/gesundheit/fragen/?frage=${f.id}`, label: 'Nächste Frage', titel: f.data.kurzfrage ?? f.data.titel }
+            : { url: '/feedback/', label: 'Das war’s fürs Erste', titel: 'Wie fandest du es?' };
         })(),
     optionen: d.optionen.map((o, i) => ({ id: o.id, titel: o.titel, buchstabe: buchstabe(i), pro: o.kurz_pro ?? null, contra: o.kurz_contra ?? null })),
     kurzErklaert: (d.kurz_erklaert ?? []).map((a) => ({ typ: a.typ, html: md(a.text) })),

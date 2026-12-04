@@ -23,7 +23,7 @@ export default function FragenFlow({ fragen, bereiche }: Props) {
     const byFrage = fragen.findIndex((f) => f.id === p.get('frage'));
     const byBereich = fragen.findIndex((f) => f.bereich === p.get('bereich'));
     const offen = fragen.findIndex((f) => !antworten[f.id]);
-    setIndex(byFrage >= 0 ? byFrage : byBereich >= 0 ? byBereich : offen >= 0 ? offen : 0);
+    setIndex(byFrage >= 0 ? byFrage : byBereich >= 0 ? byBereich : offen >= 0 ? offen : fragen.length);
   }, [geladen]);
 
   const gehe = (i: number) => {
@@ -60,8 +60,11 @@ export default function FragenFlow({ fragen, bereiche }: Props) {
           {offen.length > 0 && <>; bei {offen.length} bist du noch unentschieden. Gerade dort lohnt es sich, tiefer einzusteigen</>}.
         </p>
         <div class="mt-6 flex flex-wrap gap-2">
-          <a href="/mein-bild/" class="btn btn-primary">
-            Mein Bild ansehen →
+          <a href="/feedback/" class="btn btn-primary">
+            Kurzes Feedback geben →
+          </a>
+          <a href="/mein-bild/" class="btn btn-ghost">
+            Mein Bild ansehen
           </a>
           {ohne.length > 0 && (
             <button type="button" class="btn btn-ghost" onClick={() => gehe(fragen.indexOf(ohne[0]!))}>
