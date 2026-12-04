@@ -119,18 +119,22 @@ export default function Runde(p: Props) {
     return () => window.removeEventListener('keydown', taste);
   }, []);
 
-  // Wischen
-  const startX = useRef<number | null>(null);
+  // Wischen: nur echte, deutlich waagerechte Wischgesten mit dem Finger, nie auf Bedienelementen oder dem Video
+  const start = useRef<{ x: number; y: number } | null>(null);
   const onPointerDown = (e: PointerEvent) => {
-    if ((e.target as HTMLElement).closest('input, button, a, video')) return;
-    startX.current = e.clientX;
+    start.current = null;
+    if (e.pointerType === 'mouse') return;
+    if ((e.target as HTMLElement).closest('input, button, a, video, [data-kein-wischen]')) return;
+    start.current = { x: e.clientX, y: e.clientY };
   };
   const onPointerUp = (e: PointerEvent) => {
-    if (startX.current === null) return;
-    const dx = e.clientX - startX.current;
-    startX.current = null;
-    if (dx < -60) weiter();
-    if (dx > 60) zurueck();
+    if (!start.current) return;
+    const dx = e.clientX - start.current.x;
+    const dy = e.clientY - start.current.y;
+    start.current = null;
+    if (Math.abs(dx) < 80 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+    if (dx < 0) weiter();
+    else zurueck();
   };
 
   if (!geladen) return <div class="mx-auto max-w-md px-4 py-6"><div class="h-[70dvh] rounded-[20px] bg-surface-2 animate-pulse" /></div>;
@@ -163,6 +167,7 @@ export default function Runde(p: Props) {
         aria-label={`Karte ${index + 1} von ${karten.length}: ${KICKER[karte.art]}`}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
+        onPointerCancel={() => (start.current = null)}
       >
         <div ref={ueberschriftRef} tabIndex={-1} class="text-xs font-bold uppercase tracking-[0.1em] opacity-85 mb-3 outline-none">
           {KICKER[karte.art]}
@@ -361,13 +366,36 @@ function StimmtDas({ s, ergebnis, onAntwort }: { s: Props['stimmtDas'][number]; 
 }
 
 function Video({ v }: { v: Props['schnipsel'][number] }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [gestartet, setGestartet] = useState(false);
+  const abspielen = () => {
+    const el = ref.current;
+    if (!el) return;
+    setGestartet(true);
+    el.play().catch(() => {});
+  };
   return (
     <div class="flex flex-col gap-4 flex-1">
       <Gross>{v.titel}</Gross>
-      <div class="rounded-xl overflow-hidden bg-black mt-auto">
-        <video controls playsInline preload="metadata" class="w-full aspect-video" src={v.datei}>
+      {/* Der ganze Videobereich ist vom Wischen ausgenommen */}
+      <div data-kein-wischen class="relative rounded-xl overflow-hidden bg-black mt-auto">
+        <video ref={ref} controls={gestartet} playsInline preload="metadata" class="w-full aspect-video block" src={v.datei}>
           {v.untertitel && <track kind="subtitles" srcLang="de" label="Deutsch" src={v.untertitel} default />}
         </video>
+        {!gestartet && (
+          <button
+            type="button"
+            onClick={abspielen}
+            class="absolute inset-0 flex items-center justify-center bg-black/25"
+            aria-label={`Video abspielen: ${v.titel}`}
+          >
+            <span class="flex items-center justify-center w-20 h-20 rounded-full bg-white text-black shadow-lg">
+              <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" style={{ marginLeft: '4px' }}>
+                <path d="M7 4.5v15l13-7.5z" fill="currentColor" />
+              </svg>
+            </span>
+          </button>
+        )}
       </div>
       <p class="text-xs opacity-80">
         Ausschnitt aus{' '}
