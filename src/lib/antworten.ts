@@ -12,6 +12,7 @@ export type Tiefen = Record<string, number>;
 
 const KEY_A = 'klartext:antworten:v1';
 const KEY_T = 'klartext:tiefe:v1';
+const KEY_R = 'klartext:runden:v1';
 const EVENT = 'klartext:change';
 
 function read<T>(key: string): T {
@@ -34,6 +35,22 @@ function write(key: string, value: unknown) {
 export const leseAntworten = () => read<Antworten>(KEY_A);
 export const leseTiefen = () => read<Tiefen>(KEY_T);
 
+/** Spielstand einer Runde: Bauchgefühl vorher und Ergebnisse der Rate-Karten (richtig/falsch). */
+export type RundenStand = { bauch?: string; ergebnisse: Record<string, boolean>; fertig?: boolean };
+export type Runden = Record<string, RundenStand>;
+export const leseRunden = () => read<Runden>(KEY_R);
+export function speichereRunde(frageId: string, aenderung: Partial<RundenStand>) {
+  const alle = leseRunden();
+  const alt = alle[frageId] ?? { ergebnisse: {} };
+  alle[frageId] = { ...alt, ...aenderung, ergebnisse: { ...alt.ergebnisse, ...(aenderung.ergebnisse ?? {}) } };
+  write(KEY_R, alle);
+}
+export function rundeNeuStarten(frageId: string) {
+  const alle = leseRunden();
+  delete alle[frageId];
+  write(KEY_R, alle);
+}
+
 export function setzeAntwort(frageId: string, wahl: Wahl | null) {
   const a = leseAntworten();
   if (wahl === null) delete a[frageId];
@@ -52,6 +69,7 @@ export function allesLoeschen() {
   try {
     localStorage.removeItem(KEY_A);
     localStorage.removeItem(KEY_T);
+    localStorage.removeItem(KEY_R);
   } catch {
     /* ignorieren */
   }
@@ -60,13 +78,14 @@ export function allesLoeschen() {
 
 /** Preact-Hook: aktueller Stand, aktualisiert sich bei Änderungen (auch aus anderen Tabs). */
 export function useAntworten() {
-  const [state, setState] = useState<{ antworten: Antworten; tiefen: Tiefen; geladen: boolean }>({
+  const [state, setState] = useState<{ antworten: Antworten; tiefen: Tiefen; runden: Runden; geladen: boolean }>({
     antworten: {},
     tiefen: {},
+    runden: {},
     geladen: false,
   });
   useEffect(() => {
-    const sync = () => setState({ antworten: leseAntworten(), tiefen: leseTiefen(), geladen: true });
+    const sync = () => setState({ antworten: leseAntworten(), tiefen: leseTiefen(), runden: leseRunden(), geladen: true });
     sync();
     window.addEventListener(EVENT, sync);
     window.addEventListener('storage', sync);

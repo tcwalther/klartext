@@ -41,6 +41,14 @@
   --warn-soft: #fff4d4;
   --warn-ink: #5c4300;
   --focus: #0b0c0c;
+  /* Spielebene: fünf kräftige Töne, immer gemeinsam (keine Einzelfarbe = keine Partei) */
+  --spiel-1: #4338ca; /* Indigo: Bauchgefühl, Entscheidung */
+  --spiel-2: #facc15; /* Gelb (dunkle Schrift): Schätzen */
+  --spiel-3: #0369a1; /* Blau: Stimmt das? */
+  --spiel-4: #a21caf; /* Magenta: Wer fordert das? */
+  --spiel-5: #c2410c; /* Orange: Lücke schließen */
+  --richtig: #15803d;
+  --falsch: #b91c1c;
   color-scheme: light;
 }
 
@@ -113,6 +121,13 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-spiel-1: var(--spiel-1);
+  --color-spiel-2: var(--spiel-2);
+  --color-spiel-3: var(--spiel-3);
+  --color-spiel-4: var(--spiel-4);
+  --color-spiel-5: var(--spiel-5);
+  --color-richtig: var(--richtig);
+  --color-falsch: var(--falsch);
 }
 
 /* Grundregeln in der base-Ebene, damit Komponenten und Utilities sie überschreiben */
@@ -486,4 +501,62 @@ details.ebene[open] .chev {
     transition: none;
   }
 }
+}
+
+/* Spielkarten */
+@layer components {
+  .karte {
+    animation: karte-rein 0.22s ease-out;
+  }
+  @keyframes karte-rein {
+    from {
+      opacity: 0;
+      transform: translateX(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .karte {
+      animation: none;
+    }
+  }
+  /* Schieberegler zum Schätzen: großer Griff, gut mit dem Daumen zu treffen */
+  .schieber {
+    appearance: none;
+    height: 2.75rem;
+    background: transparent;
+    cursor: pointer;
+  }
+  .schieber::-webkit-slider-runnable-track {
+    height: 0.6rem;
+    border-radius: 999px;
+    background: rgb(11 12 12 / 0.25);
+  }
+  .schieber::-moz-range-track {
+    height: 0.6rem;
+    border-radius: 999px;
+    background: rgb(11 12 12 / 0.25);
+  }
+  .schieber::-webkit-slider-thumb {
+    appearance: none;
+    width: 2rem;
+    height: 2rem;
+    margin-top: -0.7rem;
+    border-radius: 50%;
+    background: #0b0c0c;
+    border: 3px solid #fff;
+  }
+  .schieber::-moz-range-thumb {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #0b0c0c;
+    border: 3px solid #fff;
+  }
+  .schieber:disabled {
+    opacity: 0.6;
+  }
 }

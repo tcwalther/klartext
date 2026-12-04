@@ -12,8 +12,9 @@ interface Props {
   titel: string;
   frageId: string;
   open?: boolean;
+  flach?: boolean;
 }
-const { kompakt, n, id, titel, frageId, open = false } = Astro.props;
+const { kompakt, n, id, titel, frageId, open = false, flach = false } = Astro.props;
 ---
 
 {
@@ -30,7 +31,7 @@ const { kompakt, n, id, titel, frageId, open = false } = Astro.props;
       </div>
     </details>
   ) : (
-    <Ebene n={n} id={id} titel={titel} frageId={frageId} open={open}>
+    <Ebene n={n} id={id} titel={titel} frageId={frageId} open={open} flach={flach}>
       <slot />
     </Ebene>
   )

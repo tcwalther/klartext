@@ -1,0 +1,527 @@
+/**
+ * Eine spielbare Runde: Kartenstapel wie Instagram-Stories.
+ * Bauchgefühl → Schätzen → Stimmt das? → Video → Wer fordert das? → Lücke schließen → Entscheidung → Auswertung.
+ * Alles bleibt im Browser (src/lib/antworten.ts).
+ */
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { ComponentChildren } from 'preact';
+import { rundeNeuStarten, setzeAntwort, speichereRunde, useAntworten } from '../lib/antworten';
+import { PARTEIEN } from '../lib/parteien';
+
+type Quelle = { titel: string; herausgeber: string; jahr: number; url: string | null } | null;
+type Option = { id: string; titel: string; buchstabe: string; pro: string | null; contra: string | null };
+type Props = {
+  frage: { id: string; kurzfrage: string; genauUrl: string; bereich: string };
+  kapitel: { nr: number; von: number };
+  naechste: { url: string; titel: string } | null;
+  optionen: Option[];
+  kurzErklaert: { typ: string; html: string }[];
+  schaetzen: { frage: string; einheit: string; min: number; max: number; schritt: number; antwort: number; aufloesung: string; quelle: Quelle }[];
+  stimmtDas: { aussage: string; stimmt: boolean; erklaerung: string; quelle: Quelle }[];
+  schnipsel: { datei: string; untertitel: string | null; titel: string; absender: string; original_url: string; original_titel: string }[];
+  zitate: { partei: string; option: string; optionTitel: string; beleg: string; seite: string; programm: string; url: string | null }[];
+  ohneAussage: string[];
+  luecke: { ziel: number; einheit: string; massnahmen: { id: string; titel: string; wirkung: number; wer: string; buchstabe: string | null }[] } | null;
+};
+
+type Karte =
+  | { art: 'bauch'; id: string }
+  | { art: 'schaetzen'; id: string; i: number }
+  | { art: 'stimmt'; id: string; i: number }
+  | { art: 'video'; id: string; i: number }
+  | { art: 'zitat'; id: string; i: number }
+  | { art: 'luecke'; id: string }
+  | { art: 'entscheidung'; id: string }
+  | { art: 'auswertung'; id: string };
+
+const fmt = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
+const FARBE: Record<Karte['art'], { bg: string; fg: string }> = {
+  bauch: { bg: 'var(--spiel-1)', fg: '#fff' },
+  schaetzen: { bg: 'var(--spiel-2)', fg: '#0b0c0c' },
+  stimmt: { bg: 'var(--spiel-3)', fg: '#fff' },
+  video: { bg: '#0b0c0c', fg: '#fff' },
+  zitat: { bg: 'var(--spiel-4)', fg: '#fff' },
+  luecke: { bg: 'var(--spiel-5)', fg: '#fff' },
+  entscheidung: { bg: 'var(--spiel-1)', fg: '#fff' },
+  auswertung: { bg: 'var(--surface)', fg: 'var(--ink)' },
+};
+const KICKER: Record<Karte['art'], string> = {
+  bauch: 'Dein Bauchgefühl',
+  schaetzen: 'Schätz mal',
+  stimmt: 'Stimmt das?',
+  video: 'Kurz erklärt',
+  zitat: 'Wer fordert das?',
+  luecke: 'Schließ die Lücke',
+  entscheidung: 'Und jetzt?',
+  auswertung: 'Geschafft',
+};
+
+export default function Runde(p: Props) {
+  const { antworten, runden, geladen } = useAntworten();
+  const stand = runden[p.frage.id] ?? { ergebnisse: {} };
+  const ergebnisse = stand.ergebnisse;
+  const entscheidung = antworten[p.frage.id]?.wahl;
+
+  // Kartenfolge: Abwechslung zwischen Raten und Erklären, am Ende Entscheidung und Auswertung
+  const karten = useMemo<Karte[]>(() => {
+    const k: Karte[] = [{ art: 'bauch', id: 'bauch' }];
+    const s = p.schaetzen.map((_, i) => ({ art: 'schaetzen' as const, id: `schaetzen-${i}`, i }));
+    const st = p.stimmtDas.map((_, i) => ({ art: 'stimmt' as const, id: `stimmt-${i}`, i }));
+    const v = p.schnipsel.map((_, i) => ({ art: 'video' as const, id: `video-${i}`, i }));
+    const z = p.zitate.map((_, i) => ({ art: 'zitat' as const, id: `zitat-${i}`, i }));
+    if (s[0]) k.push(s[0]);
+    k.push(...st.slice(0, 2));
+    k.push(...s.slice(1));
+    k.push(...v);
+    k.push(...z);
+    k.push(...st.slice(2));
+    if (p.luecke) k.push({ art: 'luecke', id: 'luecke' });
+    k.push({ art: 'entscheidung', id: 'entscheidung' }, { art: 'auswertung', id: 'auswertung' });
+    return k;
+  }, [p]);
+
+  const [index, setIndex] = useState(0);
+  const karte = karten[index]!;
+  const farbe = FARBE[karte.art];
+
+  // Muss die Karte erst beantwortet werden, bevor es weitergeht?
+  const erledigt = (k: Karte) => {
+    if (k.art === 'bauch') return !!stand.bauch;
+    if (k.art === 'schaetzen' || k.art === 'stimmt' || k.art === 'zitat') return k.id in ergebnisse;
+    if (k.art === 'entscheidung') return !!entscheidung;
+    return true;
+  };
+  const kannWeiter = erledigt(karte) && index < karten.length - 1;
+
+  const ueberschriftRef = useRef<HTMLDivElement>(null);
+  const gehe = (i: number) => {
+    if (i < 0 || i >= karten.length) return;
+    setIndex(i);
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0 });
+      ueberschriftRef.current?.focus({ preventScroll: true });
+    });
+  };
+  const weiter = () => kannWeiter && gehe(index + 1);
+  const zurueck = () => gehe(index - 1);
+
+  // Tastatur ← → (über eine Ref, damit schnelle Tastendrücke nie einen veralteten Stand sehen)
+  const nav = useRef({ weiter, zurueck });
+  nav.current = { weiter, zurueck };
+  useEffect(() => {
+    const taste = (e: KeyboardEvent) => {
+      const ziel = e.target as HTMLElement;
+      if (ziel.closest('input, textarea, video')) return;
+      if (e.key === 'ArrowRight') nav.current.weiter();
+      if (e.key === 'ArrowLeft') nav.current.zurueck();
+    };
+    window.addEventListener('keydown', taste);
+    return () => window.removeEventListener('keydown', taste);
+  }, []);
+
+  // Wischen
+  const startX = useRef<number | null>(null);
+  const onPointerDown = (e: PointerEvent) => {
+    if ((e.target as HTMLElement).closest('input, button, a, video')) return;
+    startX.current = e.clientX;
+  };
+  const onPointerUp = (e: PointerEvent) => {
+    if (startX.current === null) return;
+    const dx = e.clientX - startX.current;
+    startX.current = null;
+    if (dx < -60) weiter();
+    if (dx > 60) zurueck();
+  };
+
+  if (!geladen) return <div class="mx-auto max-w-md px-4 py-6"><div class="h-[70dvh] rounded-[20px] bg-surface-2 animate-pulse" /></div>;
+
+  const ergebnis = (id: string, richtig: boolean) => speichereRunde(p.frage.id, { ergebnisse: { [id]: richtig } });
+
+  return (
+    <div class="mx-auto max-w-md px-3 sm:px-4 pt-3 pb-4 flex flex-col min-h-[calc(100dvh-3.5rem)]">
+      {/* Kopf: Kapitel und Fortschritt */}
+      <div class="flex items-center justify-between text-xs font-semibold mb-2 gap-3">
+        <span class="truncate">
+          {p.frage.bereich} · Runde {p.kapitel.nr} von {p.kapitel.von}
+        </span>
+        <a href={p.frage.genauUrl} class="shrink-0 text-muted underline underline-offset-2">
+          Alles lesen
+        </a>
+      </div>
+      <div class="flex gap-1 mb-3" aria-hidden="true">
+        {karten.map((k, i) => (
+          <span key={k.id} class="h-1.5 flex-1 rounded-full" style={{ background: i <= index ? 'var(--ink)' : 'var(--line)' }} />
+        ))}
+      </div>
+
+      {/* Die Karte */}
+      <section
+        key={karte.id}
+        class="karte flex-1 rounded-[20px] p-5 sm:p-6 flex flex-col"
+        style={{ background: farbe.bg, color: farbe.fg, border: karte.art === 'auswertung' ? '1px solid var(--line)' : 'none' }}
+        aria-roledescription="Karte"
+        aria-label={`Karte ${index + 1} von ${karten.length}: ${KICKER[karte.art]}`}
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+      >
+        <div ref={ueberschriftRef} tabIndex={-1} class="text-xs font-bold uppercase tracking-[0.1em] opacity-85 mb-3 outline-none">
+          {KICKER[karte.art]}
+        </div>
+        {karte.art === 'bauch' && (
+          <AntwortKarte
+            frage={p.frage.kurzfrage}
+            hinweis="Antworte spontan. Am Ende fragen wir noch einmal."
+            optionen={p.optionen}
+            gewaehlt={stand.bauch}
+            mitWeissNicht
+            onWahl={(id) => {
+              speichereRunde(p.frage.id, { bauch: id });
+              setTimeout(() => gehe(index + 1), 250);
+            }}
+          />
+        )}
+        {karte.art === 'schaetzen' && (
+          <Schaetzen s={p.schaetzen[karte.i]!} geloest={ergebnisse[karte.id]} onLoesen={(richtig) => ergebnis(karte.id, richtig)} />
+        )}
+        {karte.art === 'stimmt' && (
+          <StimmtDas s={p.stimmtDas[karte.i]!} ergebnis={ergebnisse[karte.id]} onAntwort={(richtig) => ergebnis(karte.id, richtig)} />
+        )}
+        {karte.art === 'video' && <Video v={p.schnipsel[karte.i]!} />}
+        {karte.art === 'zitat' && (
+          <Zitat z={p.zitate[karte.i]!} ohneAussage={p.ohneAussage} ergebnis={ergebnisse[karte.id]} onAntwort={(richtig) => ergebnis(karte.id, richtig)} />
+        )}
+        {karte.art === 'luecke' && p.luecke && <Luecke l={p.luecke} />}
+        {karte.art === 'entscheidung' && (
+          <AntwortKarte
+            frage={p.frage.kurzfrage}
+            hinweis="Nach allem, was du gesehen hast: Wie siehst du es jetzt?"
+            optionen={p.optionen}
+            gewaehlt={entscheidung}
+            onWahl={(id) => {
+              setzeAntwort(p.frage.id, id);
+              speichereRunde(p.frage.id, { fertig: true });
+              setTimeout(() => gehe(index + 1), 250);
+            }}
+          />
+        )}
+        {karte.art === 'auswertung' && (
+          <Auswertung p={p} karten={karten} bauch={stand.bauch} entscheidung={entscheidung} ergebnisse={ergebnisse} onNeu={() => { rundeNeuStarten(p.frage.id); setzeAntwort(p.frage.id, null); gehe(0); }} />
+        )}
+      </section>
+
+      {/* Navigation */}
+      {karte.art !== 'auswertung' && (
+        <div class="mt-3 grid grid-cols-[auto_1fr] gap-2">
+          <button type="button" class="btn btn-ghost px-4 disabled:opacity-30" onClick={zurueck} disabled={index === 0} aria-label="Vorige Karte">
+            ←
+          </button>
+          <button type="button" class="btn btn-primary disabled:opacity-40" onClick={weiter} disabled={!kannWeiter}>
+            {erledigt(karte) ? 'Weiter →' : 'Erst antworten'}
+          </button>
+        </div>
+      )}
+      <p class="sr-only" aria-live="polite">
+        Karte {index + 1} von {karten.length}
+      </p>
+    </div>
+  );
+}
+
+/* ---------- Karten ---------- */
+
+function Gross({ children }: { children: ComponentChildren }) {
+  return <h2 class="text-[1.6rem] sm:text-[1.8rem] font-bold leading-[1.15] tracking-tight">{children}</h2>;
+}
+
+function Weiss({ children, ...rest }: { children: ComponentChildren } & Record<string, unknown>) {
+  return (
+    <button type="button" class="w-full text-left rounded-xl bg-white text-[#0b0c0c] font-semibold px-4 py-3.5 flex items-center gap-3 active:scale-[0.99] transition-transform disabled:opacity-100" {...rest}>
+      {children}
+    </button>
+  );
+}
+
+function QuelleZeile({ q }: { q: Quelle }) {
+  if (!q) return null;
+  return (
+    <p class="mt-3 text-xs opacity-80">
+      Quelle:{' '}
+      {q.url ? (
+        <a href={q.url} target="_blank" rel="noopener" class="underline">
+          {q.herausgeber}, {q.jahr}
+        </a>
+      ) : (
+        `${q.herausgeber}, ${q.jahr}`
+      )}
+    </p>
+  );
+}
+
+function AntwortKarte(props: { frage: string; hinweis: string; optionen: Option[]; gewaehlt?: string | undefined; mitWeissNicht?: boolean; onWahl: (id: string) => void }) {
+  return (
+    <div class="flex flex-col gap-5 flex-1">
+      <Gross>{props.frage}</Gross>
+      <p class="text-[0.95rem] opacity-90 -mt-2">{props.hinweis}</p>
+      <div class="grid gap-2 mt-auto" role="group" aria-label="Antworten">
+        {props.optionen.map((o) => (
+          <Weiss key={o.id} aria-pressed={props.gewaehlt === o.id} onClick={() => props.onWahl(o.id)} style={props.gewaehlt === o.id ? { outline: '3px solid #fff', outlineOffset: '3px' } : undefined}>
+            <span class="opt shrink-0">{o.buchstabe}</span>
+            {o.titel}
+          </Weiss>
+        ))}
+        {props.mitWeissNicht && (
+          <button type="button" class="mt-1 py-2 text-[0.95rem] font-semibold underline underline-offset-4" aria-pressed={props.gewaehlt === 'unentschieden'} onClick={() => props.onWahl('unentschieden')}>
+            Weiß ich noch nicht
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Schaetzen({ s, geloest, onLoesen }: { s: Props['schaetzen'][number]; geloest?: boolean | undefined; onLoesen: (richtig: boolean) => void }) {
+  const mitte = Math.round((s.min + s.max) / 2 / s.schritt) * s.schritt;
+  const [wert, setWert] = useState(mitte);
+  const aufgeloest = geloest !== undefined;
+  const abweichung = Math.abs(wert - s.antwort);
+  const nah = abweichung <= Math.max(s.schritt, s.antwort * 0.2);
+  const pos = (x: number) => `${((x - s.min) / (s.max - s.min)) * 100}%`;
+  return (
+    <div class="flex flex-col gap-5 flex-1">
+      <Gross>{s.frage}</Gross>
+      <div class="text-center">
+        <div class="text-5xl font-bold tabular-nums">{fmt.format(wert)}</div>
+        <div class="text-sm font-semibold">{s.einheit}</div>
+      </div>
+      <div class="relative pt-6">
+        {aufgeloest && (
+          <div class="absolute top-0 -translate-x-1/2 text-xs font-bold whitespace-nowrap" style={{ left: pos(s.antwort) }}>
+            ▼ {fmt.format(s.antwort)}
+          </div>
+        )}
+        <input
+          type="range"
+          min={s.min}
+          max={s.max}
+          step={s.schritt}
+          value={wert}
+          disabled={aufgeloest}
+          onInput={(e) => setWert(Number((e.target as HTMLInputElement).value))}
+          class="schieber w-full"
+          aria-label={`Deine Schätzung in ${s.einheit}`}
+        />
+        <div class="flex justify-between text-xs font-semibold mt-1">
+          <span>{fmt.format(s.min)}</span>
+          <span>{fmt.format(s.max)}</span>
+        </div>
+      </div>
+      {!aufgeloest ? (
+        <button type="button" class="mt-auto rounded-xl bg-[#0b0c0c] text-white font-bold py-3.5" onClick={() => onLoesen(nah)}>
+          Auflösen
+        </button>
+      ) : (
+        <div class="mt-auto rounded-xl bg-white/85 text-[#0b0c0c] p-4">
+          <p class="font-bold text-lg">
+            {geloest ? '✓ Gut geschätzt!' : '✗ Daneben – das überrascht viele.'}{' '}
+            <span class="font-normal text-base">Richtig: {fmt.format(s.antwort)} {s.einheit}.</span>
+          </p>
+          <p class="mt-1">{s.aufloesung}</p>
+          <QuelleZeile q={s.quelle} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function StimmtDas({ s, ergebnis, onAntwort }: { s: Props['stimmtDas'][number]; ergebnis?: boolean | undefined; onAntwort: (richtig: boolean) => void }) {
+  const beantwortet = ergebnis !== undefined;
+  return (
+    <div class="flex flex-col gap-5 flex-1">
+      <Gross>„{s.aussage}“</Gross>
+      {!beantwortet ? (
+        <div class="grid grid-cols-2 gap-2 mt-auto">
+          <Weiss onClick={() => onAntwort(s.stimmt === true)}>
+            <span aria-hidden="true">✓</span> Stimmt
+          </Weiss>
+          <Weiss onClick={() => onAntwort(s.stimmt === false)}>
+            <span aria-hidden="true">✗</span> Stimmt nicht
+          </Weiss>
+        </div>
+      ) : (
+        <div class="mt-auto rounded-xl p-4 text-white" style={{ background: ergebnis ? 'var(--richtig)' : 'var(--falsch)' }}>
+          <p class="font-bold text-lg">
+            {ergebnis ? '✓ Richtig!' : '✗ Leider falsch.'} Die Aussage {s.stimmt ? 'stimmt' : 'stimmt nicht'}.
+          </p>
+          <p class="mt-1">{s.erklaerung}</p>
+          <QuelleZeile q={s.quelle} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Video({ v }: { v: Props['schnipsel'][number] }) {
+  return (
+    <div class="flex flex-col gap-4 flex-1">
+      <Gross>{v.titel}</Gross>
+      <div class="rounded-xl overflow-hidden bg-black mt-auto">
+        <video controls playsInline preload="metadata" class="w-full aspect-video" src={v.datei}>
+          {v.untertitel && <track kind="subtitles" srcLang="de" label="Deutsch" src={v.untertitel} default />}
+        </video>
+      </div>
+      <p class="text-xs opacity-80">
+        Ausschnitt aus{' '}
+        <a href={v.original_url} target="_blank" rel="noopener" class="underline">
+          „{v.original_titel}“
+        </a>{' '}
+        ({v.absender})
+      </p>
+    </div>
+  );
+}
+
+function Zitat({ z, ohneAussage, ergebnis, onAntwort }: { z: Props['zitate'][number]; ohneAussage: string[]; ergebnis?: boolean | undefined; onAntwort: (richtig: boolean) => void }) {
+  const [tipp, setTipp] = useState<string | null>(null);
+  const beantwortet = ergebnis !== undefined;
+  return (
+    <div class="flex flex-col gap-4 flex-1">
+      <blockquote class="zitat text-[1.25rem] leading-snug">„{z.beleg}“</blockquote>
+      <div class="grid grid-cols-2 gap-2 mt-auto">
+        {PARTEIEN.map((partei) => {
+          const istRichtig = partei === z.partei;
+          const style = beantwortet
+            ? istRichtig
+              ? { background: 'var(--richtig)', color: '#fff' }
+              : partei === tipp
+                ? { background: 'var(--falsch)', color: '#fff' }
+                : { opacity: 0.55 }
+            : undefined;
+          return (
+            <Weiss
+              key={partei}
+              disabled={beantwortet}
+              style={style}
+              onClick={() => {
+                setTipp(partei);
+                onAntwort(istRichtig);
+              }}
+            >
+              {beantwortet && istRichtig && <span aria-hidden="true">✓</span>}
+              {beantwortet && !istRichtig && partei === tipp && <span aria-hidden="true">✗</span>}
+              {partei}
+            </Weiss>
+          );
+        })}
+      </div>
+      {beantwortet && (
+        <div class="rounded-xl bg-white/90 text-[#0b0c0c] p-4 text-[0.95rem]">
+          <p>
+            <strong>{z.partei}</strong>, Wahlprogramm 2025, S. {z.seite}. Das entspricht der Antwort „{z.optionTitel}“.
+          </p>
+          {ohneAussage.length > 0 && <p class="mt-1 text-sm">Keine eindeutige Aussage im Programm: {ohneAussage.join(', ')}.</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Luecke({ l }: { l: NonNullable<Props['luecke']> }) {
+  const [an, setAn] = useState<Record<string, boolean>>({});
+  const summe = l.massnahmen.filter((m) => an[m.id]).reduce((s, m) => s + m.wirkung, 0);
+  const anteil = Math.min(1, summe / l.ziel);
+  const geschlossen = summe >= l.ziel;
+  const traeger = [...new Set(l.massnahmen.filter((m) => an[m.id]).map((m) => m.wer))];
+  return (
+    <div class="flex flex-col gap-4 flex-1">
+      <Gross>Es fehlen {fmt.format(l.ziel)} {l.einheit}. Womit schließt du die Lücke?</Gross>
+      <div aria-live="polite">
+        <div class="h-4 rounded-full bg-white/25 overflow-hidden">
+          <div class="h-full rounded-full bg-white transition-[width] duration-300" style={{ width: `${anteil * 100}%` }} />
+        </div>
+        <p class="mt-1 text-sm font-semibold">
+          {fmt.format(summe)} von {fmt.format(l.ziel)} {l.einheit} {geschlossen && '· Geschlossen! ✓'}
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        {l.massnahmen.map((m) => {
+          const ist = !!an[m.id];
+          return (
+            <button
+              key={m.id}
+              type="button"
+              aria-pressed={ist}
+              class="rounded-xl p-3 text-left text-sm leading-snug transition-colors"
+              style={ist ? { background: '#fff', color: '#0b0c0c' } : { background: 'rgb(255 255 255 / 0.16)', color: '#fff' }}
+              onClick={() => setAn({ ...an, [m.id]: !ist })}
+            >
+              <span class="block font-bold">{m.titel}</span>
+              <span class="block mt-1 tabular-nums">+{fmt.format(m.wirkung)}</span>
+            </button>
+          );
+        })}
+      </div>
+      {traeger.length > 0 && (
+        <div class="rounded-xl bg-white/90 text-[#0b0c0c] p-3 text-sm">
+          <strong>Wer zahlt?</strong> {traeger.join(' · ')}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Auswertung(props: { p: Props; karten: Karte[]; bauch?: string | undefined; entscheidung?: string | undefined; ergebnisse: Record<string, boolean>; onNeu: () => void }) {
+  const { p, karten, bauch, entscheidung, ergebnisse } = props;
+  const ratekarten = karten.filter((k) => k.art === 'schaetzen' || k.art === 'stimmt' || k.art === 'zitat');
+  const richtig = ratekarten.filter((k) => ergebnisse[k.id]).length;
+  const titel = (id?: string) => p.optionen.find((o) => o.id === id)?.titel;
+  const meinung =
+    !entscheidung || entscheidung === 'unentschieden'
+      ? 'Du bist noch unentschieden. Das ist ein guter Grund, weiterzulesen.'
+      : !bauch || bauch === 'unentschieden'
+        ? `Vorher warst du unsicher, jetzt sagst du: „${titel(entscheidung)}“.`
+        : bauch === entscheidung
+          ? `Du bist bei „${titel(entscheidung)}“ geblieben.`
+          : `Du hast deine Meinung geändert: von „${titel(bauch)}“ zu „${titel(entscheidung)}“.`;
+  const gleiche = p.zitate.filter((z) => z.option === entscheidung).map((z) => z.partei);
+  return (
+    <div class="flex flex-col gap-5">
+      <div class="grid grid-cols-2 gap-2">
+        <div class="rounded-xl p-4" style={{ background: 'var(--spiel-2)', color: '#0b0c0c' }}>
+          <div class="text-3xl font-bold tabular-nums">
+            {richtig}/{ratekarten.length}
+          </div>
+          <div class="text-sm font-semibold leading-tight">Überraschungen gelöst</div>
+        </div>
+        <div class="rounded-xl p-4" style={{ background: 'var(--spiel-1)', color: '#fff' }}>
+          <div class="text-3xl font-bold">{entscheidung && entscheidung !== 'unentschieden' ? p.optionen.find((o) => o.id === entscheidung)?.buchstabe : '?'}</div>
+          <div class="text-sm font-semibold leading-tight">Deine Antwort</div>
+        </div>
+      </div>
+      <p class="text-lg font-semibold leading-snug">{meinung}</p>
+      {gleiche.length > 0 && <p class="text-[0.95rem] text-muted">Das fordern auch: {gleiche.join(', ')}.</p>}
+
+      <div class="border-t border-line pt-4">
+        <h3 class="font-bold mb-3">Das Wichtigste in Kürze</h3>
+        <ul class="space-y-3 text-[0.95rem]">
+          {p.kurzErklaert.map((a, i) => (
+            <li key={i} class={`aussage aussage-${a.typ}`} dangerouslySetInnerHTML={{ __html: a.html }} />
+          ))}
+        </ul>
+      </div>
+
+      <div class="grid gap-2 mt-2">
+        {p.naechste && (
+          <a href={p.naechste.url} class="btn btn-primary">
+            Nächste Runde: {p.naechste.titel}
+          </a>
+        )}
+        <a href={p.frage.genauUrl} class="btn btn-ghost">
+          Genau wissen: alles zum Nachlesen
+        </a>
+        <button type="button" class="text-sm text-muted underline underline-offset-2 py-2" onClick={props.onNeu}>
+          Runde neu starten
+        </button>
+      </div>
+    </div>
+  );
+}

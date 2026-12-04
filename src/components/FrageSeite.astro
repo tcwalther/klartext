@@ -1,0 +1,588 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Ebene from '../components/Ebene.astro';
+import AussageListe from '../components/AussageListe.astro';
+import SourceRefs from '../components/SourceRefs.astro';
+import Kennzahl from '../components/Kennzahl.astro';
+import BarChart from '../components/BarChart.astro';
+import EntwurfHinweis from '../components/EntwurfHinweis.astro';
+import OptionMarker from '../components/OptionMarker.astro';
+import Legende from '../components/Legende.astro';
+import Wirkungskette from '../components/Wirkungskette.astro';
+import Tiefenringe from '../components/Tiefenringe.astro';
+import Teil from '../components/Teil.astro';
+import Huelle from '../components/Huelle.astro';
+import Video from '../components/Video.astro';
+import AntwortBox from '../islands/AntwortBox.tsx';
+import HebelRechner from '../islands/HebelRechner.tsx';
+import { getFragen, getBereiche, quellenNummern, ebenenVon, frageKurz, frageUrl, md, istKompakt, inhaltsEbenen } from '../lib/content';
+import { buchstabe } from '../lib/optionen';
+
+interface Props {
+  frage: import('../lib/content').Frage;
+  prev?: import('../lib/content').Frage | undefined;
+  next?: import('../lib/content').Frage | undefined;
+  /** „Genau wissen“: alle Inhalte flach untereinander, ohne Antwortbox und ohne Aufklapper */
+  genau?: boolean;
+}
+const { frage, prev, next, genau = false } = Astro.props;
+const d = frage.data;
+const bereich = (await getBereiche()).find((b) => b.id === d.bereich)!;
+const alleFragen = await getFragen();
+const nums = quellenNummern(frage);
+const ebenen = genau ? inhaltsEbenen(frage) : ebenenVon(frage);
+const kompakt = !genau && istKompakt(frage);
+const inhalt = inhaltsEbenen(frage);
+const sichtbar = ebenen.filter((e) => e.da);
+const ringEbenen = sichtbar.map((e) => ({ id: e.id, titel: e.titel }));
+const kurz = frageKurz(frage);
+const quellenSortiert = [...d.quellen].sort((a, b) => nums.get(a.id)! - nums.get(b.id)!);
+const verknuepft = d.verknuepft
+  .map((v) => ({ ...v, f: alleFragen.find((f) => f.id === v.frage) }))
+  .filter((v) => v.f);
+const z = d.zusammenhaenge;
+const optIndex = new Map(d.optionen.map((o, i) => [o.id, i]));
+const rechner = z?.rechner && {
+  titel: z.rechner.titel,
+  einheit: z.rechner.einheit,
+  ziel: { ...z.rechner.ziel, hinweis: z.rechner.ziel.hinweis ?? null, quelleId: z.rechner.ziel.quelle, quelleNr: nums.get(z.rechner.ziel.quelle)! },
+  massnahmen: z.rechner.massnahmen.map((m) => {
+    const i = m.option ? optIndex.get(m.option) : undefined;
+    return {
+      id: m.id,
+      titel: m.titel,
+      option: m.option ?? null,
+      optionTitel: i !== undefined ? d.optionen[i]!.titel : null,
+      optionBuchstabe: i !== undefined ? buchstabe(i) : null,
+      wer_traegt: m.wer_traegt,
+      varianten: m.varianten,
+      typ: m.typ,
+      quelleId: m.quelle,
+      quelleNr: nums.get(m.quelle)!,
+      hinweis: m.hinweis ?? null,
+    };
+  }),
+};
+const vergleichbarkeitLabel = { hoch: 'gut vergleichbar', mittel: 'teilweise vergleichbar', gering: 'schwer vergleichbar' };
+const vergleichbarkeitPunkte = { hoch: 3, mittel: 2, gering: 1 };
+const artLabel: Record<string, string> = {
+  amtlich: 'Amtliche Statistik',
+  wissenschaft: 'Wissenschaft',
+  gutachten: 'Gutachten',
+  verband: 'Verband / Interessenträger',
+  partei: 'Partei',
+  gesetz: 'Gesetz / Drucksache',
+  presse: 'Presse',
+  international: 'Internationale Organisation',
+};
+const kurzTitel: Record<string, string> = {
+  'worum-gehts': 'Worum geht’s?',
+  zusammenhaenge: 'Zusammenhänge',
+  argumente: 'Argumente',
+  daten: 'Daten',
+  geschichte: 'Geschichte',
+  'andere-laender': 'Andere Länder',
+  quellen: 'Quellen',
+};
+---
+
+<Layout title={genau ? `Genau wissen: ${d.titel}` : d.titel} description={d.frage}>
+  <!-- Tiefenleiste Handy: oben angeheftet -->
+  <nav class="lg:hidden sticky top-14 z-10 bg-bg/95 backdrop-blur border-b border-line" aria-label="Ebenen dieser Frage">
+    <div class="mx-auto max-w-3xl px-4 h-11 flex items-center gap-3">
+      <ol class="flex items-center gap-1 shrink-0">
+        {
+          sichtbar.map((e) => (
+            <li>
+              <a
+                href={`#${e.id}`}
+                data-ebene-link={e.id}
+                class="tiefe-punkt grid place-items-center size-7 rounded-full text-xs font-semibold no-underline text-muted border border-line"
+                aria-label={`Ebene ${e.n}: ${e.titel}`}
+              >
+                {e.n}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      {!genau && <Tiefenringe ebenen={ringEbenen} groesse={24} class="shrink-0 ml-auto order-last" />}
+      <span class="hidden min-[400px]:block text-xs text-muted truncate min-w-0" data-ebene-name>Tiefer einsteigen</span>
+    </div>
+  </nav>
+
+  <div class="mx-auto max-w-5xl px-4 pt-6 sm:pt-10 lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-12">
+    <!-- Tiefenleiste Desktop: links, mitlaufend -->
+    <aside class="hidden lg:block">
+      <nav class="sticky top-24" aria-label="Ebenen dieser Frage">
+        <div class="flex items-center gap-3 mb-5">
+          {!genau && <Tiefenringe ebenen={ringEbenen} groesse={52} />}
+          <div class="text-xs leading-snug">
+            <span class="kicker block">Tiefe</span>
+            <span class="text-muted" data-ringe-zahl>1 von {sichtbar.length} gelesen</span>
+          </div>
+        </div>
+        <ol class="relative border-l border-line ml-[0.4rem]">
+          {
+            sichtbar.map((e) => (
+              <li class="relative pl-5 pb-3.5 last:pb-0">
+                <span class="absolute -left-[0.4rem] top-[0.3rem] size-3 rounded-full border-2 border-line bg-bg" aria-hidden="true" data-dot={e.id} />
+                <a href={`#${e.id}`} data-ebene-link={e.id} class="tiefe-link block text-sm leading-snug no-underline text-muted hover:text-ink">
+                  <span class="tabular-nums text-faint mr-1">{e.n}</span>
+                  {kompakt ? e.titel : kurzTitel[e.id]}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </aside>
+
+    <article data-frage={frage.id} class="min-w-0 max-w-[44rem]">
+      <nav class="kicker mb-3" aria-label="Brotkrumen">
+        <a href="/gesundheit/" class="hover:text-ink no-underline">Gesundheit</a>
+        <span aria-hidden="true" class="mx-1.5">/</span>
+        <a href={`/gesundheit/#bereich-${bereich.id}`} class="hover:text-ink no-underline">{bereich.data.titel}</a>
+      </nav>
+
+      <header class="mb-6">
+        {
+          genau && (
+            <>
+              <a href={frageUrl(frage.id)} class="link text-sm">← Zurück zur Runde</a>
+              <p class="kicker mt-4 mb-1">Genau wissen</p>
+            </>
+          )
+        }
+        {
+          kompakt ? (
+            <h1 class="serif text-[1.7rem] sm:text-[2.5rem] font-semibold leading-[1.15]">{d.kurzfrage ?? d.titel}</h1>
+          ) : (
+            <>
+              <p class="text-muted text-[0.95rem] mb-2">{d.titel}</p>
+              <h1 class="serif text-[1.55rem] sm:text-[2.3rem] font-semibold leading-[1.18]">{d.frage}</h1>
+            </>
+          )
+        }
+      </header>
+
+      {
+        d.status === 'entwurf' && (
+          <div class="mb-6">
+            <EntwurfHinweis stand={d.stand} />
+          </div>
+        )
+      }
+
+      {!genau && <AntwortBox client:load frage={kurz} />}
+
+      <div class="mt-10 mb-3">
+        <Legende />
+      </div>
+
+      <div class="border-b border-line">
+        {
+          kompakt && (
+            <>
+              <Ebene n={1} id="worum-gehts" titel="Kurz erklärt" sub="30 Sekunden" frageId={frage.id} open>
+                <AussageListe items={d.kurz_erklaert ?? []} nums={nums} />
+              </Ebene>
+              <Ebene n={2} id="verstehen" titel="Verstehen" sub="10 Minuten" frageId={frage.id}>
+                {d.video && <Video {...d.video} />}
+                <ul class="grid gap-5">
+                  {d.optionen.map((o, i) => (
+                    <li>
+                      <div class="flex items-center gap-2.5 font-bold leading-snug">
+                        <OptionMarker index={i} />
+                        {o.titel}
+                      </div>
+                      <dl class="mt-1.5 pl-9 grid gap-1 text-[0.98rem]">
+                        <div class="flex gap-2">
+                          <dt class="shrink-0 font-semibold w-[4.5rem]">Dafür:</dt>
+                          <dd>{o.kurz_pro ?? o.kurz}</dd>
+                        </div>
+                        {o.kurz_contra && (
+                          <div class="flex gap-2">
+                            <dt class="shrink-0 font-semibold w-[4.5rem]">Dagegen:</dt>
+                            <dd>{o.kurz_contra}</dd>
+                          </div>
+                        )}
+                      </dl>
+                    </li>
+                  ))}
+                </ul>
+                {rechner && (
+                  <div class="mt-10">
+                    <HebelRechner client:visible {...rechner} />
+                  </div>
+                )}
+              </Ebene>
+            </>
+          )
+        }
+
+        <Huelle kompakt={kompakt} frageId={frage.id}>
+        {
+          kompakt && d.videos_tief.length > 0 && (
+            <Teil kompakt n={0} id="videos" titel="Ausführlich im Video" frageId={frage.id}>
+              {d.videos_tief.map((v) => (
+                <Video {...v} />
+              ))}
+            </Teil>
+          )
+        }
+        <!-- Ebene 1 -->
+        <Teil flach={genau} kompakt={kompakt} n={1} id={kompakt ? 'hintergrund' : 'worum-gehts'} titel={kompakt ? 'Hintergrund' : 'Worum geht’s?'} frageId={frage.id} open={!kompakt}>
+          <AussageListe items={d.erklaerung} nums={nums} />
+        </Teil>
+
+        <!-- Ebene 2 -->
+        {
+          z && (
+            <Teil flach={genau} kompakt={kompakt} n={2} id="zusammenhaenge" titel="Wie hängt das zusammen?" frageId={frage.id}>
+              <AussageListe items={z.erklaerung} nums={nums} />
+              {z.kette && (
+                <div class="mt-8">
+                  <Wirkungskette stufen={z.kette} />
+                </div>
+              )}
+              {rechner && !kompakt && (
+                <div class="mt-8">
+                  <HebelRechner client:visible {...rechner} />
+                </div>
+              )}
+            </Teil>
+          )
+        }
+
+        <!-- Ebene 3 -->
+        <Teil flach={genau} kompakt={kompakt} n={3} id="argumente" titel="Argumente und Zielkonflikte" frageId={frage.id}>
+          <div>
+            {
+              d.optionen.map((o, i) => (
+                <section class="py-6 first:pt-0 border-b border-line scroll-mt-28" id={`option-${o.id}`}>
+                  <h3 class="flex items-start gap-2.5 serif text-xl font-semibold leading-snug mb-5">
+                    <span class="pt-0.5">
+                      <OptionMarker index={i} />
+                    </span>
+                    {o.titel}
+                  </h3>
+
+                  <div class="grid md:grid-cols-2 gap-x-8 gap-y-6">
+                    <div>
+                      <div class="kicker mb-3">Dafür spricht</div>
+                      <AussageListe items={o.pro} nums={nums} />
+                    </div>
+                    <div>
+                      <div class="kicker mb-3">Dagegen spricht</div>
+                      <AussageListe items={o.contra} nums={nums} />
+                    </div>
+                  </div>
+                  {(o.gewinnt.length > 0 || o.kostet.length > 0) && (
+                    <dl class="mt-5 grid md:grid-cols-2 gap-x-8 gap-y-2 text-sm">
+                      {o.gewinnt.length > 0 && (
+                        <div>
+                          <dt class="font-semibold">Wer davon profitiert</dt>
+                          <dd class="text-muted">{o.gewinnt.join(' · ')}</dd>
+                        </div>
+                      )}
+                      {o.kostet.length > 0 && (
+                        <div>
+                          <dt class="font-semibold">Wer die Last trägt</dt>
+                          <dd class="text-muted">{o.kostet.join(' · ')}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  )}
+                </section>
+              ))
+            }
+            <section class="pt-6">
+              <h3 class="serif text-xl font-semibold mb-4">Die Zielkonflikte</h3>
+              <AussageListe items={d.zielkonflikte} nums={nums} />
+            </section>
+          </div>
+        </Teil>
+
+        <!-- Ebene 4 -->
+        {
+          d.daten && inhalt[3]!.da && (
+            <Teil flach={genau} kompakt={kompakt} n={4} id="daten" titel="Fakten und Daten" frageId={frage.id}>
+              {d.daten.kennzahlen.length > 0 && (
+                <div class="grid grid-cols-1 min-[420px]:grid-cols-2 gap-x-6 gap-y-5 mb-8">
+                  {d.daten.kennzahlen.map((k) => (
+                    <Kennzahl {...k} nums={nums} />
+                  ))}
+                </div>
+              )}
+              {d.daten.diagramme.length > 0 && (
+                <div class="grid gap-8 mb-8">
+                  {d.daten.diagramme.map((g) => (
+                    <BarChart {...g} nums={nums} />
+                  ))}
+                </div>
+              )}
+              {d.daten.aussagen.length > 0 && <AussageListe items={d.daten.aussagen} nums={nums} />}
+            </Teil>
+          )
+        }
+
+        <!-- Ebene 5 -->
+        {
+          d.geschichte && inhalt[4]!.da && (
+            <Teil flach={genau} kompakt={kompakt} n={5} id="geschichte" titel="Was wurde schon versucht?" frageId={frage.id}>
+              <ol class="relative border-l border-line ml-1.5 space-y-5 mb-8">
+                {d.geschichte.ereignisse.map((e) => (
+                  <li class="pl-5 relative">
+                    <span class="absolute -left-[5px] top-[0.45rem] size-[9px] rounded-full bg-accent" aria-hidden="true" />
+                    <div class="text-sm font-semibold text-accent tabular-nums">{e.jahr}</div>
+                    <div class="font-semibold leading-snug">{e.titel}</div>
+                    <p class="text-muted mt-0.5">
+                      <span class="prose-k" set:html={md(e.text)} />
+                      <SourceRefs ids={e.quellen} nums={nums} />
+                    </p>
+                  </li>
+                ))}
+              </ol>
+              {d.geschichte.bilanz.length > 0 && (
+                <>
+                  <h3 class="serif text-xl font-semibold mb-4">Bilanz</h3>
+                  <AussageListe items={d.geschichte.bilanz} nums={nums} />
+                </>
+              )}
+            </Teil>
+          )
+        }
+
+        <!-- Ebene 6 -->
+        {
+          d.laender && inhalt[5]!.da && (
+            <Teil flach={genau} kompakt={kompakt} n={6} id="andere-laender" titel="Wie machen es andere Länder?" frageId={frage.id}>
+              <div class="mb-8">
+                {d.laender.beispiele.map((l) => (
+                  <section class="py-5 first:pt-0 border-b border-line last:border-b-0">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                      <h3 class="serif text-xl font-semibold">{l.land}</h3>
+                      <span class="text-xs font-semibold text-muted whitespace-nowrap">
+                        <span class="inline-flex gap-0.5 mr-1.5 align-middle" aria-hidden="true">
+                          {[1, 2, 3].map((k) => (
+                            <span
+                              class="size-1.5 rounded-full"
+                              style={`background: ${k <= vergleichbarkeitPunkte[l.vergleichbarkeit] ? 'var(--accent)' : 'var(--line)'}`}
+                            />
+                          ))}
+                        </span>
+                        {vergleichbarkeitLabel[l.vergleichbarkeit]}
+                      </span>
+                    </div>
+                    <div class="text-sm font-medium text-muted mb-1.5">{l.ansatz}</div>
+                    <p>
+                      <span class="prose-k" set:html={md(l.text)} />
+                      <SourceRefs ids={l.quellen} nums={nums} />
+                    </p>
+                    <p class="text-sm text-muted mt-2">
+                      <span class="font-semibold text-ink">Übertragbar?</span> {l.vergleichbarkeit_text}
+                    </p>
+                  </section>
+                ))}
+              </div>
+              {d.laender.diagramme.length > 0 && (
+                <div class="grid gap-8 mb-8">
+                  {d.laender.diagramme.map((g) => (
+                    <BarChart {...g} nums={nums} />
+                  ))}
+                </div>
+              )}
+              {d.laender.fazit.length > 0 && <AussageListe items={d.laender.fazit} nums={nums} />}
+            </Teil>
+          )
+        }
+
+        <!-- Ebene 7 -->
+        <Teil flach={genau} kompakt={kompakt} n={7} id="quellen" titel={`Quellen (${d.quellen.length})`} frageId={frage.id}>
+          <ol class="space-y-2.5">
+            {
+              quellenSortiert.map((q) => (
+                <li id={`quelle-${q.id}`} class="grid grid-cols-[2.25rem_1fr] scroll-mt-28 target:bg-accent-soft rounded-md">
+                  <span class="text-faint tabular-nums">[{nums.get(q.id)}]</span>
+                  <span class="min-w-0">
+                    {q.url ? (
+                      <a href={q.url} class="link" target="_blank" rel="noopener">
+                        {q.titel}
+                      </a>
+                    ) : (
+                      q.titel
+                    )}
+                    <span class="text-muted">
+                      {' '}
+                      – {q.herausgeber}, {q.jahr}
+                    </span>
+                    <span class="block text-xs text-faint">{artLabel[q.art]}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </Teil>
+        </Huelle>
+      </div>
+
+      {
+        verknuepft.length > 0 && (
+          <section class="mt-12">
+            <h2 class="kicker mb-3">Verwandte Fragen</h2>
+            <ul class="border-t border-line">
+              {verknuepft.map((v) => (
+                <li class="border-b border-line">
+                  <a href={frageUrl(v.frage)} class="group block py-3.5 no-underline">
+                    <span class="block font-semibold group-hover:text-accent">{v.f!.data.titel} →</span>
+                    <span class="block text-sm text-muted">{v.grund}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <div class="mt-12">
+        {!genau && <AntwortBox client:visible frage={kurz} variante="unten" />}
+      </div>
+
+      <nav class="mt-10 grid grid-cols-2 gap-6 text-sm border-t border-line pt-4" aria-label="Weitere Fragen">
+        {
+          prev ? (
+            <a href={frageUrl(prev.id)} class="group no-underline">
+              <span class="kicker">← Vorige Frage</span>
+              <span class="block font-medium leading-snug mt-1 group-hover:text-accent">{prev.data.titel}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a href={frageUrl(next.id)} class="group no-underline text-right">
+              <span class="kicker">Nächste Frage →</span>
+              <span class="block font-medium leading-snug mt-1 group-hover:text-accent">{next.data.titel}</span>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+  </div>
+</Layout>
+
+<script>
+  import { merkeTiefe } from '../lib/antworten';
+
+  const frageId = document.querySelector<HTMLElement>('[data-frage]')!.dataset.frage!;
+
+  // Ebene öffnen, wenn per Anker angesprungen (auch Quellen in der geschlossenen letzten Ebene).
+  // Öffnet ein Element und alle Abschnitte, in denen es steckt (auch verschachtelte).
+  function oeffneMitEltern(el: Element | null) {
+    let d = el?.closest('details');
+    while (d) {
+      if (!d.open) d.open = true;
+      d = d.parentElement?.closest('details') ?? null;
+    }
+  }
+  function oeffneZiel() {
+    if (!location.hash) return;
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    oeffneMitEltern(el);
+    el?.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', oeffneZiel);
+  oeffneZiel();
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a[href^="#"]');
+    if (!a) return;
+    oeffneMitEltern(document.getElementById(a.getAttribute('href')!.slice(1)));
+  });
+
+  const ebenen = [...document.querySelectorAll<HTMLDetailsElement>('details.ebene')];
+
+  // Tiefenleiste: geöffnete Ebenen füllen, aktuelle Ebene hervorheben.
+  let aktiv = 'worum-gehts';
+  function markiere() {
+    for (const d of ebenen) {
+      const offen = d.open;
+      const ist = d.id === aktiv;
+      document.querySelectorAll<HTMLElement>(`[data-ebene-link="${d.id}"]`).forEach((a) => {
+        a.dataset.offen = String(offen);
+        a.dataset.aktiv = String(ist);
+        if (ist) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      const dot = document.querySelector<HTMLElement>(`[data-dot="${d.id}"]`);
+      if (dot) {
+        dot.style.background = offen ? 'var(--accent)' : 'var(--bg)';
+        dot.style.borderColor = ist || offen ? 'var(--accent)' : 'var(--line)';
+      }
+    }
+    // Tiefenringe: geöffnete Ebenen füllen ihren Ring
+    let offenZahl = 0;
+    for (const d of ebenen) {
+      if (d.open) offenZahl++;
+      document.querySelectorAll<SVGCircleElement>(`[data-ring="${d.id}"]`).forEach((c) => {
+        const farbe = d.open ? 'var(--ink)' : 'var(--line)';
+        if (c.getAttribute('fill') === 'none') c.setAttribute('stroke', farbe);
+        else c.setAttribute('fill', farbe);
+      });
+    }
+    const zahl = document.querySelector('[data-ringe-zahl]');
+    if (zahl) zahl.textContent = `${offenZahl} von ${ebenen.length} gelesen`;
+    document.querySelectorAll('[data-tiefenringe]').forEach((svg) => svg.setAttribute('aria-label', `${offenZahl} von ${ebenen.length} Ebenen geöffnet`));
+    const name = document.querySelector('[data-ebene-name]');
+    const akt = ebenen.find((d) => d.id === aktiv);
+    if (name && akt) name.textContent = `Ebene ${akt.dataset.ebene}: ${akt.querySelector('.ebene-titel')?.textContent ?? ''}`;
+  }
+
+  // Erkundete Tiefe merken (nur lokal) – für „Mein Bild“.
+  ebenen.forEach((d) => {
+    const n = Number(d.dataset.ebene);
+    if (d.open && n === 1) merkeTiefe(frageId, 1);
+    d.addEventListener('toggle', () => {
+      if (d.open) merkeTiefe(frageId, n);
+      markiere();
+    });
+  });
+
+  // Aktiv ist die oberste Ebene, deren Bereich das obere Drittel des Bildschirms berührt.
+  const imBand = new Set<string>();
+  const beobachter = new IntersectionObserver(
+    (eintraege) => {
+      for (const e of eintraege) {
+        if (e.isIntersecting) imBand.add(e.target.id);
+        else imBand.delete(e.target.id);
+      }
+      const oberste = ebenen.find((d) => imBand.has(d.id));
+      if (!oberste) return;
+      aktiv = oberste.id;
+      markiere();
+    },
+    { rootMargin: '-120px 0px -60% 0px' },
+  );
+  ebenen.forEach((d) => beobachter.observe(d));
+  markiere();
+</script>
+
+<style>
+  .tiefe-punkt[data-offen='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .tiefe-punkt[data-aktiv='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .tiefe-link[data-offen='true'] {
+    color: var(--ink);
+  }
+  .tiefe-link[data-aktiv='true'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

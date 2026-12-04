@@ -105,6 +105,48 @@ const fragen = defineCollection({
     video: videoSchema.optional(),
     // Längere Videos für „Genau wissen“
     videos_tief: z.array(videoSchema).default([]),
+    // Spielbare Runde (Kartenstapel). Ist sie gesetzt, zeigt die Fragenseite die Runde;
+    // die langen Inhalte stehen dann auf /genau/. Siehe Leitfaden „Spielkarten“.
+    runde: z
+      .object({
+        schaetzen: z
+          .array(
+            z.object({
+              frage: z.string().max(110),
+              einheit: z.string(), // z. B. „Mio. Menschen“
+              min: z.number(),
+              max: z.number(),
+              schritt: z.number().positive(),
+              antwort: z.number(),
+              aufloesung: z.string().max(220), // ein, zwei Sätze nach dem Schätzen
+              quelle: slug,
+            }),
+          )
+          .default([]),
+        stimmt_das: z
+          .array(
+            z.object({
+              aussage: z.string().max(140),
+              stimmt: z.boolean(),
+              erklaerung: z.string().max(220),
+              quelle: slug,
+            }),
+          )
+          .default([]),
+        schnipsel: z
+          .array(
+            z.object({
+              datei: z.string(), // unter public/schnipsel/
+              untertitel: z.string().optional(), // .vtt unter public/schnipsel/
+              titel: z.string().max(90), // worum es in dem Ausschnitt geht
+              absender: z.string(),
+              original_url: z.url(),
+              original_titel: z.string(),
+            }),
+          )
+          .default([]),
+      })
+      .optional(),
     optionen: z.array(option).min(2).max(4),
 
     // Ebene 1 – Worum geht's? (in zwei Minuten lesbar)

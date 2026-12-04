@@ -14,15 +14,17 @@ for (const pfad of seiten) {
   });
 }
 
-test('alle Fragen-Detailseiten laden, Ebene 1 ist offen, nichts wird abgeschnitten', async ({ page }) => {
+test('alle Fragen- und „Genau wissen“-Seiten laden, nichts wird abgeschnitten', async ({ page }) => {
   await page.goto('/gesundheit/');
-  const links = await page.locator('#bereiche a[href^="/gesundheit/"]:not([href*="fragen"])').evaluateAll((as) =>
+  const fragen = await page.locator('#bereiche a[href^="/gesundheit/"]:not([href*="fragen"])').evaluateAll((as) =>
     as.map((a) => a.getAttribute('href')!),
   );
-  expect(links.length).toBeGreaterThan(0);
+  expect(fragen.length).toBeGreaterThan(0);
+  // Jede Frage: ihre Seite (Runde oder Ebenen) und die flache Seite „Genau wissen“
+  const links = fragen.flatMap((h) => [h, `${h}genau/`]);
   for (const href of links) {
     await page.goto(href);
-    await expect(page.locator('#worum-gehts')).toHaveAttribute('open', '');
+    await expect(page.locator('h1, section.karte').first()).toBeVisible();
     // Alle Ebenen öffnen und prüfen, dass nichts rechts über seinen (ggf. abschneidenden) Container ragt.
     // Ein reiner Scrollbreiten-Test reicht nicht: Boxen mit overflow:hidden verstecken Überstand stillschweigend.
     await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
@@ -101,14 +103,61 @@ test('Durchlauf: Pfeiltasten wechseln die Auswahl, ohne weiterzuspringen', async
 });
 
 test('Hebel-Rechner: Klick auf eine Maßnahme ändert die Summe', async ({ page }) => {
-  await page.goto('/gesundheit/finanzierung-kostenanstieg/#verstehen');
+  await page.goto('/gesundheit/finanzierung-kostenanstieg/genau/#zusammenhaenge');
   // Der Rechner wird erst aktiv, wenn er sichtbar ist (client:visible)
-  await page.locator('#verstehen li > button[aria-pressed]').first().scrollIntoViewIfNeeded();
-  await page.locator('#verstehen astro-island:not([ssr])').waitFor({ state: 'attached' });
-  const rechner = page.locator('#verstehen section[aria-label]').last();
+  await page.locator('#zusammenhaenge li > button[aria-pressed]').first().scrollIntoViewIfNeeded();
+  await page.locator('#zusammenhaenge astro-island:not([ssr])').waitFor({ state: 'attached' });
+  const rechner = page.locator('#zusammenhaenge section[aria-label]').last();
   await expect(rechner.getByText(/Ausgewählt: 0 von/)).toBeVisible();
   const erste = rechner.locator('li > button[aria-pressed]').first();
   await erste.click();
   await expect(erste).toHaveAttribute('aria-pressed', 'true');
   await expect(rechner.getByText(/Ausgewählt: 0 von/)).toHaveCount(0);
+});
+
+test('Runde: einmal komplett durchspielen bis zur Auswertung', async ({ page }) => {
+  await page.goto('/gesundheit/finanzierung-kostenanstieg/');
+  const karte = page.locator('section.karte');
+  const kicker = () => karte.locator('div').first().innerText();
+  for (let i = 0; i < 25; i++) {
+    const k = (await kicker()).toUpperCase();
+    if (k.includes('GESCHAFFT')) break;
+    if (k.includes('BAUCHGEFÜHL') || k.includes('UND JETZT')) {
+      await karte.getByRole('button', { name: /Mehr Steuergeld/ }).click();
+      await page.waitForTimeout(350);
+      continue;
+    }
+    if (k.includes('SCHÄTZ')) await karte.getByRole('button', { name: 'Auflösen' }).click();
+    if (k.includes('STIMMT DAS')) await karte.getByRole('button', { name: /Stimmt nicht/ }).click();
+    if (k.includes('WER FORDERT')) await karte.getByRole('button', { name: 'SPD' }).click();
+    if (k.includes('LÜCKE')) await karte.locator('button[aria-pressed]').first().click();
+    await page.getByRole('button', { name: /Weiter/ }).click();
+  }
+  await expect(karte).toContainText('Überraschungen gelöst');
+  await expect(karte).toContainText('Mehr Steuergeld');
+  // Antwort gespeichert: nach Neuladen beginnt die Runde neu, „Mein Bild“ kennt die Antwort
+  await page.goto('/mein-bild/');
+  await expect(page.getByText('Mehr Steuergeld').first()).toBeVisible();
+});
+
+test('Runde: Wischen und Pfeiltasten', async ({ page }) => {
+  await page.goto('/gesundheit/finanzierung-kostenanstieg/');
+  const karte = page.locator('section.karte');
+  await karte.getByRole('button', { name: /Weiß ich noch nicht/ }).click();
+  await expect(karte).toContainText(/Schätz mal/i);
+  await page.keyboard.press('ArrowLeft');
+  await expect(karte).toContainText(/Bauchgefühl/i);
+  await page.keyboard.press('ArrowRight');
+  await expect(karte).toContainText(/Schätz mal/i);
+});
+
+test('Runde lädt nichts von YouTube oder Google', async ({ page }) => {
+  const fremd: string[] = [];
+  page.on('request', (r) => {
+    if (/youtube|ytimg|googlevideo|doubleclick/.test(r.url())) fremd.push(r.url());
+  });
+  await page.goto('/gesundheit/finanzierung-kostenanstieg/');
+  await page.locator('section.karte').getByRole('button', { name: /Mehr Steuergeld/ }).click();
+  await page.waitForLoadState('networkidle');
+  expect(fremd).toEqual([]);
 });

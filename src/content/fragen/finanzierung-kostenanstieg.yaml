@@ -790,3 +790,47 @@ quellen:
     jahr: 2025
     url: https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/2025_SPD_Regierungsprogramm.pdf
     art: partei
+runde:
+  schaetzen:
+    - frage: Wie viel Geld hätte den Krankenkassen 2027 gefehlt, wenn nichts passiert wäre?
+      einheit: Mrd. €
+      min: 0
+      max: 60
+      schritt: 1
+      antwort: 15.3
+      aufloesung: Rund 15 Milliarden Euro. Bis 2030 wären es ohne Gegenmaßnahmen etwa 40 Milliarden.
+      quelle: finanzkommission-bericht-2026
+    - frage: Wie viel bringt ein Prozentpunkt mehr Krankenkassenbeitrag im Jahr?
+      einheit: Mrd. €
+      min: 0
+      max: 60
+      schritt: 1
+      antwort: 18.9
+      aufloesung: Rund 19 Milliarden Euro. Knapp ein Punkt mehr Beitrag würde die Lücke also schließen.
+      quelle: bmg-kennzahlen-gkv-2025
+  stimmt_das:
+    - aussage: Das meiste Geld der Krankenkassen geht an die Arztpraxen.
+      stimmt: false
+      erklaerung: "Der größte Posten sind die Krankenhäuser: fast jeder dritte Euro. Arztpraxen bekommen etwa jeden siebten."
+      quelle: bmg-kennzahlen-gkv-2025
+    - aussage: Der Bund zahlt den Krankenkassen jedes Jahr einen Zuschuss aus Steuergeld.
+      stimmt: true
+      erklaerung: Rund 14,5 Milliarden Euro im Jahr. Den weitaus größten Teil tragen aber die Beitragszahler.
+      quelle: bas-schaetzerkreis-2025
+    - aussage: Mit höheren Zuzahlungen der Patienten ließe sich die Lücke schließen.
+      stimmt: false
+      erklaerung: Alle Zuzahlungen zusammen sind nur etwa jeder siebzigste Euro der Ausgaben. Selbst eine deutliche Erhöhung bringt rund 2 Milliarden.
+      quelle: bmg-kv45-2025
+  schnipsel:
+    - datei: frontal-versicherungsfremd.mp4
+      untertitel: frontal-versicherungsfremd.vtt
+      titel: "Das Argument für mehr Steuergeld: versicherungsfremde Leistungen"
+      absender: ZDF frontal
+      original_url: https://www.youtube.com/watch?v=tj05V3KSiww
+      original_titel: "Krankenkassen in der Krise: Was passiert mit unseren Beiträgen?"
+    - datei: politico-buergergeld.mp4
+      untertitel: politico-buergergeld.vtt
+      titel: "Das Gegenargument: Im Bundeshaushalt fehlt das Geld"
+      absender: Politico
+      original_url: https://www.youtube.com/watch?v=dj71A8PEqSo
+      original_titel: Wer zahlt für das 15-Milliarden-Defizit der Krankenkassen?
