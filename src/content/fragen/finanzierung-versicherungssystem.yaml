@@ -567,7 +567,7 @@ runde:
       quelle: iaq-wechsel-gkv-pkv
     - aussage: Privatversicherte bringen Arztpraxen und Kliniken zusätzliches Geld.
       stimmt: true
-      erklaerung: Für sie gelten höhere Gebühren. Laut einem Institut der Privatversicherer sind das rund 15 Mrd. € im Jahr. Ohne PKV fiele das weg oder müsste ersetzt werden.
+      erklaerung: Für sie gelten höhere Gebühren, laut einem Institut der Privatversicherer rund 15 Mrd. € im Jahr. Wären alle gesetzlich versichert, fiele das weg. Dafür zahlten sie Beiträge nach Einkommen.
       quelle: pkv-mehrumsatz-2026
     - aussage: In der gesetzlichen Kasse zahlen Kranke und Gesunde mit gleichem Einkommen gleich viel.
       stimmt: true
