@@ -637,3 +637,39 @@ quellen:
     jahr: 2025
     url: https://www.cdu.de/app/uploads/2025/01/km_btw_2025_wahlprogramm_langfassung_ansicht.pdf
     art: partei
+
+runde:
+  schaetzen:
+    - frage: Wie viele gesetzliche Krankenkassen gibt es heute?
+      einheit: Kassen
+      min: 0
+      max: 500
+      schritt: 1
+      antwort: 93
+      aufloesung: Im Jahr 1970 waren es noch 1.815. Die meisten sind durch Fusionen verschwunden.
+      quelle: bmg-km1-2026
+    - frage: Wie viel von 100 Euro Beitrag kostet die Verwaltung der Kassen?
+      einheit: Euro
+      min: 0
+      max: 30
+      schritt: 0.5
+      antwort: 3.9
+      aufloesung: Knapp 4 Euro (2024). Bei der privaten Krankenversicherung sind es 9,5 Euro für Abschluss und Verwaltung.
+      quelle: vdek-basisdaten-2026
+  stimmt_das:
+    - aussage: Die Kassen bezahlen ganz unterschiedliche Leistungen.
+      stimmt: false
+      erklaerung: Was eine Kasse zahlen muss, ist für alle fast gleich festgelegt. Die Kassen unterscheiden sich vor allem im Zusatzbeitrag.
+      quelle: monopolkommission-sg75-2017
+    - aussage: Der teuerste Zusatzbeitrag ist etwa doppelt so hoch wie der günstigste.
+      stimmt: true
+      erklaerung: Weil die Leistungen fast gleich sind, konkurrieren die Kassen vor allem über diesen Preis.
+      quelle: vdek-basisdaten-2026
+    - aussage: Österreich hat durch die Fusion seiner Krankenkassen viel Geld gespart.
+      stimmt: false
+      erklaerung: Angekündigt war eine Milliarde Euro Ersparnis. Der Rechnungshof errechnete stattdessen Mehrkosten.
+      quelle: rechnungshof-at-2022
+    - aussage: Kassen bekommen für ältere und kranke Versicherte mehr Geld.
+      stimmt: true
+      erklaerung: Dieser Risikostrukturausgleich soll verhindern, dass Kassen nur um junge und gesunde Mitglieder werben.
+      quelle: gkv-sv-gesundheitsfonds-rsa

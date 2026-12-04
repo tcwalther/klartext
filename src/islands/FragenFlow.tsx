@@ -153,10 +153,14 @@ export default function FragenFlow({ fragen, bereiche }: Props) {
                 </li>
               ))}
             </ul>
-            <a href={`${f.url}#${f.kompakt ? 'verstehen' : f.zusammenhaenge ? 'zusammenhaenge' : 'argumente'}`} class="btn btn-primary mt-4">
-              {f.kompakt ? 'Verstehen in 10 Minuten →' : 'Ausführlich zu dieser Frage →'}
-            </a>
-            <p class="text-xs text-muted mt-2">Dort findest du auch die Quellen zu allen Aussagen.</p>
+            {f.runde ? (
+              <a href={f.url} class="btn btn-primary mt-4">Als Runde spielen (3 Minuten) →</a>
+            ) : (
+              <a href={`${f.url}#${f.kompakt ? 'verstehen' : f.zusammenhaenge ? 'zusammenhaenge' : 'argumente'}`} class="btn btn-primary mt-4">
+                {f.kompakt ? 'Verstehen in 10 Minuten →' : 'Ausführlich zu dieser Frage →'}
+              </a>
+            )}
+            <p class="text-xs text-muted mt-2">{f.runde ? 'Schätzen, Fakten prüfen, Parteien raten. Am Ende stehen alle Quellen.' : 'Dort findest du auch die Quellen zu allen Aussagen.'}</p>
           </section>
         )}
 

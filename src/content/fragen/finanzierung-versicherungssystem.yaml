@@ -539,3 +539,39 @@ quellen:
     jahr: 2025
     url: https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/2025_SPD_Regierungsprogramm.pdf
     art: partei
+
+runde:
+  schaetzen:
+    - frage: Wie viele Menschen in Deutschland sind privat voll versichert?
+      einheit: Mio.
+      min: 0
+      max: 40
+      schritt: 0.5
+      antwort: 8.8
+      aufloesung: Knapp 9 Millionen, also gut jeder zehnte. Gesetzlich versichert sind rund 74 Millionen.
+      quelle: pkv-branchenzahlen-2025
+    - frage: Ab welchem Monatsgehalt dürfen Angestellte in die private Versicherung wechseln?
+      einheit: € brutto
+      min: 2000
+      max: 12000
+      schritt: 250
+      antwort: 6450
+      aufloesung: Ab 6.450 € im Monat (2026). Beamte und Selbstständige dürfen unabhängig vom Einkommen wählen.
+      quelle: bundesregierung-rechengroessen-2026
+  stimmt_das:
+    - aussage: Wer privat versichert ist, kann jederzeit zurück in die gesetzliche Kasse.
+      stimmt: false
+      erklaerung: Zurück kommt nur, wer wieder versicherungspflichtig wird. Ab 55 Jahren ist auch das praktisch ausgeschlossen.
+      quelle: iaq-wechsel-gkv-pkv
+    - aussage: In der gesetzlichen Kasse zahlen Kranke und Gesunde mit gleichem Einkommen gleich viel.
+      stimmt: true
+      erklaerung: Der Beitrag hängt nur vom Einkommen ab. Privat zählen Tarif und Gesundheitszustand beim Eintritt.
+      quelle: bertelsmann-iges-2020
+    - aussage: Auch andere Länder lassen Gutverdienende aus der gesetzlichen Versicherung aussteigen.
+      stimmt: false
+      erklaerung: Unter den Vergleichsländern gibt nur Deutschland diese Wahl. Die anderen versichern alle in einem System, finanzieren es aber sehr unterschiedlich.
+      quelle: observatory-nl-2024
+    - aussage: Wer sehr gut verdient, zahlt in der gesetzlichen Kasse nicht auf sein ganzes Gehalt Beiträge.
+      stimmt: true
+      erklaerung: Oberhalb von rund 5.800 € im Monat ist jeder weitere Euro beitragsfrei. Wer viel verdient, zahlt deshalb einen kleineren Anteil.
+      quelle: bundesregierung-rechengroessen-2026

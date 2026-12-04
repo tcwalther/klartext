@@ -323,7 +323,7 @@ function Schaetzen({ s, geloest, onLoesen }: { s: Props['schaetzen'][number]; ge
         <div class="mt-auto rounded-xl bg-white/85 text-[#0b0c0c] p-4">
           <p class="font-bold text-lg">
             {geloest ? '✓ Gut geschätzt!' : '✗ Daneben – das überrascht viele.'}{' '}
-            <span class="font-normal text-base">Richtig: {fmt.format(s.antwort)} {s.einheit}.</span>
+            <span class="font-normal text-base">Richtig: {fmt.format(s.antwort)} {s.einheit}{s.einheit.endsWith(".") ? "" : "."}</span>
           </p>
           <p class="mt-1">{s.aufloesung}</p>
           <QuelleZeile q={s.quelle} />

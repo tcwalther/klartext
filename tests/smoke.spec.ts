@@ -59,10 +59,13 @@ test('Durchlauf: unentschieden → tiefer → entscheiden → Mein Bild', async 
   await page.locator('label.wahl', { hasText: 'noch nicht entscheiden' }).click();
   await expect(page.getByRole('heading', { name: /Kurz erklärt|Worum geht’s\?/ })).toBeVisible();
 
-  await page.getByRole('link', { name: /Verstehen in|Ausführlich zu dieser Frage/ }).click();
-  await expect(page).toHaveURL(/#(verstehen|argumente|zusammenhaenge)$/);
-  const ziel = new URL(page.url()).hash;
-  await expect(page.locator(ziel)).toHaveAttribute('open', '');
+  // Die ersten Fragen sind Runden: der Link führt zum Kartenstapel
+  await page.getByRole('link', { name: /Als Runde spielen/ }).click();
+  await expect(page.locator('section.karte')).toBeVisible();
+
+  // Fragen ohne Runde: Ebenen, Quellen und Antwortbox
+  await page.goto('/gesundheit/krankenhaus-standorte/#argumente');
+  await expect(page.locator('#argumente')).toHaveAttribute('open', '');
 
   // Quelle anklicken öffnet die Quellen-Ebene
   const ref = page.locator('#argumente .src-ref, #worum-gehts .src-ref').first();

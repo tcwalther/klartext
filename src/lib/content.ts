@@ -118,6 +118,7 @@ export function frageKurz(f: Frage) {
       return { partei: p.partei, option: p.option, beleg: p.beleg, seite: p.seite, titel: q?.titel ?? '', url: q?.url ?? null };
     }),
     zusammenhaenge: !!f.data.zusammenhaenge,
+    runde: !!f.data.runde,
     tiefe: inhaltsEbenen(f).filter((e) => e.da && e.n < 7).length,
     ringe: ebenenVon(f).filter((e) => e.da).length,
   };
