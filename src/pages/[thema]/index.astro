@@ -1,0 +1,49 @@
+---
+/** Übersicht eines Themas (außer Gesundheit, das eine eigene, ausführlichere Seite hat). */
+import Layout from '../../layouts/Layout.astro';
+import { getFragen, getBereiche, frageUrl } from '../../lib/content';
+import { THEMEN, thema as themaVonId } from '../../lib/themen';
+
+export function getStaticPaths() {
+  return THEMEN.filter((t) => t.id !== 'gesundheit').map((t) => ({ params: { thema: t.id } }));
+}
+const t = themaVonId(Astro.params.thema!);
+const fragen = await getFragen(t.id);
+const bereiche = (await getBereiche()).filter((b) => b.data.thema === t.id);
+---
+
+<Layout title={t.titel} description={t.kurz}>
+  <section class="mx-auto max-w-3xl px-4 pt-10 sm:pt-16 pb-10">
+    <h1 class="text-[2.4rem] sm:text-5xl font-bold leading-[1.05] tracking-tight">{t.titel}</h1>
+    <p class="mt-4 text-lg text-muted max-w-xl">{t.kurz}</p>
+    {
+      fragen.length > 0 ? (
+        <>
+          <a href={`/${t.id}/fragen/`} class="btn btn-primary mt-7">
+            Erste Runde starten →
+          </a>
+          {bereiche.map((b) => {
+            const fs = fragen.filter((f) => f.data.bereich === b.id);
+            return fs.length === 0 ? null : (
+              <section class="mt-12 border-t-2 border-ink pt-3">
+                <h2 class="text-xl font-bold">{b.data.titel}</h2>
+                <ol class="mt-3 border-t border-line">
+                  {fs.map((f, i) => (
+                    <li class="border-b border-line">
+                      <a href={frageUrl(f.id)} class="flex gap-3 py-3 no-underline hover:underline">
+                        <span class="font-bold tabular-nums">{i + 1}</span>
+                        <span>{f.data.kurzfrage ?? f.data.titel}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            );
+          })}
+        </>
+      ) : (
+        <p class="mt-8 rounded-[20px] bg-surface-2 p-5">In Arbeit. Die ersten Runden kommen bald.</p>
+      )
+    }
+  </section>
+</Layout>

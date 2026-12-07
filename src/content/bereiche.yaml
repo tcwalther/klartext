@@ -31,3 +31,10 @@
   titel: Fachkräfte
   kurz: Ob es heute und künftig genug Ärztinnen, Pflegekräfte und Therapeuten gibt.
   reihenfolge: 8
+
+# Thema Wohnen
+- id: wohnungsnot
+  thema: wohnen
+  titel: Wohnungsnot
+  kurz: "Wo Wohnungen fehlen, wer wo wohnt, und was Berlin vorhat."
+  reihenfolge: 20

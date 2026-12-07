@@ -1,0 +1,278 @@
+# Wohnen, Runde 3: Berlin – vergesellschaften, begrenzen oder bauen? Recherche Stand 07.12.2026.
+# Achtung, aktuelle Lage: Koalitionsverhandlungen in Berlin laufen; vor Veröffentlichung neu prüfen.
+bereich: wohnungsnot
+reihenfolge: 3
+status: entwurf
+stand: "2026-12-07"
+titel: Soll Berlin große Wohnungskonzerne vergesellschaften?
+frage: In Berlin sollen große private Wohnungsunternehmen gegen Entschädigung in öffentliche Hand. Ist das der richtige Weg zu bezahlbaren Mieten, oder gibt es bessere?
+kurzfrage: Berlin will große Wohnungskonzerne vergesellschaften. Was hältst du davon?
+kurz_erklaert:
+  - typ: fakt
+    text: Beim Volksentscheid 2021 stimmten 59,1 % dafür, große Wohnungskonzerne zu vergesellschaften. Ein Gesetz war das nicht, nur eine Aufforderung an den Senat.
+    quellen: [wiki-dwe]
+  - typ: fakt
+    text: Nach der Wahl im September 2026 verhandeln Linke, Grüne und SPD über eine Koalition. Laut Sondierungspapier sollen Unternehmen mit mehr als 10.000 Berliner Wohnungen vergesellschaftet werden, für höchstens 16 Mrd. € Entschädigung.
+    quellen: [dpa-sondierung, wiki-agh-2026]
+  - typ: fakt
+    text: Die Bundesregierung aus Union und SPD will solche Landesgesetze per Bundesgesetz verhindern. Einen Entwurf gibt es noch nicht.
+    quellen: [stmb-koa, beck-bundesgesetz]
+
+runde:
+  schaetzen:
+    - frage: Wie viel Prozent der Berliner Haushalte wohnen zur Miete?
+      einheit: "%"
+      min: 0
+      max: 100
+      schritt: 1
+      antwort: 85
+      aufloesung: 84,6 % (2022). Nur gut jeder siebte Berliner Haushalt wohnt in den eigenen vier Wänden.
+      quelle: afsbb-mz-wohnen
+    - frage: Was kostet eine inserierte Berliner Mietwohnung im Mittel pro Quadratmeter (kalt)?
+      einheit: € pro m²
+      min: 0
+      max: 30
+      schritt: 0.5
+      antwort: 15.78
+      aufloesung: 15,78 € (2025). Im Mietspiegel, der bestehende Verträge abbildet, sind es im Schnitt 7,21 €. Neue Verträge kosten also etwa doppelt so viel.
+      quelle: ibb-wmb-2025
+  # Ausgewogen: je zwei richtige und falsche Aussagen; Mythen auf beiden Seiten.
+  stimmt_das:
+    - aussage: Der Volksentscheid 2021 hat die Enteignung der Konzerne direkt beschlossen.
+      stimmt: false
+      erklaerung: 59,1 % stimmten mit Ja. Es war aber nur eine Aufforderung an den Senat, rechtlich nicht bindend.
+      quelle: wiki-dwe
+    - aussage: Das Verfassungsgericht kippte den Mietendeckel, weil er Vermieter zu stark belastete.
+      stimmt: false
+      erklaerung: Berlin war nicht zuständig, weil der Bund das Mietrecht schon geregelt hat. Ob der Deckel verhältnismäßig war, prüfte das Gericht nicht.
+      quelle: bverfg-mietendeckel
+    - aussage: Während des Mietendeckels wurden in Berlin deutlich weniger Wohnungen zur Miete angeboten.
+      stimmt: true
+      erklaerung: Die Zahl der Inserate halbierte sich ungefähr. Gedeckelte Wohnungen waren dafür rund 7 bis 11 % günstiger.
+      quelle: diw-mietendeckel-2021
+    - aussage: Durch eine Vergesellschaftung entsteht keine einzige neue Wohnung.
+      stimmt: true
+      erklaerung: Es wechselt nur der Eigentümer. Befürworter setzen auf dauerhaft niedrigere Mieten im Bestand, Kritiker wollen das Geld lieber in Neubau stecken.
+      quelle: dpa-sondierung
+  vorhersagen:
+    - land: USA
+      frage: San Francisco hat 1994 die Mietpreisbindung auf viele ältere Häuser ausgeweitet. Was passierte?
+      optionen:
+        - Mieter blieben länger, aber es gab weniger Mietwohnungen.
+        - Mieten sanken, und es gab mehr Mietwohnungen.
+        - Nichts Messbares.
+      richtig: 0
+      aufloesung: Betroffene Mieter zogen seltener um und wurden seltener verdrängt. Vermieter boten aber 15 % weniger Mietwohnungen an, etwa durch Umwandlung in Eigentum. Das verteuerte langfristig die übrigen Mieten.
+      quelle: dmq-2019
+    - land: Österreich
+      frage: In Wien wohnen fast drei von zehn Mieterhaushalten im Gemeindebau, auch die Mittelschicht. Was wäre, wenn Berlin über Jahrzehnte so viel selbst baut?
+      optionen:
+        - Viele zahlen weniger, aber wer drin ist, zieht ungern aus.
+        - Der private Wohnungsmarkt verschwindet.
+        - Die Mieten steigen, weil der Staat teuer baut.
+      richtig: null
+      aufloesung: Wien zeigt beides. Die Mieten im städtischen Bestand sind niedrig, aber es wird wenig getauscht, und Alteingesessene haben Vorrang. Ob Berlin das nachmachen kann, ist umstritten. Wien baut seit 100 Jahren.
+      quelle: statat-wohnen-2024
+
+optionen:
+  - id: vergesellschaften
+    titel: Vergesellschaften
+    kurz: Große Konzerne gegen Entschädigung übernehmen und die Wohnungen gemeinwohlorientiert vermieten.
+    kurz_pro: Die Mieten von rund 160.000 Wohnungen bestimmt dann die öffentliche Hand.
+    kurz_contra: Kostet Milliarden und schafft keine neue Wohnung.
+    pro:
+      - typ: wertung
+        text: Wohnungen sind Grundversorgung. In öffentlicher Hand können Mieten dauerhaft niedrig bleiben, ohne Rendite für Aktionäre.
+    contra:
+      - typ: schaetzung
+        text: Der Senat schätzte die Entschädigung 2019 auf 28,8 bis 36 Mrd. €, die Initiative auf 7,3 bis 13,7 Mrd. €. Das Sondierungspapier deckelt sie auf 16 Mrd. €.
+        quellen: [wiki-dwe, dpa-sondierung]
+        unsicherheit: Die Höhe hängt davon ab, wie weit die Entschädigung unter dem Marktwert liegen darf. Das ist rechtlich umstritten.
+    gewinnt: [Mieter der betroffenen Konzerne]
+    kostet: [Landeshaushalt, Aktionäre der Konzerne]
+  - id: anders-regulieren
+    titel: Mieten anders begrenzen
+    kurz: Mietpreisbremse, Mietenstopp oder Mietenaufsicht, ohne Wohnungen zu kaufen.
+    kurz_pro: Wirkt bei allen Vermietern und kostet den Staat wenig.
+    kurz_contra: Bundesrecht setzt Grenzen; das Angebot kann sinken.
+    pro:
+      - typ: wertung
+        text: Regeln für alle Vermieter schützen mehr Mieter als der Kauf einzelner Konzerne und belasten den Haushalt kaum.
+    contra:
+      - typ: fakt
+        text: Den Berliner Mietendeckel erklärte das Bundesverfassungsgericht 2021 für nichtig, weil das Land nicht zuständig war.
+        quellen: [bverfg-mietendeckel]
+    gewinnt: [Mieter mit bestehendem Vertrag]
+    kostet: [Vermieter, Wohnungssuchende]
+  - id: mehr-bauen
+    titel: Bauen statt regulieren
+    kurz: Kraft und Geld in Neubau stecken, Regeln für Bauen und Vermieten lockern.
+    kurz_pro: Jede neue Wohnung hilft Suchenden.
+    kurz_contra: Dauert Jahre; Bauen ist teuer geworden.
+    pro:
+      - typ: wertung
+        text: Knappheit lässt sich nur mit mehr Wohnungen beheben. Wer Vermieter verschreckt, bekommt weniger Angebot.
+    contra:
+      - typ: fakt
+        text: 2025 wurden in Berlin nur 11.027 Wohnungen fertig, 28 % weniger als im Vorjahr.
+        quellen: [afsbb-fertig-2025]
+    gewinnt: [Wohnungssuchende, Bauwirtschaft]
+    kostet: [Mieter, die sofort Schutz brauchen]
+
+erklaerung:
+  - typ: fakt
+    text: Den sieben landeseigenen Wohnungsunternehmen gehören gut 400.000 Wohnungen, rund jede fünfte Berliner Wohnung.
+    quellen: [lwu-2025]
+  - typ: fakt
+    text: Das Abgeordnetenhaus beschloss im März 2026 ein Vergesellschaftungsrahmengesetz. Es enteignet selbst nichts und tritt erst zwei Jahre nach Verkündung in Kraft.
+    quellen: [bw-vergrg]
+  - typ: fakt
+    text: Die Zitate unten stammen aus den Bundestagswahlprogrammen 2025. Berliner Landesverbände können anders stehen. So trägt die Berliner SPD im Sondierungspapier die Vergesellschaftung mit.
+    quellen: [dpa-sondierung]
+
+zielkonflikte:
+  - typ: wertung
+    text: Vergesellschaftung schützt die heutigen Mieter der Konzerne dauerhaft, kostet aber Milliarden, die nicht in Neubau fließen. Neubau hilft Suchenden, aber erst in Jahren. Strenge Mietregeln wirken sofort, können aber das Angebot verkleinern.
+
+parteien:
+  - partei: AfD
+    option: mehr-bauen
+    beleg: "Ausufernde gesetzliche Vorgaben zum Bau- und Mietrecht, wie das sogenannte Heizungsgesetz, behindern die Erstellung preiswerter Wohnungen. Wir werden den Wohnungsbau von diesen Fesseln befreien, damit sich in Zukunft jeder Bürger eine Wohnung oder ein Haus leisten kann."
+    seite: "36"
+    quelle: wahlprogramm-2025-afd
+  - partei: CDU/CSU
+    option: mehr-bauen
+    beleg: "Deutschland ist Mieterland. Wir stehen für einen wirksamen und angemessenen Mieterschutz – dazu gehören auch die Regeln zur Miethöhe. Um den Markt zu entspannen, hilft nur mehr Angebot."
+    seite: "70–71"
+    quelle: wahlprogramm-2025-cdu-csu
+  - partei: Die Linke
+    option: vergesellschaften
+    beleg: "Wir stehen an der Seite von Deutsche Wohnen & Co enteignen. Wir wollen den Wohnbestand von Immobilienkonzernen mit mehr als 3 000 Wohnungen vergesellschaften und in eine Anstalt öffentlichen Rechts mit demokratischer Verwaltung überführen."
+    seite: "9"
+    quelle: wahlprogramm-2025-die-linke
+  - partei: Grüne
+    option: anders-regulieren
+    beleg: "Wir werden in angespannten Wohnungsmärkten einen Mietenstopp ermöglichen."
+    seite: "69"
+    quelle: wahlprogramm-2025-gruene
+  - partei: SPD
+    option: anders-regulieren
+    beleg: "Die Mietpreisbremse soll unbefristet und auch für Immobilien, die bis 2019 bezogen wurden, gelten, um langfristig für stabile und bezahlbare Mieten in angespannten Wohnungsmärkten zu sorgen."
+    seite: "20"
+    quelle: wahlprogramm-2025-spd
+
+quellen:
+  - id: wiki-dwe
+    titel: Deutsche Wohnen & Co. enteignen (mit Ergebnis des Volksentscheids laut Landesabstimmungsleiter)
+    herausgeber: Wikipedia
+    jahr: 2026
+    url: https://de.wikipedia.org/wiki/Deutsche_Wohnen_%26_Co._enteignen
+    art: presse
+  - id: wiki-agh-2026
+    titel: Wahl zum Abgeordnetenhaus von Berlin 2026
+    herausgeber: Wikipedia
+    jahr: 2026
+    url: https://de.wikipedia.org/wiki/Wahl_zum_Abgeordnetenhaus_von_Berlin_2026
+    art: presse
+  - id: dpa-sondierung
+    titel: Vergesellschaftung soll kommen – was könnte sie bringen?
+    herausgeber: dpa (via infranken.de)
+    jahr: 2026
+    url: https://www.infranken.de/deutschland/vergesellschaftung-soll-kommen-was-koennte-sie-bringen-art-6404967
+    art: presse
+  - id: stmb-koa
+    titel: Aus für Pläne zu Vergesellschaftung von Wohnungen
+    herausgeber: Bayerisches Staatsministerium für Wohnen, Bau und Verkehr
+    jahr: 2026
+    url: https://stmb.bayern.de/med/pressemitteilungen/pressearchiv/2026/78/index.php
+    art: amtlich
+  - id: beck-bundesgesetz
+    titel: Gesetz gegen Vergesellschaftung (Meinungsbeitrag)
+    herausgeber: beck-aktuell
+    jahr: 2026
+    url: https://www.beck-aktuell.de/heute-im-recht/meinung/vergesellschaftung-berlin-wohnraum-gesetz-gegen-vergesellschaftung-2026-11-30
+    art: presse
+  - id: afsbb-mz-wohnen
+    titel: Mikrozensus – Wohnsituation in Berlin 2022
+    herausgeber: Amt für Statistik Berlin-Brandenburg
+    jahr: 2023
+    url: https://www.statistik-berlin-brandenburg.de/f-i-2-4j
+    art: amtlich
+  - id: ibb-wmb-2025
+    titel: IBB Wohnungsmarktbericht 2025 – Zusammenfassung
+    herausgeber: Investitionsbank Berlin
+    jahr: 2026
+    url: https://www.ibb.de/media/dokumente/publikationen/berliner-wohnungsmarkt/wohnungsmarktbericht/2025/ibb-wmb-2025-zusammenfassung_de.pdf
+    art: amtlich
+  - id: bverfg-mietendeckel
+    titel: Berliner Mietendeckel nichtig (Pressemitteilung 28/2021, 2 BvF 1/20)
+    herausgeber: Bundesverfassungsgericht
+    jahr: 2021
+    url: https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2021/bvg21-028.html
+    art: gesetz
+  - id: diw-mietendeckel-2021
+    titel: "Die unmittelbaren Auswirkungen des Berliner Mietendeckels: Wohnungen günstiger, aber schwieriger zu finden (Wochenbericht 8/2021)"
+    herausgeber: DIW Berlin
+    jahr: 2021
+    url: https://www.diw.de/de/diw_01.c.811698.de/publikationen/wochenberichte/2021_08_3/die_unmittelbaren_auswirkungen_des_berliner_mietendeckels__wohnungen_guenstiger__aber_schwieriger_zu_finden.html
+    art: wissenschaft
+  - id: dmq-2019
+    titel: "The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality: Evidence from San Francisco (American Economic Review)"
+    herausgeber: Diamond, McQuade, Qian
+    jahr: 2019
+    url: https://www.aeaweb.org/doi/10.1257/aer.20181289
+    art: wissenschaft
+  - id: statat-wohnen-2024
+    titel: Wohnen 2024 (Mikrozensus)
+    herausgeber: Statistik Austria
+    jahr: 2025
+    url: https://www.statistik.at/fileadmin/publications/Wohnen_2024_Web-barrierefrei.pdf
+    art: international
+  - id: lwu-2025
+    titel: Berlin hat 404.170 landeseigene Wohnungen
+    herausgeber: entwicklungsstadt.de
+    jahr: 2026
+    url: https://www.entwicklungsstadt.de/berlin-landeseigene-wohnungen-statistik-2025/
+    art: presse
+  - id: bw-vergrg
+    titel: Abgeordnetenhaus beschließt Vergesellschaftungsrahmengesetz
+    herausgeber: Berliner Wirtschaft (IHK Berlin)
+    jahr: 2026
+    url: https://www.berliner-wirtschaft.de/politik/abgeordnetenhaus-beschliesst-vergesellschaftungsrahmengesetz
+    art: verband
+  - id: afsbb-fertig-2025
+    titel: Baufertigstellungen 2025 in Berlin
+    herausgeber: Amt für Statistik Berlin-Brandenburg
+    jahr: 2026
+    url: https://www.statistik-berlin-brandenburg.de/presse/2026/59-baufertigstellungen-2025-berlin
+    art: amtlich
+  - id: wahlprogramm-2025-afd
+    titel: "Zeit für Deutschland. Programm der Alternative für Deutschland für die Wahl zum 21. Deutschen Bundestag"
+    herausgeber: Alternative für Deutschland
+    jahr: 2025
+    url: https://www.afd.de/wp-content/uploads/2025/02/AfD_Bundestagswahlprogramm2025_web.pdf
+    art: partei
+  - id: wahlprogramm-2025-cdu-csu
+    titel: "Politikwechsel für Deutschland. Wahlprogramm von CDU und CSU"
+    herausgeber: CDU Deutschlands / CSU
+    jahr: 2025
+    url: https://www.cdu.de/app/uploads/2025/01/km_btw_2025_wahlprogramm_langfassung_ansicht.pdf
+    art: partei
+  - id: wahlprogramm-2025-die-linke
+    titel: "Alle wollen regieren. Wir wollen verändern. Reichtum teilen. Preise senken. Füreinander. Wahlprogramm zur Bundestagswahl 2025"
+    herausgeber: Die Linke
+    jahr: 2025
+    url: https://www.die-linke.de/fileadmin/user_upload/Wahlprogramm_Langfassung_Linke-BTW25_01.pdf
+    art: partei
+  - id: wahlprogramm-2025-gruene
+    titel: "Zusammen wachsen – Regierungsprogramm 2025"
+    herausgeber: Bündnis 90/Die Grünen
+    jahr: 2025
+    url: https://cms.gruene.de/uploads/assets/20250205_Regierungsprogramm_DIGITAL_DINA5.pdf
+    art: partei
+  - id: wahlprogramm-2025-spd
+    titel: "Mehr für Dich. Besser für Deutschland. Regierungsprogramm der SPD für die Bundestagswahl 2025"
+    herausgeber: SPD
+    jahr: 2025
+    url: https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/2025_SPD_Regierungsprogramm.pdf
+    art: partei

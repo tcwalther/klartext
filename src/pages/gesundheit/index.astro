@@ -12,8 +12,8 @@ import EntwurfHinweis from '../../components/EntwurfHinweis.astro';
 import { getCollection } from 'astro:content';
 import { getFragen, getBereiche, frageUrl, inhaltsEbenen } from '../../lib/content';
 
-const bereiche = await getBereiche();
-const fragen = await getFragen();
+const bereiche = (await getBereiche()).filter((b) => b.data.thema === 'gesundheit');
+const fragen = await getFragen('gesundheit');
 const system = (await getCollection('system')).find((s) => s.id === 'gesundheit');
 const sd = system?.data;
 

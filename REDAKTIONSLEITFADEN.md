@@ -166,3 +166,6 @@ Eine Runde zeigt nur eine Auswahl. Diese Auswahl darf nicht kippen, auch wenn je
 - **Prüffrage:** Wer die Runde spielt und vorher keine Meinung hatte, darf am Ende nicht nur bei einer Antwort landen können. Lesen eine Testerin oder ein Tester aus der Runde eine Empfehlung heraus, wird die Auswahl überarbeitet.
 - **Interessenquellen nennen.** Stammt eine Zahl von einem Verband, steht das in der Erklärung („laut einem Institut der Privatversicherer“).
 - **Kurz:** Aussage höchstens 140 Zeichen, Erklärung höchstens 220, ein Gedanke pro Karte.
+- **Zitate verraten nichts.** Ein Zitat im Parteiquiz darf den Namen der Partei nicht enthalten (der Build prüft das).
+- **Gedankenexperimente** („Was passiert, wenn …?“) stützen sich auf Erfahrungen anderer Länder oder Studien. Ist die Übertragung auf Deutschland nicht belegt, ist die Karte „umstritten“ (`richtig: null`): Die Auflösung nennt dann beide Seiten, und die Karte zählt nicht als Überraschung.
+- **Rechner und Spiele** (Umzugsrechner, Tauschspiel, Lücke) sollen einen Mechanismus erlebbar machen, nicht eine Lösung nahelegen. Die Auflösung nennt, was in der Wirklichkeit dagegen spricht oder dafür.

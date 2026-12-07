@@ -11,12 +11,11 @@ const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} – ${SITE.
 const path = Astro.url.pathname;
 const nav = [
   { href: '/gesundheit/', label: 'Gesundheit' },
-  { href: '/gesundheit/fragen/', label: 'Fragen' },
+  { href: '/wohnen/', label: 'Wohnen' },
   { href: '/mein-bild/', label: 'Mein Bild' },
   { href: '/methodik/', label: 'Methodik', desktop: true },
 ];
-const isActive = (href: string) =>
-  href === '/gesundheit/' ? path === href || (path.startsWith('/gesundheit/') && !path.startsWith('/gesundheit/fragen/')) : path.startsWith(href);
+const isActive = (href: string) => path.startsWith(href);
 ---
 
 <!doctype html>

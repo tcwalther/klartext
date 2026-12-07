@@ -1,0 +1,18 @@
+---
+/** „Genau wissen“: alle Inhalte einer Frage flach untereinander, sachlich, mit Quellen. */
+import FrageSeite from '../../../components/FrageSeite.astro';
+import { getFragen, themaVon } from '../../../lib/content';
+import { THEMEN } from '../../../lib/themen';
+
+export async function getStaticPaths() {
+  const pfade = [];
+  for (const t of THEMEN) {
+    const fragen = await getFragen(t.id);
+    pfade.push(...fragen.map((frage, i) => ({ params: { thema: t.id, frage: frage.id }, props: { frage, prev: fragen[i - 1], next: fragen[i + 1] } })));
+  }
+  return pfade;
+}
+const { frage, prev, next } = Astro.props;
+---
+
+<FrageSeite frage={frage} prev={prev} next={next} genau />

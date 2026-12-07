@@ -16,6 +16,7 @@ import Video from '../components/Video.astro';
 import AntwortBox from '../islands/AntwortBox.tsx';
 import HebelRechner from '../islands/HebelRechner.tsx';
 import { getFragen, getBereiche, quellenNummern, ebenenVon, frageKurz, frageUrl, md, istKompakt, inhaltsEbenen } from '../lib/content';
+import { thema as themaVonId } from '../lib/themen';
 import { buchstabe } from '../lib/optionen';
 
 interface Props {
@@ -28,6 +29,7 @@ interface Props {
 const { frage, prev, next, genau = false } = Astro.props;
 const d = frage.data;
 const bereich = (await getBereiche()).find((b) => b.id === d.bereich)!;
+const themaInfo = themaVonId(bereich.data.thema);
 const alleFragen = await getFragen();
 const nums = quellenNummern(frage);
 const ebenen = genau ? inhaltsEbenen(frage) : ebenenVon(frage);
@@ -140,9 +142,9 @@ const kurzTitel: Record<string, string> = {
 
     <article data-frage={frage.id} class="min-w-0 max-w-[44rem]">
       <nav class="kicker mb-3" aria-label="Brotkrumen">
-        <a href="/gesundheit/" class="hover:text-ink no-underline">Gesundheit</a>
+        <a href={`/${themaInfo.id}/`} class="hover:text-ink no-underline">{themaInfo.titel}</a>
         <span aria-hidden="true" class="mx-1.5">/</span>
-        <a href={`/gesundheit/#bereich-${bereich.id}`} class="hover:text-ink no-underline">{bereich.data.titel}</a>
+        <a href={`/${themaInfo.id}/#bereich-${bereich.id}`} class="hover:text-ink no-underline">{bereich.data.titel}</a>
       </nav>
 
       <header class="mb-6">

@@ -6,13 +6,18 @@
 import Layout from '../../layouts/Layout.astro';
 import FrageSeite from '../../components/FrageSeite.astro';
 import Runde from '../../islands/Runde.tsx';
-import { getFragen, getBereiche, frageUrl, md } from '../../lib/content';
+import { getFragen, getBereiche, frageUrl, themaVon, md } from '../../lib/content';
+import { THEMEN } from '../../lib/themen';
 import { PARTEIEN } from '../../lib/parteien';
 import { buchstabe } from '../../lib/optionen';
 
 export async function getStaticPaths() {
-  const fragen = await getFragen();
-  return fragen.map((frage, i) => ({ params: { frage: frage.id }, props: { frage, prev: fragen[i - 1], next: fragen[i + 1] } }));
+  const pfade = [];
+  for (const t of THEMEN) {
+    const fragen = await getFragen(t.id);
+    pfade.push(...fragen.map((frage, i) => ({ params: { thema: t.id, frage: frage.id }, props: { frage, prev: fragen[i - 1], next: fragen[i + 1] } })));
+  }
+  return pfade;
 }
 
 const { frage, prev, next } = Astro.props;
@@ -21,7 +26,8 @@ const r = d.runde;
 
 let rundeProps = null;
 if (r) {
-  const fragen = await getFragen();
+  const themaId = themaVon(frage.id);
+  const fragen = await getFragen(themaId);
   const bereiche = await getBereiche();
   const kapitel = fragen.filter((f) => f.data.bereich === d.bereich && f.data.runde);
   const nr = kapitel.findIndex((f) => f.id === frage.id);
@@ -38,6 +44,13 @@ if (r) {
     const q = quelle(p.quelle);
     return [{ partei, option: p.option, optionTitel: optTitel.get(p.option) ?? '', beleg: p.beleg, seite: p.seite, programm: q?.titel ?? '', url: q?.url ?? null }];
   });
+  // Höchstens drei Zitate, möglichst zu verschiedenen Antworten (Ausgewogenheit), sonst alphabetisch
+  const auswahlZitate = <T extends { option: string; partei: string }>(alle: T[]) => {
+    const gewaehlt: T[] = [];
+    for (const z of alle) if (gewaehlt.length < 3 && !gewaehlt.some((g) => g.option === z.option)) gewaehlt.push(z);
+    for (const z of alle) if (gewaehlt.length < 3 && !gewaehlt.includes(z)) gewaehlt.push(z);
+    return PARTEIEN.flatMap((p) => gewaehlt.filter((g) => g.partei === p));
+  };
   const z = d.zusammenhaenge?.rechner;
   rundeProps = {
     frage: {
@@ -53,15 +66,18 @@ if (r) {
       : (() => {
           const f = fragen[fragen.findIndex((x) => x.id === frage.id) + 1];
           return f
-            ? { url: `/gesundheit/fragen/?frage=${f.id}`, label: 'Nächste Frage', titel: f.data.kurzfrage ?? f.data.titel }
+            ? { url: `/${themaId}/fragen/?frage=${f.id}`, label: 'Nächste Frage', titel: f.data.kurzfrage ?? f.data.titel }
             : { url: '/feedback/', label: 'Das war’s fürs Erste', titel: 'Wie fandest du es?' };
         })(),
     optionen: d.optionen.map((o, i) => ({ id: o.id, titel: o.titel, buchstabe: buchstabe(i), pro: o.kurz_pro ?? null, contra: o.kurz_contra ?? null })),
     kurzErklaert: (d.kurz_erklaert ?? []).map((a) => ({ typ: a.typ, html: md(a.text) })),
     schaetzen: r.schaetzen.map((s) => ({ ...s, quelle: quelle(s.quelle) })),
     stimmtDas: r.stimmt_das.map((s) => ({ ...s, quelle: quelle(s.quelle) })),
+    vorhersagen: r.vorhersagen.map((v) => ({ ...v, quelle: quelle(v.quelle) })),
+    umzug: r.umzug ? { ...r.umzug, quelle_alt: quelle(r.umzug.quelle_alt), quelle_neu: quelle(r.umzug.quelle_neu) } : null,
+    tausch: r.tausch ? { ...r.tausch, quelle: quelle(r.tausch.quelle) } : null,
     schnipsel: r.schnipsel.map((s) => ({ ...s, datei: `/schnipsel/${s.datei}`, untertitel: s.untertitel ? `/schnipsel/${s.untertitel}` : null })),
-    zitate: zitate.length >= 2 ? zitate.slice(0, 3) : [],
+    zitate: zitate.length >= 2 ? auswahlZitate(zitate) : [],
     ohneAussage: PARTEIEN.filter((p) => !d.parteien.some((x) => x.partei === p)),
     luecke: z
       ? {

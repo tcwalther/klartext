@@ -18,6 +18,15 @@ type Props = {
   kurzErklaert: { typ: string; html: string }[];
   schaetzen: { frage: string; einheit: string; min: number; max: number; schritt: number; antwort: number; aufloesung: string; quelle: Quelle }[];
   stimmtDas: { aussage: string; stimmt: boolean; erklaerung: string; quelle: Quelle }[];
+  vorhersagen: { land?: string | undefined; frage: string; optionen: string[]; richtig: number | null; aufloesung: string; quelle: Quelle }[];
+  umzug: {
+    person: string; text: string; alt_flaeche: number; alt_miete_qm: number; neu_miete_qm: number; min_flaeche: number;
+    aufloesung: string; quelle_alt: Quelle; quelle_neu: Quelle;
+  } | null;
+  tausch: {
+    haushalte: { id: string; name: string; zimmer: number; ort: string; will_zimmer_min: number; will_zimmer_max: number; will_ort?: string | undefined; grund: string }[];
+    aufloesung: string; quelle: Quelle;
+  } | null;
   schnipsel: { datei: string; untertitel: string | null; titel: string; absender: string; original_url: string; original_titel: string }[];
   zitate: { partei: string; option: string; optionTitel: string; beleg: string; seite: string; programm: string; url: string | null }[];
   ohneAussage: string[];
@@ -31,6 +40,9 @@ type Karte =
   | { art: 'video'; id: string; i: number }
   | { art: 'zitat'; id: string; i: number }
   | { art: 'luecke'; id: string }
+  | { art: 'vorhersage'; id: string; i: number }
+  | { art: 'umzug'; id: string }
+  | { art: 'tausch'; id: string }
   | { art: 'entscheidung'; id: string }
   | { art: 'auswertung'; id: string };
 
@@ -42,6 +54,9 @@ const FARBE: Record<Karte['art'], { bg: string; fg: string }> = {
   video: { bg: '#0b0c0c', fg: '#fff' },
   zitat: { bg: 'var(--spiel-4)', fg: '#fff' },
   luecke: { bg: 'var(--spiel-5)', fg: '#fff' },
+  vorhersage: { bg: 'var(--spiel-3)', fg: '#fff' },
+  umzug: { bg: 'var(--spiel-5)', fg: '#fff' },
+  tausch: { bg: 'var(--spiel-4)', fg: '#fff' },
   entscheidung: { bg: 'var(--spiel-1)', fg: '#fff' },
   auswertung: { bg: 'var(--surface)', fg: 'var(--ink)' },
 };
@@ -52,6 +67,9 @@ const KICKER: Record<Karte['art'], string> = {
   video: 'Kurz erklärt',
   zitat: 'Wer fordert das?',
   luecke: 'Schließ die Lücke',
+  vorhersage: 'Gedankenexperiment',
+  umzug: 'Rechne mal',
+  tausch: 'Tausch mal',
   entscheidung: 'Und jetzt?',
   auswertung: 'Geschafft',
 };
@@ -69,9 +87,13 @@ export default function Runde(p: Props) {
     const st = p.stimmtDas.map((_, i) => ({ art: 'stimmt' as const, id: `stimmt-${i}`, i }));
     const v = p.schnipsel.map((_, i) => ({ art: 'video' as const, id: `video-${i}`, i }));
     const z = p.zitate.map((_, i) => ({ art: 'zitat' as const, id: `zitat-${i}`, i }));
+    const vh = p.vorhersagen.map((_, i) => ({ art: 'vorhersage' as const, id: `vorhersage-${i}`, i }));
     if (s[0]) k.push(s[0]);
     k.push(...st.slice(0, 2));
+    if (p.umzug) k.push({ art: 'umzug', id: 'umzug' });
+    if (p.tausch) k.push({ art: 'tausch', id: 'tausch' });
     k.push(...s.slice(1));
+    k.push(...vh);
     k.push(...v);
     k.push(...z);
     k.push(...st.slice(2));
@@ -87,7 +109,7 @@ export default function Runde(p: Props) {
   // Muss die Karte erst beantwortet werden, bevor es weitergeht?
   const erledigt = (k: Karte) => {
     if (k.art === 'bauch') return !!stand.bauch;
-    if (k.art === 'schaetzen' || k.art === 'stimmt' || k.art === 'zitat') return k.id in ergebnisse;
+    if (k.art === 'schaetzen' || k.art === 'stimmt' || k.art === 'zitat' || k.art === 'vorhersage' || k.art === 'tausch') return k.id in ergebnisse;
     if (k.art === 'entscheidung') return !!entscheidung;
     return true;
   };
@@ -196,6 +218,11 @@ export default function Runde(p: Props) {
           <Zitat z={p.zitate[karte.i]!} ohneAussage={p.ohneAussage} ergebnis={ergebnisse[karte.id]} onAntwort={(richtig) => ergebnis(karte.id, richtig)} />
         )}
         {karte.art === 'luecke' && p.luecke && <Luecke l={p.luecke} />}
+        {karte.art === 'vorhersage' && (
+          <Vorhersage v={p.vorhersagen[karte.i]!} ergebnis={ergebnisse[karte.id]} onAntwort={(richtig) => ergebnis(karte.id, richtig)} />
+        )}
+        {karte.art === 'umzug' && p.umzug && <Umzug u={p.umzug} />}
+        {karte.art === 'tausch' && p.tausch && <Tausch t={p.tausch} geloest={karte.id in ergebnisse} onGeloest={(ohneHilfe) => ergebnis(karte.id, ohneHilfe)} />}
         {karte.art === 'entscheidung' && (
           <AntwortKarte
             frage={p.frage.kurzfrage}
@@ -499,7 +526,10 @@ function Luecke({ l }: { l: NonNullable<Props['luecke']> }) {
 
 function Auswertung(props: { p: Props; karten: Karte[]; bauch?: string | undefined; entscheidung?: string | undefined; ergebnisse: Record<string, boolean>; onNeu: () => void }) {
   const { p, karten, bauch, entscheidung, ergebnisse } = props;
-  const ratekarten = karten.filter((k) => k.art === 'schaetzen' || k.art === 'stimmt' || k.art === 'zitat');
+  // Gezählt wird nur, was eine richtige Antwort hat (umstrittene Gedankenexperimente nicht)
+  const ratekarten = karten.filter(
+    (k) => k.art === 'schaetzen' || k.art === 'stimmt' || k.art === 'zitat' || (k.art === 'vorhersage' && p.vorhersagen[k.i]!.richtig !== null),
+  );
   const richtig = ratekarten.filter((k) => ergebnisse[k.id]).length;
   const titel = (id?: string) => p.optionen.find((o) => o.id === id)?.titel;
   const meinung =
@@ -550,6 +580,204 @@ function Auswertung(props: { p: Props; karten: Karte[]; bauch?: string | undefin
           Runde neu starten
         </button>
       </div>
+    </div>
+  );
+}
+
+/** Gedankenexperiment: Antwort antippen, dann Auflösung. Bei umstrittenen Fragen gibt es kein Richtig oder Falsch. */
+function Vorhersage({ v, ergebnis, onAntwort }: { v: Props['vorhersagen'][number]; ergebnis?: boolean | undefined; onAntwort: (richtig: boolean) => void }) {
+  const [wahl, setWahl] = useState<number | null>(null);
+  const beantwortet = ergebnis !== undefined;
+  const umstritten = v.richtig === null;
+  const farbe = umstritten ? '#fff' : ergebnis ? 'var(--richtig)' : 'var(--falsch)';
+  return (
+    <div class="flex flex-col gap-4 flex-1">
+      {v.land && <p class="text-sm font-semibold opacity-90">Beispiel: {v.land}</p>}
+      <Gross>{v.frage}</Gross>
+      <div class="grid gap-2 mt-auto" role="group" aria-label="Was passiert?">
+        {v.optionen.map((o, i) => {
+          const istRichtig = !umstritten && i === v.richtig;
+          const gewaehlt = wahl === i;
+          return (
+            <Weiss
+              key={o}
+              aria-pressed={gewaehlt}
+              disabled={beantwortet}
+              onClick={() => {
+                setWahl(i);
+                onAntwort(umstritten || i === v.richtig);
+              }}
+              style={
+                beantwortet && istRichtig
+                  ? { outline: '3px solid #fff', outlineOffset: '2px' }
+                  : beantwortet && gewaehlt
+                    ? { opacity: 0.75 }
+                    : undefined
+              }
+            >
+              <span class="shrink-0 w-5 text-center" aria-hidden="true">{beantwortet ? (istRichtig ? '✓' : gewaehlt ? '✗' : '') : ''}</span>
+              {o}
+            </Weiss>
+          );
+        })}
+      </div>
+      {beantwortet && (
+        <div class="rounded-xl p-4" style={{ background: farbe, color: umstritten ? '#0b0c0c' : '#fff' }}>
+          <p class="font-bold text-lg">{umstritten ? 'Darüber wird gestritten.' : ergebnis ? '✓ Gut eingeschätzt!' : '✗ Eher nicht.'}</p>
+          <p class="mt-1">{v.aufloesung}</p>
+          <QuelleZeile q={v.quelle} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Umzugsrechner: Wie klein müsste die neue Wohnung sein, damit sie nicht mehr kostet als die alte? */
+function Umzug({ u }: { u: NonNullable<Props['umzug']> }) {
+  const [flaeche, setFlaeche] = useState(Math.round(u.alt_flaeche * 0.6));
+  const euro = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+  const qm = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const alt = u.alt_flaeche * u.alt_miete_qm;
+  const neu = flaeche * u.neu_miete_qm;
+  const diff = neu - alt;
+  const gleich = alt / u.neu_miete_qm; // Fläche, bei der die neue Wohnung gleich viel kostet
+  return (
+    <div class="flex flex-col gap-4 flex-1">
+      <Gross>
+        {u.person} {u.text} Wie klein müsste ihre neue Wohnung sein, damit sie nicht mehr zahlt?
+      </Gross>
+      <div class="grid grid-cols-2 gap-2 text-[#0b0c0c]">
+        <div class="rounded-xl bg-white p-3">
+          <div class="text-xs font-bold uppercase tracking-wide opacity-70">Heute</div>
+          <div class="text-2xl font-bold tabular-nums">{u.alt_flaeche} m²</div>
+          <div class="tabular-nums">{euro.format(alt)} € im Monat</div>
+          <div class="text-xs opacity-70">{qm.format(u.alt_miete_qm)} €/m², alter Vertrag</div>
+        </div>
+        <div class="rounded-xl bg-white p-3">
+          <div class="text-xs font-bold uppercase tracking-wide opacity-70">Neue Wohnung</div>
+          <div class="text-2xl font-bold tabular-nums">{flaeche} m²</div>
+          <div class="tabular-nums">{euro.format(neu)} € im Monat</div>
+          <div class="text-xs opacity-70">{qm.format(u.neu_miete_qm)} €/m², heute</div>
+        </div>
+      </div>
+      <label class="block">
+        <span class="sr-only">Größe der neuen Wohnung in Quadratmetern</span>
+        <input
+          type="range"
+          class="schieber w-full"
+          min={u.min_flaeche}
+          max={u.alt_flaeche}
+          step={1}
+          value={flaeche}
+          onInput={(e) => setFlaeche(Number((e.target as HTMLInputElement).value))}
+        />
+      </label>
+      <p class="text-lg font-bold" aria-live="polite">
+        {diff > 0
+          ? `${euro.format(diff)} € mehr im Monat – für ${u.alt_flaeche - flaeche} m² weniger.`
+          : `${euro.format(-diff)} € weniger im Monat.`}
+      </p>
+      <div class="mt-auto rounded-xl bg-white/15 p-4">
+        <p>
+          Gleich teuer wäre erst eine Wohnung mit <strong>{euro.format(gleich)} m²</strong>. {u.aufloesung}
+        </p>
+        <QuelleZeile q={u.quelle_alt} />
+        {u.quelle_neu?.titel !== u.quelle_alt?.titel && <QuelleZeile q={u.quelle_neu} />}
+      </div>
+    </div>
+  );
+}
+
+/** Tauschspiel: Zwei Haushalte antippen, um ihre Wohnungen zu tauschen. Passt kein Paar, hilft der Ringtausch. */
+function Tausch({ t, geloest, onGeloest }: { t: NonNullable<Props['tausch']>; geloest: boolean; onGeloest: (ohneHilfe: boolean) => void }) {
+  type H = (typeof t.haushalte)[number];
+  const passt = (h: H, w: H) =>
+    w.zimmer >= h.will_zimmer_min && w.zimmer <= h.will_zimmer_max && (!h.will_ort || h.will_ort === w.ort);
+  const warum = (h: H, w: H) => {
+    if (w.zimmer < h.will_zimmer_min) return `${h.name}: ${w.zimmer} Zimmer sind zu klein.`;
+    if (w.zimmer > h.will_zimmer_max) return `${h.name}: ${w.zimmer} Zimmer sind zu groß.`;
+    if (h.will_ort && h.will_ort !== w.ort) return `${h.name} will in ${h.will_ort} bleiben, nicht nach ${w.ort}.`;
+    return '';
+  };
+  // Ringtausch: Jeder bekommt die Wohnung, die zu ihm passt (falls es eine solche Zuordnung gibt)
+  const ring = useMemo(() => {
+    const hs = t.haushalte;
+    const perm = (a: number[]): number[][] => (a.length <= 1 ? [a] : a.flatMap((x, i) => perm([...a.slice(0, i), ...a.slice(i + 1)]).map((r) => [x, ...r])));
+    return perm(hs.map((_, i) => i)).find((pm) => pm.every((j, i) => j !== i && passt(hs[i]!, hs[j]!))) ?? null;
+  }, [t]);
+  const [auswahl, setAuswahl] = useState<number | null>(null);
+  const [meldung, setMeldung] = useState<{ ok: boolean; text: string } | null>(null);
+  const [versuche, setVersuche] = useState(0);
+  const [fertig, setFertig] = useState(geloest);
+
+  const tippe = (i: number) => {
+    if (fertig) return;
+    if (auswahl === null || auswahl === i) {
+      setAuswahl(auswahl === i ? null : i);
+      setMeldung(null);
+      return;
+    }
+    const a = t.haushalte[auswahl]!;
+    const b = t.haushalte[i]!;
+    const gruende = [warum(a, b), warum(b, a)].filter(Boolean);
+    setVersuche((v) => v + 1);
+    setAuswahl(null);
+    if (gruende.length === 0) {
+      setMeldung({ ok: true, text: `${a.name} und ${b.name} tauschen. Beide sind zufrieden.` });
+      setFertig(true);
+      onGeloest(true);
+    } else setMeldung({ ok: false, text: `Passt nicht. ${gruende.join(' ')}` });
+  };
+
+  return (
+    <div class="flex flex-col gap-3 flex-1">
+      <Gross>Tippe zwei Haushalte an, um ihre Wohnungen zu tauschen.</Gross>
+      <ul class="grid gap-2">
+        {t.haushalte.map((h, i) => (
+          <li key={h.id}>
+            <button
+              type="button"
+              onClick={() => tippe(i)}
+              aria-pressed={auswahl === i}
+              class="w-full text-left rounded-xl bg-white text-[#0b0c0c] px-4 py-3"
+              style={auswahl === i ? { outline: '3px solid #fff', outlineOffset: '3px' } : undefined}
+            >
+              <span class="block font-bold">{h.name}</span>
+              <span class="block text-sm">
+                Hat: {h.zimmer} Zimmer in {h.ort} · Sucht: {h.will_zimmer_min === h.will_zimmer_max ? h.will_zimmer_min : `${h.will_zimmer_min}–${h.will_zimmer_max}`} Zimmer
+                {h.will_ort ? ` in ${h.will_ort}` : ''}
+              </span>
+              <span class="block text-xs opacity-70">{h.grund}</span>
+              {fertig && ring && <span class="block text-sm font-semibold mt-1">→ zieht in die Wohnung von {t.haushalte[ring[i]!]!.name}</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {meldung && (
+        <p class="rounded-xl p-3 font-semibold" style={{ background: meldung.ok ? 'var(--richtig)' : 'rgba(0,0,0,0.25)' }} aria-live="polite">
+          {meldung.ok ? '✓ ' : '✗ '}
+          {meldung.text}
+        </p>
+      )}
+      {!fertig && versuche >= 2 && ring && (
+        <button
+          type="button"
+          class="rounded-xl bg-white text-[#0b0c0c] font-bold py-3"
+          onClick={() => {
+            setFertig(true);
+            setMeldung({ ok: true, text: 'Ringtausch: Jeder zieht weiter, und alle sind zufrieden.' });
+            onGeloest(false);
+          }}
+        >
+          Ringtausch versuchen
+        </button>
+      )}
+      {fertig && (
+        <div class="mt-auto rounded-xl bg-white/15 p-4">
+          <p>{t.aufloesung}</p>
+          <QuelleZeile q={t.quelle} />
+        </div>
+      )}
     </div>
   );
 }

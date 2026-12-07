@@ -26,7 +26,7 @@ export default function MeinBild({ fragen, bereiche, spannungen }: Props) {
           Sobald du einige Fragen beantwortet hast, erscheint hier eine Übersicht. Auch „Kann ich nicht entscheiden“ zählt
           als Antwort.
         </p>
-        <a href="/gesundheit/fragen/" class="btn btn-primary mt-5">
+        <a href="/" class="btn btn-primary mt-5">
           Mit den Fragen beginnen →
         </a>
       </div>

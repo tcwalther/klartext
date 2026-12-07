@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const seiten = ['/', '/gesundheit/', '/gesundheit/fragen/', '/mein-bild/', '/methodik/', '/quellen/', '/feedback/'];
+const seiten = ['/', '/gesundheit/', '/gesundheit/fragen/', '/wohnen/', '/wohnen/fragen/', '/mein-bild/', '/methodik/', '/quellen/', '/feedback/'];
 
 for (const pfad of seiten) {
   test(`${pfad} lädt ohne Fehler und ohne horizontales Scrollen`, async ({ page }) => {
@@ -19,7 +19,9 @@ test('alle Fragen- und „Genau wissen“-Seiten laden, nichts wird abgeschnitte
   const fragen = await page.locator('#bereiche a[href^="/gesundheit/"]:not([href*="fragen"])').evaluateAll((as) =>
     as.map((a) => a.getAttribute('href')!),
   );
-  expect(fragen.length).toBeGreaterThan(0);
+  await page.goto('/wohnen/');
+  fragen.push(...(await page.locator('main ol a[href^="/wohnen/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))));
+  expect(fragen.length).toBeGreaterThan(3);
   // Jede Frage: ihre Seite (Runde oder Ebenen) und die flache Seite „Genau wissen“
   const links = fragen.flatMap((h) => [h, `${h}genau/`]);
   for (const href of links) {
@@ -147,4 +149,49 @@ test('Runde lädt nichts von YouTube oder Google', async ({ page }) => {
   await page.locator('section.karte').getByRole('button', { name: /Mehr Steuergeld/ }).click();
   await page.waitForLoadState('networkidle');
   expect(fremd).toEqual([]);
+});
+
+test('Wohnen: Umzugsrechner, Tauschspiel und Gedankenexperiment', async ({ page }) => {
+  const fehler: string[] = [];
+  page.on('pageerror', (e) => fehler.push(e.message));
+  await page.goto('/wohnen/wohnen-verteilung/');
+  const karte = page.locator('section.karte');
+  const art = async () => ((await karte.getAttribute('aria-label')) ?? '').split(': ')[1] ?? '';
+  let gesehen = { umzug: false, tausch: false, gedanke: false };
+  for (let i = 0; i < 30; i++) {
+    const k = await art();
+    if (k === 'Geschafft') break;
+    if (k === 'Dein Bauchgefühl' || k === 'Und jetzt?') {
+      await karte.getByRole('button', { name: /Tauschen erleichtern/ }).click();
+      await page.waitForTimeout(350);
+      continue;
+    }
+    if (k === 'Schätz mal') await karte.getByRole('button', { name: 'Auflösen' }).click();
+    if (k === 'Stimmt das?') await karte.getByRole('button', { name: /Stimmt nicht/ }).click();
+    if (k === 'Wer fordert das?') await karte.getByRole('button', { name: 'SPD' }).click();
+    if (k === 'Rechne mal') {
+      await karte.locator('input[type=range]').fill('50');
+      await expect(karte).toContainText('140 € mehr im Monat');
+      gesehen.umzug = true;
+    }
+    if (k === 'Tausch mal') {
+      const h = karte.locator('ul button');
+      await h.nth(0).click();
+      await h.nth(1).click();
+      await expect(karte).toContainText('Passt nicht');
+      await h.nth(1).click();
+      await h.nth(2).click();
+      await karte.getByRole('button', { name: /Ringtausch/ }).click();
+      await expect(karte).toContainText('zieht in die Wohnung von');
+      gesehen.tausch = true;
+    }
+    if (k === 'Gedankenexperiment') {
+      await karte.getByRole('group', { name: 'Was passiert?' }).getByRole('button').first().click();
+      gesehen.gedanke = true;
+    }
+    await page.getByRole('button', { name: /Weiter/ }).click();
+  }
+  await expect(karte).toContainText('Überraschungen gelöst');
+  expect(gesehen).toEqual({ umzug: true, tausch: true, gedanke: true });
+  expect(fehler).toEqual([]);
 });

@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { marked } from 'marked';
+import type { ThemaId } from './themen';
 
 export type Frage = CollectionEntry<'fragen'>;
 export type Bereich = CollectionEntry<'bereiche'>;
@@ -33,18 +34,28 @@ export async function getBereiche() {
 /** Solange true, erscheinen nur Fragen mit Runde. */
 export const NUR_RUNDEN = true;
 
-export async function getFragen() {
+// Thema jeder Frage (über ihren Bereich). Wird von getFragen() gefüllt und von frageUrl() gelesen.
+const themaVonFrage = new Map<string, ThemaId>();
+
+/** Alle sichtbaren Fragen, optional nur eines Themas. */
+export async function getFragen(themaId?: ThemaId) {
   const bereiche = await getBereiche();
   const order = new Map(bereiche.map((b, i) => [b.id, i]));
+  const themaVonBereich = new Map(bereiche.map((b) => [b.id, b.data.thema]));
+  const alle = await getCollection('fragen');
+  for (const f of alle) themaVonFrage.set(f.id, themaVonBereich.get(f.data.bereich) ?? 'gesundheit');
   // Demo-Phase: nur Fragen mit spielbarer Runde sind sichtbar. Die übrigen bleiben im Repo,
   // werden aber nicht gebaut oder verlinkt, bis sie auch eine Runde haben.
-  const fragen = (await getCollection('fragen')).filter((f) => !NUR_RUNDEN || f.data.runde);
+  const fragen = alle
+    .filter((f) => !NUR_RUNDEN || f.data.runde)
+    .filter((f) => !themaId || themaVonFrage.get(f.id) === themaId);
   return fragen.sort(
     (a, b) => (order.get(a.data.bereich) ?? 99) - (order.get(b.data.bereich) ?? 99) || a.data.reihenfolge - b.data.reihenfolge,
   );
 }
 
-export const frageUrl = (id: string) => `/gesundheit/${id}/`;
+export const themaVon = (id: string): ThemaId => themaVonFrage.get(id) ?? 'gesundheit';
+export const frageUrl = (id: string) => `/${themaVon(id)}/${id}/`;
 
 /**
  * Nummeriert Quellen in der Reihenfolge ihres ersten Auftretens in der Frage,

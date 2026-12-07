@@ -1,0 +1,285 @@
+# Wohnen, Runde 2: Sind Wohnungen falsch verteilt? Recherche Stand 07.12.2026.
+bereich: wohnungsnot
+reihenfolge: 2
+status: entwurf
+stand: "2026-12-07"
+titel: Sind Wohnungen falsch verteilt, und was soll man tun?
+frage: Ältere wohnen oft auf viel Fläche, Familien in Städten oft beengt. Soll der Staat etwas daran ändern, und wenn ja, wie?
+kurzfrage: Viele Ältere wohnen groß, Familien zu eng. Was soll passieren?
+kurz_erklaert:
+  - typ: fakt
+    text: Wer allein lebt und über 65 ist, hat im Schnitt 83 m². Gut jeder Vierte davon wohnt auf mindestens 100 m².
+    quellen: [destatis-pm-wohnflaeche-65plus-2023]
+  - typ: fakt
+    text: Nur rund jeder Zehnte ab 65 denkt über einen Umzug in eine altersgerechte Wohnung nach. Wer umzieht, zahlt meist pro Quadratmeter deutlich mehr als im alten Vertrag.
+    quellen: [bpb-sozialbericht-2024-wohnen-alter, destatis-tabelle-mieten-einzugsjahr]
+  - typ: schaetzung
+    text: Große Häuser älterer Eigentümer stehen vor allem auf dem Land. In den Großstädten würden sie die Not der Familien kaum lindern.
+    quellen: [cash-online-iw-boomer-2026]
+    unsicherheit: Studie des IW im Auftrag des Verbands der Sparda-Banken; hier nach einem Pressebericht.
+
+runde:
+  schaetzen:
+    - frage: Wie viel Wohnfläche hat eine alleinlebende Person ab 65 im Schnitt?
+      einheit: m²
+      min: 20
+      max: 150
+      schritt: 1
+      antwort: 83
+      aufloesung: 83 m². Pro Kopf haben Haushalte ab 65 im Schnitt 68,5 m², Haushalte von 25- bis 44-Jährigen nur 44,7 m².
+      quelle: destatis-pm-wohnflaeche-65plus-2023
+    - frage: Wie viel Prozent der Menschen ab 65 denken über einen Umzug in eine altersgerechte Wohnung nach?
+      einheit: "%"
+      min: 0
+      max: 100
+      schritt: 1
+      antwort: 10
+      aufloesung: Rund 10 %, bei den über 80-Jährigen nur 3 %. Die meisten wollen bleiben, solange es geht.
+      quelle: bpb-sozialbericht-2024-wohnen-alter
+  # Ausgewogen: zwei Karten zur ungleichen Verteilung, zwei dazu, warum ein Ausgleich schwer ist.
+  stimmt_das:
+    - aussage: Kinder leben viel häufiger in zu engen Wohnungen als Menschen ab 65.
+      stimmt: true
+      erklaerung: 19 % der Minderjährigen leben in überbelegten Wohnungen, in Familien mit drei und mehr Kindern 32 %. Bei Menschen ab 65 sind es 3 %.
+      quelle: destatis-pm-ueberbelegung-2025
+    - aussage: Wer schon lange zur Miete wohnt, zahlt pro Quadratmeter etwa so viel wie jemand, der neu einzieht.
+      stimmt: false
+      erklaerung: Wer vor 1999 eingezogen ist, zahlt im Schnitt 6,10 € pro m², wer seit 2019 eingezogen ist, 8,40 € (2022). Umziehen wird so teuer.
+      quelle: destatis-tabelle-mieten-einzugsjahr
+    - aussage: Würden ältere Eigentümer ihre Häuser abgeben, wäre Berlins Wohnungsnot gelöst.
+      stimmt: false
+      erklaerung: In Berlin stehen rund 90.000 älteren Eigentümerhaushalten rund 434.000 junge Mieterhaushalte gegenüber. Die meisten großen Häuser stehen auf dem Land.
+      quelle: cash-online-iw-boomer-2026
+    - aussage: Auch in der Schweiz zahlen langjährige Mieter deutlich weniger als neue.
+      stimmt: true
+      erklaerung: In der Stadt Zürich rund 26 % weniger. Eine Bank nennt das den „goldenen Käfig“, weil man den Vorteil beim Umzug verliert.
+      quelle: zkb-bestandesmieter-2023
+  umzug:
+    person: Frau K., 74,
+    text: wohnt seit 1995 allein auf 90 m² in Berlin.
+    alt_flaeche: 90
+    alt_miete_qm: 7.21
+    neu_miete_qm: 15.78
+    min_flaeche: 25
+    aufloesung: Gerechnet mit dem Berliner Mietspiegel für den alten Vertrag und der mittleren Angebotsmiete für die neue Wohnung (kalt). Bei landeseigenen Vermietern sind neue Verträge günstiger, dort kann sich ein Umzug lohnen.
+    quelle_alt: ibb-wmb-2025
+    quelle_neu: ibb-wmb-2025
+  tausch:
+    haushalte:
+      - id: frau-k
+        name: Frau K., 74
+        zimmer: 4
+        ort: Pankow
+        will_zimmer_min: 2
+        will_zimmer_max: 2
+        will_ort: Pankow
+        grund: Die Kinder sind weg, die Treppen werden schwer.
+      - id: paar-d
+        name: Paar D., Mitte 30
+        zimmer: 2
+        ort: Pankow
+        will_zimmer_min: 3
+        will_zimmer_max: 3
+        will_ort: Neukölln
+        grund: Ein Kind kommt, beide arbeiten in Neukölln.
+      - id: familie-s
+        name: Familie S., drei Kinder
+        zimmer: 3
+        ort: Neukölln
+        will_zimmer_min: 4
+        will_zimmer_max: 5
+        will_ort: Pankow
+        grund: Zu fünft auf drei Zimmern. Die Oma wohnt in Pankow.
+    aufloesung: "Echte Tauschbörsen kämpfen genau damit. Berlins landeseigene Vermieter schlossen 2025 rund 350 Verträge per Tausch, bei 12.789 Neuvermietungen. Mit Preisen braucht es keinen passenden Ring: Jeder gibt seine Wohnung ab und sucht sich eine neue. Dafür zahlt dann jeder den heutigen Preis."
+    quelle: berlin-koopv-2025
+  vorhersagen:
+    - land: Schweden
+      frage: In Stockholm gibt es Mietwohnungen mit gedeckelter Miete nur über eine städtische Warteliste. Was passiert?
+      optionen:
+        - Wer drin ist, wohnt günstig. Neue warten jahrelang.
+        - Alle bekommen schnell eine günstige Wohnung.
+        - Kaum Unterschied zu Deutschland.
+      richtig: 0
+      aufloesung: Im Schnitt wartet man 9 Jahre, in der Innenstadt 21. Wer einen Vertrag hat, gibt ihn kaum her. Anders bei Genossenschaftswohnungen, die wie Eigentum zum Marktpreis verkauft werden. Wer dort auszieht, nimmt den Wert mit.
+      quelle: bostadsformedlingen-ab-2025
+    - land: Niederlande
+      frage: Die Niederlande wollen Sozialmietern, die inzwischen gut verdienen, 50 bis 100 € mehr Miete im Monat berechnen. Was passiert?
+      optionen:
+        - Viele ziehen aus und machen Platz.
+        - Die meisten bleiben und zahlen mehr.
+        - Die Sozialwohnungen stehen leer.
+      richtig: null
+      aufloesung: Gemessen ist das noch nicht, der Plan ist von 2026. Die Wohnungsunternehmen erwarten, dass die meisten bleiben, weil es kaum Alternativen gibt. Befürworter hoffen auf mehr Platz für Bedürftige.
+      quelle: rijksoverheid-scheefhuur-2026
+
+optionen:
+  - id: tausch-erleichtern
+    titel: Tauschen erleichtern
+    kurz: Ein Recht auf Wohnungstausch zu den alten Mieten, auch bei privaten Vermietern.
+    kurz_pro: Wer kleiner zieht, zahlt nicht drauf.
+    kurz_contra: In Österreich gibt es das, genutzt wird es kaum.
+    pro:
+      - typ: wertung
+        text: Beim Tausch zu alten Konditionen fällt die Kostenfalle weg. Ältere und Familien könnten sich direkt einigen.
+    contra:
+      - typ: fakt
+        text: Österreich hat seit Jahrzehnten einen gesetzlichen Anspruch auf Wohnungstausch. Laut Bundesregierung hat er keine nennenswerte praktische Bedeutung erlangt.
+        quellen: [bt-20-14395]
+      - typ: wertung
+        text: Vermieter verlieren die Möglichkeit, die Miete beim Mieterwechsel anzupassen. Das ist ein Eingriff ins Eigentum.
+    gewinnt: [Tauschwillige Mieter]
+    kostet: [Vermieter]
+  - id: passend-bauen
+    titel: Passende Wohnungen bauen
+    kurz: Kleine, barrierefreie Wohnungen im gewohnten Viertel bauen.
+    kurz_pro: Wer umziehen will, findet nebenan etwas Passendes.
+    kurz_contra: Teuer und langsam; Neubau kostet pro m² mehr.
+    pro:
+      - typ: fakt
+        text: Es gibt nur rund 0,6 bis 0,7 Millionen altersgerechte Wohnungen, aber 13 Millionen Haushalte mit Menschen ab 65.
+        quellen: [bt-20-14395]
+    contra:
+      - typ: wertung
+        text: Neue Wohnungen sind teuer. Ohne Förderung bleibt der Umzug für Menschen mit altem Mietvertrag ein Verlustgeschäft.
+    gewinnt: [Ältere, die umziehen wollen]
+    kostet: [Steuerzahler bei Förderung]
+  - id: umzug-belohnen
+    titel: Umzug mit Geld belohnen
+    kurz: Prämien oder Zuschüsse für alle, die in eine kleinere Wohnung ziehen.
+    kurz_pro: Freiwillig und schnell umsetzbar.
+    kurz_contra: Berlin, Frankfurt und München haben es versucht, mit wenig Wirkung.
+    pro:
+      - typ: wertung
+        text: Eine Prämie zwingt niemanden, erleichtert aber Umzugskosten und Neuanfang.
+    contra:
+      - typ: fakt
+        text: Berlin zahlte von 2014 bis 2017 bis zu 2.500 € Prämie. Laut Senat stieg die Zahl der Tausche dadurch nicht spürbar.
+        quellen: [berlin-s19-11792]
+    gewinnt: [Umzugswillige]
+    kostet: [Öffentliche Haushalte]
+  - id: nichts-erzwingen
+    titel: Privatsache bleiben lassen
+    kurz: Der Staat soll niemanden zum Umzug drängen.
+    kurz_pro: Das Zuhause ist für viele Ältere ein Teil ihres Lebens.
+    kurz_contra: Familien in den Städten bleiben beengt.
+    pro:
+      - typ: wertung
+        text: Wer Jahrzehnte in einer Wohnung lebt, hat dort Nachbarn, Erinnerungen und Halt. Druck zum Auszug wäre ungerecht.
+    contra:
+      - typ: wertung
+        text: Ohne Anreize ändert sich wenig. Familien zahlen dann weiter hohe Neumieten für zu wenig Platz.
+    gewinnt: [Ältere, die bleiben wollen]
+    kostet: [Familien auf Wohnungssuche]
+
+erklaerung:
+  - typ: fakt
+    text: In größeren Städten lebten 2025 16,9 % der Menschen in überbelegten Wohnungen, auf dem Land 5,5 %.
+    quellen: [destatis-pm-ueberbelegung-2025]
+  - typ: fakt
+    text: Berlins landeseigene Wohnungsunternehmen betreiben seit 2018 ein Tauschportal. Die Nettokaltmieten beider Wohnungen bleiben dabei gleich. Auf einen Wunsch nach einer kleineren Wohnung kamen fast fünf Wünsche nach einer größeren.
+    quellen: [berlin-s19-11792]
+  - typ: fakt
+    text: Seit September 2025 bekommen Mieter der landeseigenen Unternehmen, die kleiner wohnen wollen, bis zu drei Angebote. Die neue Miete darf bis zur ortsüblichen Vergleichsmiete steigen.
+    quellen: [berlin-koopv-2025]
+
+zielkonflikte:
+  - typ: wertung
+    text: Wohnraum besser zu nutzen und Ältere in Ruhe zu lassen sind beides berechtigte Ziele. Wer Druck macht, trifft Menschen, für die ihr Zuhause Teil ihres Lebens ist. Wer nur auf Freiwilligkeit setzt, ändert wenig.
+
+parteien:
+  - partei: Die Linke
+    option: tausch-erleichtern
+    beleg: "Viele wohnen in zu kleinen oder zu großen Wohnungen, aber können nicht umziehen, weil neue Mietverträge viel teurer sind. Wir fordern ein Recht auf Wohnungstausch: Vermieter*innen dürfen einen Wohnungstausch ohne Mieterhöhungen nur mit triftigen Gründen ablehnen."
+    seite: "8"
+    quelle: wahlprogramm-2025-die-linke
+  - partei: Grüne
+    option: tausch-erleichtern
+    beleg: "Wir wollen Menschen bei diesen Plänen unterstützen, indem wir den Wohnungstausch rechtlich erleichtern und Förderinstrumente für die Unterstützung von Mieter*innen anpassen und flexibilisieren."
+    seite: "70"
+    quelle: wahlprogramm-2025-gruene
+
+quellen:
+  - id: destatis-pm-wohnflaeche-65plus-2023
+    titel: Haushalte der Altersgruppe 65+ haben pro Kopf den meisten Wohnraum zur Verfügung
+    herausgeber: Statistisches Bundesamt
+    jahr: 2023
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2023/06/PD23_N035_12.html
+    art: amtlich
+  - id: destatis-pm-ueberbelegung-2025
+    titel: 11,7 % der Bevölkerung lebten 2025 in überbelegten Wohnungen
+    herausgeber: Statistisches Bundesamt
+    jahr: 2026
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/05/PD26_N030_63.html
+    art: amtlich
+  - id: destatis-tabelle-mieten-einzugsjahr
+    titel: Mieten, Mietbelastung, Haushaltsgröße und Einzugsjahr (Mikrozensus 2022)
+    herausgeber: Statistisches Bundesamt
+    jahr: 2025
+    url: https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Wohnen/Tabellen/tabelle-wo7-mieten-einzugsjahr.html
+    art: amtlich
+  - id: bpb-sozialbericht-2024-wohnen-alter
+    titel: "Sozialbericht 2024: Wohnen im Alter"
+    herausgeber: Bundeszentrale für politische Bildung
+    jahr: 2024
+    url: https://www.bpb.de/kurz-knapp/zahlen-und-fakten/sozialbericht-2024/553106/wohnen-im-alter/
+    art: wissenschaft
+  - id: bt-20-14395
+    titel: "Antwort der Bundesregierung: Wohnsituation von Seniorinnen und Senioren in Deutschland (Drucksache 20/14395)"
+    herausgeber: Deutscher Bundestag
+    jahr: 2024
+    url: https://dserver.bundestag.de/btd/20/143/2014395.pdf
+    art: amtlich
+  - id: cash-online-iw-boomer-2026
+    titel: "IW-Studie: Boomer-Häuser entlasten nur den ländlichen Wohnungsmarkt (Studie im Auftrag der Sparda-Banken)"
+    herausgeber: cash-online
+    jahr: 2026
+    url: https://www.cash-online.de/a/iw-studie-boomer-haeuser-entlasten-nur-den-laendlichen-wohnungsmarkt-728393/
+    art: presse
+  - id: zkb-bestandesmieter-2023
+    titel: "Immobilienstudie: Bestandesmieter sparen jährlich Milliarden"
+    herausgeber: Zürcher Kantonalbank
+    jahr: 2023
+    url: https://www.zkb.ch/de/ueber-uns/medien/medienmitteilungen/2023/immobilienstudie-bestandesmieter.html
+    art: gutachten
+  - id: ibb-wmb-2025
+    titel: IBB Wohnungsmarktbericht 2025 – Zusammenfassung
+    herausgeber: Investitionsbank Berlin
+    jahr: 2026
+    url: https://www.ibb.de/media/dokumente/publikationen/berliner-wohnungsmarkt/wohnungsmarktbericht/2025/ibb-wmb-2025-zusammenfassung_de.pdf
+    art: amtlich
+  - id: berlin-koopv-2025
+    titel: Jahresbericht 2025 zur Kooperationsvereinbarung „Leistbare Mieten, Wohnungsneubau und soziale Wohnraumversorgung“
+    herausgeber: Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin
+    jahr: 2026
+    url: https://www.berlin.de/sen/bauen/_assets/neubau/20260907_koopv_bericht-2025.pdf
+    art: amtlich
+  - id: berlin-s19-11792
+    titel: "Schriftliche Anfrage 19/11792: Wohnungstausch bei den landeseigenen Wohnungsunternehmen"
+    herausgeber: Abgeordnetenhaus Berlin
+    jahr: 2022
+    url: https://pardok.parlament-berlin.de/starweb/adis/citat/VT/19/SchrAnfr/S19-11792.pdf
+    art: amtlich
+  - id: bostadsformedlingen-ab-2025
+    titel: Bostadsförmedlingens årsberättelse 2025
+    herausgeber: Bostadsförmedlingen i Stockholm (kommunal)
+    jahr: 2026
+    url: https://bostad.stockholm.se/globalassets/broschyrer/ab2025/bostadsformedlingens-arsberattelse_2025.pdf
+    art: international
+  - id: rijksoverheid-scheefhuur-2026
+    titel: Kabinet wil scheefhuur in sociale huur tegengaan
+    herausgeber: Rijksoverheid (Niederländische Regierung)
+    jahr: 2026
+    url: https://www.rijksoverheid.nl/actueel/nieuws/2026/09/21/kabinet-wil-scheefhuur-in-sociale-huur-tegengaan
+    art: international
+  - id: wahlprogramm-2025-die-linke
+    titel: "Alle wollen regieren. Wir wollen verändern. Reichtum teilen. Preise senken. Füreinander. Wahlprogramm zur Bundestagswahl 2025"
+    herausgeber: Die Linke
+    jahr: 2025
+    url: https://www.die-linke.de/fileadmin/user_upload/Wahlprogramm_Langfassung_Linke-BTW25_01.pdf
+    art: partei
+  - id: wahlprogramm-2025-gruene
+    titel: "Zusammen wachsen – Regierungsprogramm 2025"
+    herausgeber: Bündnis 90/Die Grünen
+    jahr: 2025
+    url: https://cms.gruene.de/uploads/assets/20250205_Regierungsprogramm_DIGITAL_DINA5.pdf
+    art: partei

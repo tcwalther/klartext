@@ -31,14 +31,21 @@ function collectRefs(node, out = new Set(), key = '') {
     }
   } else if (node && typeof node === 'object') {
     for (const [k, v] of Object.entries(node)) {
-      if (k === 'quelle' && typeof v === 'string') out.add(v);
+      if ((k === 'quelle' || k.startsWith('quelle_')) && typeof v === 'string') out.add(v);
       else collectRefs(v, out, k);
     }
   }
   return out;
 }
 
+/** Ein Zitat im Parteiquiz darf die Partei nicht selbst nennen, sonst ist die Antwort verraten. */
+const NAMEN = { AfD: /\bAfD\b/, 'CDU/CSU': /\b(CDU|CSU|Union)\b/, 'Die Linke': /\bLinke\b/, Grüne: /\bGrüne/, SPD: /\b(SPD|Sozialdemokrat)/ };
+function checkZitate(file, data) {
+  for (const p of data.parteien ?? []) if (NAMEN[p.partei]?.test(p.beleg)) err(file, `Zitat nennt die eigene Partei (${p.partei}): ${p.beleg.slice(0, 50)}…`);
+}
+
 function checkSources(file, data) {
+  checkZitate(file, data);
   const defined = data.quellen ?? [];
   const ids = new Set();
   for (const q of defined) {

@@ -10,6 +10,7 @@ import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { PARTEIEN } from './lib/parteien';
+import { THEMA_IDS } from './lib/themen';
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'nur a-z, 0-9 und Bindestriche');
 
@@ -145,6 +146,56 @@ const fragen = defineCollection({
             }),
           )
           .default([]),
+        // Gedankenexperiment: Was passiert, wenn …? Oft mit Erfahrungen anderer Länder.
+        // `richtig` ist der Index der Antwort, die die Belege stützen, oder null, wenn es umstritten ist.
+        vorhersagen: z
+          .array(
+            z.object({
+              land: z.string().optional(), // z. B. „Schweden“
+              frage: z.string().max(160),
+              optionen: z.array(z.string().max(70)).min(2).max(4),
+              richtig: z.number().int().min(0).nullable(),
+              aufloesung: z.string().max(300),
+              quelle: slug,
+            }),
+          )
+          .default([]),
+        // Umzugsrechner: alte Wohnung mit altem Mietvertrag gegen eine kleinere zum heutigen Preis
+        umzug: z
+          .object({
+            person: z.string(), // „Frau K., 74“
+            text: z.string().max(140), // „wohnt seit 1995 allein auf 90 m² in Berlin.“
+            alt_flaeche: z.number().positive(),
+            alt_miete_qm: z.number().positive(), // Nettokaltmiete €/m²
+            neu_miete_qm: z.number().positive(),
+            min_flaeche: z.number().positive(),
+            aufloesung: z.string().max(260),
+            quelle_alt: slug,
+            quelle_neu: slug,
+          })
+          .optional(),
+        // Tauschspiel: Haushalte mit Wohnung und Wunsch. Ziel: alle zufrieden.
+        tausch: z
+          .object({
+            haushalte: z
+              .array(
+                z.object({
+                  id: slug,
+                  name: z.string(), // „Frau K., 74“
+                  zimmer: z.number().int().positive(),
+                  ort: z.string(), // Bezirk
+                  will_zimmer_min: z.number().int().positive(),
+                  will_zimmer_max: z.number().int().positive(),
+                  will_ort: z.string().optional(),
+                  grund: z.string().max(80), // warum sie umziehen wollen
+                }),
+              )
+              .min(3)
+              .max(4),
+            aufloesung: z.string().max(300),
+            quelle: slug,
+          })
+          .optional(),
       })
       .optional(),
     optionen: z.array(option).min(2).max(4),
@@ -270,6 +321,7 @@ const spannungen = defineCollection({
 const bereiche = defineCollection({
   loader: file('./src/content/bereiche.yaml'),
   schema: z.object({
+    thema: z.enum(THEMA_IDS).default('gesundheit'),
     titel: z.string(),
     kurz: z.string(),
     reihenfolge: z.number().int(),

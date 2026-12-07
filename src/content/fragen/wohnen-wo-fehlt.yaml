@@ -1,0 +1,257 @@
+# Wohnen, Runde 1: Wo fehlen Wohnungen? Recherche Stand 07.12.2026.
+bereich: wohnungsnot
+reihenfolge: 1
+status: entwurf
+stand: "2026-12-07"
+titel: Wo fehlen Wohnungen, und was soll vor allem passieren?
+frage: Wohnungen sind in vielen Städten knapp und teuer. Worauf soll die Politik vor allem setzen?
+kurzfrage: Wohnungen sind knapp und teuer. Was soll vor allem passieren?
+kurz_erklaert:
+  - typ: fakt
+    text: Wohnungen fehlen vor allem in Großstädten und Unistädten. In Teilen des Ostens und auf dem Land stehen dagegen viele leer.
+    quellen: [destatis-zensus-leerstand, iw-baubedarf-2024]
+  - typ: fakt
+    text: Gebaut wird zu wenig. 2025 wurden gut 200.000 Wohnungen fertig, so wenige wie seit 2012 nicht. Bauen ist seit 2021 um rund ein Drittel teurer geworden.
+    quellen: [destatis-fertig-2025, destatis-baupreise]
+  - typ: fakt
+    text: Wie sehr die Miete drückt, hängt vor allem am Einkommen. Wer wenig verdient, zahlt oft fast die Hälfte seines Einkommens für die Miete.
+    quellen: [destatis-mietbelastung-einkommen]
+
+runde:
+  schaetzen:
+    - frage: Wie viele Wohnungen stehen in Deutschland leer?
+      einheit: Mio.
+      min: 0
+      max: 5
+      schritt: 0.1
+      antwort: 1.9
+      aufloesung: Rund 1,9 Millionen (4,3 %). Aber nur gut jede dritte war schnell bezugsfertig. Viele stehen seit Jahren leer, vor allem im Osten und auf dem Land.
+      quelle: destatis-zensus-leerstand
+    - frage: Wie viele Wohnungen wurden 2025 in Deutschland fertig gebaut?
+      einheit: Tsd.
+      min: 0
+      max: 600
+      schritt: 10
+      antwort: 207
+      aufloesung: "206.586, so wenige wie seit 2012 nicht. Die Ampel-Regierung hatte sich 400.000 im Jahr vorgenommen."
+      quelle: destatis-fertig-2025
+  # Ausgewogen: je zwei Karten richtig und falsch; Regionen, Einkommen, Kosten.
+  stimmt_das:
+    - aussage: In Berlin stehen anteilig mehr Wohnungen leer als im Bundesschnitt.
+      stimmt: false
+      erklaerung: Berlin 2,0 %, Deutschland 4,3 %. Damit Umzüge überhaupt klappen, gelten 2 bis 3 % Leerstand als nötig.
+      quelle: koeln-zensus-leerstand
+    - aussage: Wer wenig verdient, zahlt oft fast die Hälfte seines Einkommens für die Miete.
+      stimmt: true
+      erklaerung: Unter 1.500 € netto sind es im Schnitt 44,6 %, ab 4.000 € nur 15,9 %. Die Stadtgröße macht viel weniger aus (Großstadt 29 %, Land 26 %).
+      quelle: destatis-mietbelastung-einkommen
+    - aussage: In Kaufbeuren gilt die Mietpreisbremse.
+      stimmt: false
+      erklaerung: Kaufbeuren steht nicht auf Bayerns Liste der 285 Gemeinden mit angespanntem Wohnungsmarkt (2026–2029). Schwer kann die Suche trotzdem sein.
+      quelle: by-msv-2025
+    - aussage: Seit 2021 ist der Bau von Wohnhäusern um rund ein Drittel teurer geworden.
+      stimmt: true
+      erklaerung: Der Baupreisindex für Wohngebäude stieg bis 2025 um etwa 34 %. Dazu kamen ab 2022 deutlich höhere Zinsen.
+      quelle: destatis-baupreise
+  vorhersagen:
+    - land: Neuseeland
+      frage: Auckland erlaubte 2016 auf drei Vierteln der Wohngrundstücke mehrstöckige Häuser. Was passierte mit den Mieten?
+      optionen:
+        - Sie stiegen langsamer als ohne die Reform.
+        - Sie fielen sofort stark.
+        - Nichts, weil kaum mehr gebaut wurde.
+      richtig: 0
+      aufloesung: Es wurde deutlich mehr gebaut. Laut einer Studie der Universität Auckland wären die Mieten ohne Reform nach sechs Jahren rund 28 % höher. Ob das in Deutschland so wirkt, ist offen. Hier bremsen auch Baukosten, Zinsen und fehlende Fachkräfte.
+      quelle: gmcgrevy-so-2024
+    - land: Singapur
+      frage: In Singapur baut der Staat Wohnungen und verkauft sie günstig an die Bewohner. Was wäre, wenn deutsche Städte ihre Wohnungen so an die Mieter verkaufen?
+      optionen:
+        - Mehr Eigentümer, aber weniger Mietwohnungen für Neue.
+        - Niemand will kaufen, es ändert sich nichts.
+        - Die Mieten sinken für alle.
+      richtig: null
+      aufloesung: In Singapur besitzen rund 9 von 10 Haushalten ihre Wohnung, drei Viertel der Einwohner leben in staatlich gebauten Wohnungen. Die Bedingungen dort sind aber ganz andere. Ob das in Deutschland so funktionieren würde, ist nicht belegt.
+      quelle: singstat-households
+
+optionen:
+  - id: bauen-erleichtern
+    titel: Bauen erleichtern
+    kurz: Weniger Vorschriften, schnellere Genehmigungen, mehr Bauland.
+    kurz_pro: Mehr Wohnungen dämpfen die Mieten auf Dauer.
+    kurz_contra: Wirkt erst nach Jahren; auch Kosten und Zinsen bremsen.
+    pro:
+      - typ: wertung
+        text: Wenn mehr gebaut wird, steigen die Mieten langsamer. Das hilft vor allem denen, die eine Wohnung suchen.
+    contra:
+      - typ: wertung
+        text: Bauen dauert. Und weniger Regeln allein helfen wenig, wenn Baukosten und Zinsen hoch sind.
+    gewinnt: [Wohnungssuchende, Bauwirtschaft]
+    kostet: [Nachbarn, die Verdichtung nicht wollen, Umwelt- und Baustandards]
+  - id: eigentum-foerdern
+    titel: Eigentum fördern
+    kurz: Den Kauf der eigenen Wohnung erleichtern, etwa über weniger Grunderwerbsteuer.
+    kurz_pro: Wer kauft, ist vor Mieterhöhungen geschützt.
+    kurz_contra: Hilft vor allem denen, die sich Kaufen leisten können.
+    pro:
+      - typ: wertung
+        text: Eigentum schützt vor steigenden Mieten und ist eine Altersvorsorge. Wer kauft, macht oft eine Mietwohnung frei.
+    contra:
+      - typ: wertung
+        text: Steuererleichterungen kosten den Staat Geld und helfen Haushalten mit wenig Einkommen kaum.
+    gewinnt: [Kaufwillige mit Eigenkapital]
+    kostet: [Länderhaushalte (Grunderwerbsteuer)]
+  - id: mieten-begrenzen
+    titel: Mieten begrenzen
+    kurz: Mietpreisbremse verschärfen oder Mieten deckeln.
+    kurz_pro: Schützt Mieter sofort vor großen Sprüngen.
+    kurz_contra: Schafft keine Wohnung; Vermieter bieten teils weniger an.
+    pro:
+      - typ: wertung
+        text: Mieter mit Vertrag sind sofort geschützt. Niemand muss wegen einer Mieterhöhung aus seinem Viertel weg.
+    contra:
+      - typ: wertung
+        text: Begrenzte Mieten machen Vermieten und Bauen weniger lohnend. Suchende finden dann noch schwerer etwas.
+    gewinnt: [Mieter mit bestehendem Vertrag]
+    kostet: [Vermieter, Wohnungssuchende]
+  - id: oeffentlich-bauen
+    titel: Mehr öffentliche Wohnungen
+    kurz: Städte, Länder und Genossenschaften bauen und vermieten selbst.
+    kurz_pro: Dauerhaft günstige Mieten, unabhängig vom Markt.
+    kurz_contra: Teuer für den Staat; Wartelisten und wenig Wechsel.
+    pro:
+      - typ: wertung
+        text: Öffentliche Vermieter können dauerhaft günstig vermieten und sind nicht auf Rendite angewiesen.
+    contra:
+      - typ: wertung
+        text: Das kostet viel Steuergeld. Wer eine günstige Wohnung hat, gibt sie ungern ab, Neue warten lange.
+    gewinnt: [Haushalte mit wenig Einkommen]
+    kostet: [Steuerzahler]
+
+erklaerung:
+  - typ: fakt
+    text: Laut Zensus 2022 standen 4,3 % der Wohnungen leer. In Berlin waren es 2,0 %, in Hamburg 1,9 %. In Thüringen und Sachsen-Anhalt standen zwei Drittel der leeren Wohnungen schon seit mindestens einem Jahr leer.
+    quellen: [destatis-zensus-leerstand, koeln-zensus-leerstand]
+  - typ: schaetzung
+    text: In den sieben größten Städten wurde von 2021 bis 2023 nur rund 59 % der benötigten Wohnungen gebaut, bundesweit 79 %.
+    quellen: [iw-baubedarf-2024]
+    unsicherheit: Bedarfsschätzungen hängen stark von der Methode ab. Eine amtliche Zahl zum Wohnungsmangel gibt es nicht.
+  - typ: fakt
+    text: Ende 2025 waren rund 760.000 Wohnungen genehmigt, aber noch nicht fertig. Vom Antrag bis zur Fertigstellung vergingen im Schnitt 27 Monate.
+    quellen: [destatis-fertig-2025]
+
+zielkonflikte:
+  - typ: wertung
+    text: Schutz für heutige Mieter und mehr Wohnungen für Suchende können sich in die Quere kommen. Strenge Mietregeln helfen sofort, machen Vermieten aber weniger attraktiv. Mehr Neubau hilft Suchenden, aber erst nach Jahren.
+
+parteien:
+  - partei: AfD
+    option: eigentum-foerdern
+    beleg: "So sind die Grunderwerbsteuer für Selbstnutzer, die Grundsteuer und der Rundfunkbeitrag (GEZ) aufzuheben, sowie die Grunderwerbssteuer für ausländische Käufer mit Hauptwohnsitz außerhalb der EU auf 20 % zu erhöhen, so wie in Österreich."
+    seite: "36"
+    quelle: wahlprogramm-2025-afd
+  - partei: CDU/CSU
+    option: bauen-erleichtern
+    beleg: "Um den Markt zu entspannen, hilft nur mehr Angebot."
+    seite: "70"
+    quelle: wahlprogramm-2025-cdu-csu
+  - partei: Die Linke
+    option: mieten-begrenzen
+    beleg: "Wir fordern einen bundesweiten Mietendeckel! Unser Ziel: Die Explosion der Mieten nicht nur bremsen, sondern beenden und rückgängig machen."
+    seite: "8"
+    quelle: wahlprogramm-2025-die-linke
+  - partei: Grüne
+    option: mieten-begrenzen
+    beleg: "Wir werden die Mietpreisbremse verlängern und sie durch die Abschaffung von Ausnahmen verschärfen."
+    seite: "69"
+    quelle: wahlprogramm-2025-gruene
+  - partei: SPD
+    option: mieten-begrenzen
+    beleg: "Die Mietpreisbremse soll unbefristet und auch für Immobilien, die bis 2019 bezogen wurden, gelten, um langfristig für stabile und bezahlbare Mieten in angespannten Wohnungsmärkten zu sorgen."
+    seite: "20"
+    quelle: wahlprogramm-2025-spd
+
+quellen:
+  - id: destatis-zensus-leerstand
+    titel: "Zensus 2022: 4,3 % aller Wohnungen stehen leer"
+    herausgeber: Statistisches Bundesamt
+    jahr: 2024
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/Zensus2022-Pressemitteilungen/PM_zenus2022_46.html
+    art: amtlich
+  - id: koeln-zensus-leerstand
+    titel: Wohnungsleerstände in Köln – Ergebnisse des Zensus 2022 (mit Großstadtvergleich)
+    herausgeber: Stadt Köln, Amt für Stadtentwicklung und Statistik
+    jahr: 2024
+    url: https://www.stadt-koeln.de/mediaasset/content/pdf15/statistik-bauen-und-wohnen/wohnungsleerstaende_in_koeln_-_ergebnisse_des_zensus_2022.pdf
+    art: amtlich
+  - id: destatis-mietbelastung-einkommen
+    titel: Mieten, Mietbelastung, Haushaltsgröße und Haushaltsnettoeinkommen (Mikrozensus 2022)
+    herausgeber: Statistisches Bundesamt
+    jahr: 2024
+    url: https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Wohnen/Tabellen/tabelle-wo6-mieten-haushaltsnettoeinkommen.html
+    art: amtlich
+  - id: destatis-fertig-2025
+    titel: 18,0 % weniger fertiggestellte Wohnungen im Jahr 2025
+    herausgeber: Statistisches Bundesamt
+    jahr: 2026
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/05/PD26_174_31121.html
+    art: amtlich
+  - id: destatis-baupreise
+    titel: Preisindizes für Bauwerke, Wohngebäude
+    herausgeber: Statistisches Bundesamt
+    jahr: 2026
+    url: https://www.destatis.de/DE/Themen/Wirtschaft/Konjunkturindikatoren/Preise/bpr110.html
+    art: amtlich
+  - id: iw-baubedarf-2024
+    titel: Mehr Wohnungsmangel durch steigende Bedarfe und sinkende Bautätigkeit
+    herausgeber: Institut der deutschen Wirtschaft (arbeitgebernah)
+    jahr: 2024
+    url: https://www.iwkoeln.de/studien/philipp-deschermeier-ralph-henger-michael-voigtlaender-mehr-wohnungsmangel-durch-steigende-bedarfe-und-sinkende-bautaetigkeit.html
+    art: gutachten
+  - id: by-msv-2025
+    titel: Bayerische Mieterschutzverordnung vom 16. Dezember 2025
+    herausgeber: Freistaat Bayern
+    jahr: 2025
+    url: https://www.justiz.bayern.de/media/pdf/gesetze/mieterschutzverordnung_vom_16._dezember_2025.pdf
+    art: gesetz
+  - id: gmcgrevy-so-2024
+    titel: "Can Zoning Reform Reduce Housing Costs? Evidence from Rents in Auckland (Working Paper 016)"
+    herausgeber: University of Auckland, Economic Policy Centre
+    jahr: 2024
+    url: https://auckland.ac.nz/assets/business/our-research/docs/economic-policy-centre/EPC-WP-016.pdf
+    art: wissenschaft
+  - id: singstat-households
+    titel: Resident Households – Latest Data (Home Ownership)
+    herausgeber: Department of Statistics Singapore
+    jahr: 2025
+    url: https://www.singstat.gov.sg/find-data/search-by-theme/households/resident-households/latest-data
+    art: international
+  - id: wahlprogramm-2025-afd
+    titel: "Zeit für Deutschland. Programm der Alternative für Deutschland für die Wahl zum 21. Deutschen Bundestag"
+    herausgeber: Alternative für Deutschland
+    jahr: 2025
+    url: https://www.afd.de/wp-content/uploads/2025/02/AfD_Bundestagswahlprogramm2025_web.pdf
+    art: partei
+  - id: wahlprogramm-2025-cdu-csu
+    titel: "Politikwechsel für Deutschland. Wahlprogramm von CDU und CSU"
+    herausgeber: CDU Deutschlands / CSU
+    jahr: 2025
+    url: https://www.cdu.de/app/uploads/2025/01/km_btw_2025_wahlprogramm_langfassung_ansicht.pdf
+    art: partei
+  - id: wahlprogramm-2025-die-linke
+    titel: "Alle wollen regieren. Wir wollen verändern. Reichtum teilen. Preise senken. Füreinander. Wahlprogramm zur Bundestagswahl 2025"
+    herausgeber: Die Linke
+    jahr: 2025
+    url: https://www.die-linke.de/fileadmin/user_upload/Wahlprogramm_Langfassung_Linke-BTW25_01.pdf
+    art: partei
+  - id: wahlprogramm-2025-gruene
+    titel: "Zusammen wachsen – Regierungsprogramm 2025"
+    herausgeber: Bündnis 90/Die Grünen
+    jahr: 2025
+    url: https://cms.gruene.de/uploads/assets/20250205_Regierungsprogramm_DIGITAL_DINA5.pdf
+    art: partei
+  - id: wahlprogramm-2025-spd
+    titel: "Mehr für Dich. Besser für Deutschland. Regierungsprogramm der SPD für die Bundestagswahl 2025"
+    herausgeber: SPD
+    jahr: 2025
+    url: https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/2025_SPD_Regierungsprogramm.pdf
+    art: partei
