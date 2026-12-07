@@ -23,7 +23,7 @@ runde:
     - frage: Wie viel Wohnfläche hat eine alleinlebende Person ab 65 im Schnitt?
       einheit: m²
       min: 20
-      max: 150
+      max: 200
       schritt: 1
       antwort: 83
       aufloesung: 83 m². Pro Kopf haben Haushalte ab 65 im Schnitt 68,5 m², Haushalte von 25- bis 44-Jährigen nur 44,7 m².

@@ -314,6 +314,8 @@ function AntwortKarte(props: { frage: string; hinweis: string; optionen: Option[
 function Schaetzen({ s, geloest, onLoesen }: { s: Props['schaetzen'][number]; geloest?: boolean | undefined; onLoesen: (richtig: boolean) => void }) {
   const mitte = Math.round((s.min + s.max) / 2 / s.schritt) * s.schritt;
   const [wert, setWert] = useState(mitte);
+  // Erst schätzen, dann auflösen: Die Startposition des Reglers soll nicht als Schätzung zählen.
+  const [bewegt, setBewegt] = useState(false);
   const aufgeloest = geloest !== undefined;
   const abweichung = Math.abs(wert - s.antwort);
   const nah = abweichung <= Math.max(s.schritt, s.antwort * 0.2);
@@ -338,7 +340,10 @@ function Schaetzen({ s, geloest, onLoesen }: { s: Props['schaetzen'][number]; ge
           step={s.schritt}
           value={wert}
           disabled={aufgeloest}
-          onInput={(e) => setWert(Number((e.target as HTMLInputElement).value))}
+          onInput={(e) => {
+            setWert(Number((e.target as HTMLInputElement).value));
+            setBewegt(true);
+          }}
           class="schieber w-full"
           aria-label={`Deine Schätzung in ${s.einheit}`}
         />
@@ -348,13 +353,13 @@ function Schaetzen({ s, geloest, onLoesen }: { s: Props['schaetzen'][number]; ge
         </div>
       </div>
       {!aufgeloest ? (
-        <button type="button" class="mt-auto rounded-xl bg-[#0b0c0c] text-white font-bold py-3.5" onClick={() => onLoesen(nah)}>
-          Auflösen
+        <button type="button" class="mt-auto rounded-xl bg-[#0b0c0c] text-white font-bold py-3.5 disabled:opacity-50" disabled={!bewegt} onClick={() => onLoesen(nah)}>
+          {bewegt ? 'Auflösen' : 'Erst den Regler bewegen'}
         </button>
       ) : (
         <div class="mt-auto rounded-xl bg-white/85 text-[#0b0c0c] p-4">
           <p class="font-bold text-lg">
-            {geloest ? '✓ Gut geschätzt!' : '✗ Daneben – das überrascht viele.'}{' '}
+            {geloest ? '✓ Gut geschätzt!' : !bewegt ? '✗ Daneben.' : wert > s.antwort ? '✗ Zu hoch geschätzt.' : '✗ Zu niedrig geschätzt.'}{' '}
             <span class="font-normal text-base">Richtig: {fmt.format(s.antwort)} {s.einheit}{s.einheit.endsWith(".") ? "" : "."}</span>
           </p>
           <p class="mt-1">{s.aufloesung}</p>

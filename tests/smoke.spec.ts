@@ -116,7 +116,10 @@ test('Runde: einmal komplett durchspielen bis zur Auswertung', async ({ page }) 
       await page.waitForTimeout(350);
       continue;
     }
-    if (k.includes('SCHÄTZ')) await karte.getByRole('button', { name: 'Auflösen' }).click();
+    if (k.includes('SCHÄTZ')) {
+      await karte.locator('input[type=range]').press('ArrowRight');
+      await karte.getByRole('button', { name: 'Auflösen' }).click();
+    }
     if (k.includes('STIMMT DAS')) await karte.getByRole('button', { name: /Stimmt nicht/ }).click();
     if (k.includes('WER FORDERT')) await karte.getByRole('button', { name: 'SPD' }).click();
     if (k.includes('LÜCKE')) await karte.locator('button[aria-pressed]').first().click();
@@ -166,7 +169,10 @@ test('Wohnen: Umzugsrechner, Tauschspiel und Gedankenexperiment', async ({ page 
       await page.waitForTimeout(350);
       continue;
     }
-    if (k === 'Schätz mal') await karte.getByRole('button', { name: 'Auflösen' }).click();
+    if (k === 'Schätz mal') {
+      await karte.locator('input[type=range]').press('ArrowRight');
+      await karte.getByRole('button', { name: 'Auflösen' }).click();
+    }
     if (k === 'Stimmt das?') await karte.getByRole('button', { name: /Stimmt nicht/ }).click();
     if (k === 'Wer fordert das?') await karte.getByRole('button', { name: 'SPD' }).click();
     if (k === 'Rechne mal') {

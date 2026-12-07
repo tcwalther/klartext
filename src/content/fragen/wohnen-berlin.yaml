@@ -31,7 +31,7 @@ runde:
     - frage: Was kostet eine inserierte Berliner Mietwohnung im Mittel pro Quadratmeter (kalt)?
       einheit: € pro m²
       min: 0
-      max: 30
+      max: 40
       schritt: 0.5
       antwort: 15.78
       aufloesung: 15,78 € (2025). Im Mietspiegel, der bestehende Verträge abbildet, sind es im Schnitt 7,21 €. Neue Verträge kosten also etwa doppelt so viel.
