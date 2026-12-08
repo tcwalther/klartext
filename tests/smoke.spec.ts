@@ -20,7 +20,7 @@ test('alle Fragen- und „Genau wissen“-Seiten laden, nichts wird abgeschnitte
     as.map((a) => a.getAttribute('href')!),
   );
   await page.goto('/wohnen/');
-  fragen.push(...(await page.locator('main ol a[href^="/wohnen/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))));
+  fragen.push(...(await page.locator('a.pult-karte').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))));
   expect(fragen.length).toBeGreaterThan(3);
   // Jede Frage: ihre Seite (Runde oder Ebenen) und die flache Seite „Genau wissen“
   const links = fragen.flatMap((h) => [h, `${h}genau/`]);
@@ -160,7 +160,7 @@ test('Wohnen: Umzugsrechner, Tauschspiel und Gedankenexperiment', async ({ page 
   await page.goto('/wohnen/wohnen-verteilung/');
   const karte = page.locator('section.karte');
   const art = async () => ((await karte.getAttribute('aria-label')) ?? '').split(': ')[1] ?? '';
-  let gesehen = { umzug: false, tausch: false, gedanke: false };
+  const gesehen = { umzug: false, tausch: false, gedanke: false, regler: false };
   for (let i = 0; i < 30; i++) {
     const k = await art();
     if (k === 'Geschafft') break;
@@ -191,6 +191,14 @@ test('Wohnen: Umzugsrechner, Tauschspiel und Gedankenexperiment', async ({ page 
       await expect(karte).toContainText('zieht in die Wohnung von');
       gesehen.tausch = true;
     }
+    if (k === 'Dreh selbst') {
+      const regler = karte.locator('input[type=range]');
+      await expect(karte).toContainText('(heute)');
+      await regler.fill('2');
+      await expect(karte).toContainText('Recht auf Tausch zur alten Miete');
+      await expect(karte).toContainText('umstritten');
+      gesehen.regler = true;
+    }
     if (k === 'Gedankenexperiment') {
       await karte.getByRole('group', { name: 'Was passiert?' }).getByRole('button').first().click();
       gesehen.gedanke = true;
@@ -198,6 +206,10 @@ test('Wohnen: Umzugsrechner, Tauschspiel und Gedankenexperiment', async ({ page 
     await page.getByRole('button', { name: /Weiter/ }).click();
   }
   await expect(karte).toContainText('Überraschungen gelöst');
-  expect(gesehen).toEqual({ umzug: true, tausch: true, gedanke: true });
+  expect(gesehen).toEqual({ umzug: true, tausch: true, gedanke: true, regler: true });
+  // Nach der Stellschraube geht es zurück zum Schaltpult, dort ist sie als erledigt markiert
+  await karte.getByRole('link', { name: /Nächste Stellschraube wählen/ }).click();
+  await expect(page).toHaveURL(/\/wohnen\/$/);
+  await expect(page.locator('a.pult-karte[data-frage="wohnen-verteilung"]')).toContainText('Erledigt');
   expect(fehler).toEqual([]);
 });

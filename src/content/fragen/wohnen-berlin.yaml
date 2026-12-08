@@ -1,7 +1,7 @@
 # Wohnen, Runde 3: Berlin – vergesellschaften, begrenzen oder bauen? Recherche Stand 07.12.2026.
 # Achtung, aktuelle Lage: Koalitionsverhandlungen in Berlin laufen; vor Veröffentlichung neu prüfen.
 bereich: wohnungsnot
-reihenfolge: 3
+reihenfolge: 4
 status: entwurf
 stand: "2026-12-07"
 titel: Soll Berlin große Wohnungskonzerne vergesellschaften?
@@ -36,34 +36,17 @@ runde:
       antwort: 15.78
       aufloesung: 15,78 € (2025). Im Mietspiegel, der bestehende Verträge abbildet, sind es im Schnitt 7,21 €. Neue Verträge kosten also etwa doppelt so viel.
       quelle: ibb-wmb-2025
-  # Ausgewogen: je zwei richtige und falsche Aussagen; Mythen auf beiden Seiten.
+  # Ausgewogen: eine richtige und eine falsche Aussage. Der Mietendeckel steht bei „Mieten begrenzen“.
   stimmt_das:
     - aussage: Der Volksentscheid 2021 hat die Enteignung der Konzerne direkt beschlossen.
       stimmt: false
       erklaerung: 59,1 % stimmten mit Ja. Es war aber nur eine Aufforderung an den Senat, rechtlich nicht bindend.
       quelle: wiki-dwe
-    - aussage: Das Verfassungsgericht kippte den Mietendeckel, weil er Vermieter zu stark belastete.
-      stimmt: false
-      erklaerung: Berlin war nicht zuständig, weil der Bund das Mietrecht schon geregelt hat. Ob der Deckel verhältnismäßig war, prüfte das Gericht nicht.
-      quelle: bverfg-mietendeckel
-    - aussage: Während des Mietendeckels wurden in Berlin deutlich weniger Wohnungen zur Miete angeboten.
-      stimmt: true
-      erklaerung: Die Zahl der Inserate halbierte sich ungefähr. Gedeckelte Wohnungen waren dafür rund 7 bis 11 % günstiger.
-      quelle: diw-mietendeckel-2021
     - aussage: Durch eine Vergesellschaftung entsteht keine einzige neue Wohnung.
       stimmt: true
       erklaerung: Es wechselt nur der Eigentümer. Befürworter setzen auf dauerhaft niedrigere Mieten im Bestand, Kritiker wollen das Geld lieber in Neubau stecken.
       quelle: dpa-sondierung
   vorhersagen:
-    - land: USA
-      frage: San Francisco hat 1994 die Mietpreisbindung auf viele ältere Häuser ausgeweitet. Was passierte?
-      optionen:
-        - Mieter blieben länger, aber es gab weniger Mietwohnungen.
-        - Mieten sanken, und es gab mehr Mietwohnungen.
-        - Nichts Messbares.
-      richtig: 0
-      aufloesung: Betroffene Mieter zogen seltener um und wurden seltener verdrängt. Vermieter boten aber 15 % weniger Mietwohnungen an, etwa durch Umwandlung in Eigentum. Das verteuerte langfristig die übrigen Mieten.
-      quelle: dmq-2019
     - land: Österreich
       frage: In Wien wohnen fast drei von zehn Mieterhaushalten im Gemeindebau, auch die Mittelschicht. Was wäre, wenn Berlin über Jahrzehnte so viel selbst baut?
       optionen:
@@ -73,6 +56,11 @@ runde:
       richtig: null
       aufloesung: Wien zeigt beides. Die Mieten im städtischen Bestand sind niedrig, aber es wird wenig getauscht, und Alteingesessene haben Vorrang. Ob Berlin das nachmachen kann, ist umstritten. Wien baut seit 100 Jahren.
       quelle: statat-wohnen-2024
+
+pult:
+  rolle: schraube
+  name: Öffentlich besitzen
+  kurz: "Beispiel Berlin: große Wohnungskonzerne vergesellschaften."
 
 optionen:
   - id: vergesellschaften
@@ -210,18 +198,6 @@ quellen:
     jahr: 2021
     url: https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2021/bvg21-028.html
     art: gesetz
-  - id: diw-mietendeckel-2021
-    titel: "Die unmittelbaren Auswirkungen des Berliner Mietendeckels: Wohnungen günstiger, aber schwieriger zu finden (Wochenbericht 8/2021)"
-    herausgeber: DIW Berlin
-    jahr: 2021
-    url: https://www.diw.de/de/diw_01.c.811698.de/publikationen/wochenberichte/2021_08_3/die_unmittelbaren_auswirkungen_des_berliner_mietendeckels__wohnungen_guenstiger__aber_schwieriger_zu_finden.html
-    art: wissenschaft
-  - id: dmq-2019
-    titel: "The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality: Evidence from San Francisco (American Economic Review)"
-    herausgeber: Diamond, McQuade, Qian
-    jahr: 2019
-    url: https://www.aeaweb.org/doi/10.1257/aer.20181289
-    art: wissenschaft
   - id: statat-wohnen-2024
     titel: Wohnen 2024 (Mikrozensus)
     herausgeber: Statistik Austria

@@ -1,0 +1,239 @@
+# Wohnen, Stellschraube „Mieten begrenzen“. Recherche Stand 07.12.2026.
+bereich: wohnungsnot
+reihenfolge: 2
+status: entwurf
+stand: "2026-12-08"
+titel: Wie streng sollen Mieten begrenzt werden?
+frage: Der Staat kann Mieten bremsen, einfrieren oder die Regeln lockern. Wie streng soll er sein?
+kurzfrage: Mieten per Gesetz begrenzen. Wie streng soll der Staat sein?
+kurz_erklaert:
+  - typ: fakt
+    text: Heute gilt in angespannten Märkten die Mietpreisbremse. Neue Verträge dürfen höchstens 10 % über der ortsüblichen Miete liegen, Neubau ist ausgenommen.
+    quellen: [bundestag-mpb-2025]
+  - typ: fakt
+    text: Unter dem Berliner Mietendeckel wurden gedeckelte Wohnungen günstiger, aber es wurden nur noch etwa halb so viele Wohnungen angeboten.
+    quellen: [diw-mietendeckel-2021]
+  - typ: wertung
+    text: Eine Mietgrenze schützt die, die schon eine Wohnung haben. Wer eine sucht, hat es eher schwerer. Je strenger die Grenze, desto stärker beides.
+
+pult:
+  rolle: schraube
+  name: Mieten begrenzen
+  kurz: Bremsen, einfrieren oder lockern. Wen schützt eine Grenze, und wer zahlt dafür?
+
+runde:
+  texte:
+    - rolle: idee
+      titel: Mieten per Gesetz begrenzen
+      text: Wenn Mieten kaum noch steigen dürfen, wird niemand aus seiner Wohnung verdrängt. Das kostet den Staat fast nichts und wirkt sofort. Je nach Strenge reicht es von einer Bremse für neue Verträge bis zum Einfrieren aller Mieten.
+    - rolle: haken
+      titel: Eine Grenze schafft keine Wohnung
+      text: Begrenzte Mieten verteilen die Knappheit anders, sie beseitigen sie nicht. Wo Vermieten weniger einbringt, werden Wohnungen eher verkauft oder selbst genutzt. Wer drin ist, gewinnt. Wer sucht, findet schwerer etwas.
+      quelle: dmq-2019
+  vorhersagen:
+    - land: USA
+      frage: San Francisco hat 1994 die Mietpreisbindung auf viele ältere Häuser ausgeweitet. Was passierte?
+      optionen:
+        - Mieter blieben länger, aber es gab weniger Mietwohnungen.
+        - Mieten sanken, und es gab mehr Mietwohnungen.
+        - Nichts Messbares.
+      richtig: 0
+      aufloesung: Betroffene Mieter zogen seltener um und wurden seltener verdrängt. Vermieter boten aber 15 % weniger Mietwohnungen an, etwa durch Umwandlung in Eigentum. Das verteuerte langfristig die übrigen Mieten.
+      quelle: dmq-2019
+  regler:
+    frage: Wie streng sollen Mieten begrenzt werden?
+    start: 1
+    stufen:
+      - label: Grenze lockern
+        text: Die Mietpreisbremse gilt nur für neue Verträge. Ohne sie dürften Vermieter bei Neuvermietung mehr verlangen. Ob dafür mehr Wohnungen angeboten und gebaut würden, ist umstritten. Neubau ist schon heute ausgenommen.
+        bestand: 0
+        suchende: null
+        vermieter: 1
+        staat: 0
+        tempo: sofort
+        quelle: bundestag-mpb-2025
+      - label: Mietpreisbremse
+        text: In angespannten Märkten dürfen neue Verträge höchstens 10 % über der ortsüblichen Miete liegen. Neubau ist ausgenommen. Die Regel gilt bis Ende 2029.
+        bestand: 0
+        suchende: 0
+        vermieter: 0
+        staat: 0
+        tempo: gilt schon
+        quelle: bundestag-mpb-2025
+      - label: Einfrieren und senken
+        text: "Berlin 2020/21: Gedeckelte Wohnungen wurden rund 7 bis 11 % günstiger angeboten. Die Zahl der Inserate halbierte sich, im Umland stiegen die Mieten. Dann kippte das Verfassungsgericht den Deckel, weil das Land nicht zuständig war."
+        bestand: 2
+        suchende: -2
+        vermieter: -2
+        staat: 0
+        tempo: sofort
+        quelle: diw-mietendeckel-2021
+      - label: Feste Mieten mit Warteliste
+        text: "Stockholm: Mieten werden ausgehandelt, freie Wohnungen über eine Warteliste vergeben. Die Wartezeit liegt im Schnitt bei 9 Jahren, in der Innenstadt bei 21. Wer einen Vertrag hat, wohnt günstig und gibt ihn kaum her."
+        bestand: 2
+        suchende: -2
+        vermieter: -1
+        staat: 0
+        tempo: sofort für Mieter, Jahre für Suchende
+        quelle: bostadsformedlingen-ab-2025
+  # Ausgewogen: zwei richtige, zwei falsche Aussagen; je eine pro Seite.
+  stimmt_das:
+    - aussage: Das Verfassungsgericht kippte den Mietendeckel, weil er Vermieter zu stark belastete.
+      stimmt: false
+      erklaerung: Berlin war nicht zuständig, weil der Bund das Mietrecht schon geregelt hat. Ob der Deckel verhältnismäßig war, prüfte das Gericht nicht.
+      quelle: bverfg-mietendeckel
+    - aussage: Die Mietpreisbremse gilt auch für Neubauten.
+      stimmt: false
+      erklaerung: Neubauten sind ausgenommen, damit die Bremse das Bauen nicht unattraktiv macht.
+      quelle: bundestag-mpb-2025
+    - aussage: Unter dem Berliner Mietendeckel wurden gedeckelte Wohnungen günstiger angeboten.
+      stimmt: true
+      erklaerung: Rund 7 bis 11 % günstiger als vergleichbare Wohnungen ohne Deckel. Allerdings hielt sich nur etwa jedes vierte Inserat an die Regeln.
+      quelle: diw-mietendeckel-2021
+    - aussage: Im Bundestag stimmte 2025 eine Mehrheit dafür, die Mietpreisbremse zu verlängern.
+      stimmt: true
+      erklaerung: Union, SPD und Grüne stimmten dafür, die AfD dagegen, die Linke enthielt sich. Die Bremse gilt jetzt bis Ende 2029.
+      quelle: bundestag-mpb-2025
+
+optionen:
+  - id: deckeln
+    titel: Strenger deckeln
+    kurz: Mieten einfrieren oder senken, auch in bestehenden Verträgen.
+    kurz_pro: Schützt Mieter sofort und kostet den Staat fast nichts.
+    kurz_contra: Weniger Angebot; Suchende finden schwerer etwas.
+    pro:
+      - typ: wertung
+        text: Wer eine Wohnung hat, ist sofort vor Verdrängung geschützt. Der Staat muss dafür kein Geld ausgeben.
+    contra:
+      - typ: fakt
+        text: Unter dem Berliner Mietendeckel halbierte sich die Zahl der inserierten Mietwohnungen ungefähr.
+        quellen: [diw-mietendeckel-2021]
+    gewinnt: [Mieter mit Vertrag]
+    kostet: [Vermieter, Wohnungssuchende]
+  - id: bremse-behalten
+    titel: Bremse wie heute
+    kurz: Die Mietpreisbremse für neue Verträge behalten, aber nicht weiter gehen.
+    kurz_pro: Dämpft große Sprünge, ohne den Neubau zu treffen.
+    kurz_contra: Wird oft umgangen; am Mangel ändert sie nichts.
+    pro:
+      - typ: wertung
+        text: Die Bremse begrenzt Ausreißer bei neuen Verträgen und lässt Neubau frei. Das ist ein Mittelweg.
+    contra:
+      - typ: wertung
+        text: Mieter müssen ihr Recht selbst einfordern. Viele tun das nicht, weil sie froh sind, überhaupt eine Wohnung zu haben.
+    gewinnt: [Neue Mieter, die sich wehren]
+    kostet: [Vermieter]
+  - id: lockern
+    titel: Lockern
+    kurz: Mietpreisbremse auslaufen lassen und auf mehr Angebot setzen.
+    kurz_pro: Vermieten und Bauen lohnen sich mehr.
+    kurz_contra: Neue Verträge werden zunächst teurer.
+    pro:
+      - typ: wertung
+        text: Wenn Vermieten sich lohnt, kommen mehr Wohnungen auf den Markt. Auf Dauer hilft nur mehr Angebot.
+    contra:
+      - typ: wertung
+        text: Kurzfristig steigen die Mieten bei Neuvermietung. Ob dadurch wirklich mehr gebaut wird, ist nicht belegt.
+    gewinnt: [Vermieter, Bauwirtschaft]
+    kostet: [Wohnungssuchende, kurzfristig]
+
+erklaerung:
+  - typ: fakt
+    text: Der Bundestag hat die Mietpreisbremse im Juni 2025 bis Ende 2029 verlängert. Wo sie gilt, legen die Länder fest.
+    quellen: [bundestag-mpb-2025]
+  - typ: fakt
+    text: Den Berliner Mietendeckel erklärte das Bundesverfassungsgericht 2021 für nichtig, weil das Land nicht zuständig war.
+    quellen: [bverfg-mietendeckel]
+
+zielkonflikte:
+  - typ: wertung
+    text: Schutz für Mieter mit Vertrag und Chancen für Suchende stehen hier direkt gegeneinander. Je strenger die Grenze, desto mehr gewinnen die einen und verlieren die anderen.
+
+parteien:
+  - partei: AfD
+    option: lockern
+    beleg: "[Wir lehnen] staatliche Überregulierungen sowie Investitionshemmnisse wie die Mietpreisbremse oder den Mietendeckel ab."
+    seite: "38"
+    quelle: wahlprogramm-2025-afd
+  - partei: CDU/CSU
+    option: bremse-behalten
+    beleg: "Deutschland ist Mieterland. Wir stehen für einen wirksamen und angemessenen Mieterschutz – dazu gehören auch die Regeln zur Miethöhe."
+    seite: "71"
+    quelle: wahlprogramm-2025-cdu-csu
+  - partei: Die Linke
+    option: deckeln
+    beleg: "Wir fordern einen bundesweiten Mietendeckel! Unser Ziel: Die Explosion der Mieten nicht nur bremsen, sondern beenden und rückgängig machen."
+    seite: "8"
+    quelle: wahlprogramm-2025-die-linke
+  - partei: Grüne
+    option: deckeln
+    beleg: "Wir werden in angespannten Wohnungsmärkten einen Mietenstopp ermöglichen."
+    seite: "69"
+    quelle: wahlprogramm-2025-gruene
+  - partei: SPD
+    option: bremse-behalten
+    beleg: "Die Mietpreisbremse soll unbefristet und auch für Immobilien, die bis 2019 bezogen wurden, gelten, um langfristig für stabile und bezahlbare Mieten in angespannten Wohnungsmärkten zu sorgen."
+    seite: "20"
+    quelle: wahlprogramm-2025-spd
+
+quellen:
+  - id: bundestag-mpb-2025
+    titel: Mietpreisbremse bis 2029 verlängert
+    herausgeber: Deutscher Bundestag
+    jahr: 2025
+    url: https://www.bundestag.de/dokumente/textarchiv/2025/kw26-de-mietpreisbremse-1084786
+    art: amtlich
+  - id: diw-mietendeckel-2021
+    titel: "Die unmittelbaren Auswirkungen des Berliner Mietendeckels: Wohnungen günstiger, aber schwieriger zu finden (Wochenbericht 8/2021)"
+    herausgeber: DIW Berlin
+    jahr: 2021
+    url: https://www.diw.de/de/diw_01.c.811698.de/publikationen/wochenberichte/2021_08_3/die_unmittelbaren_auswirkungen_des_berliner_mietendeckels__wohnungen_guenstiger__aber_schwieriger_zu_finden.html
+    art: wissenschaft
+  - id: bverfg-mietendeckel
+    titel: Berliner Mietendeckel nichtig (Pressemitteilung 28/2021, 2 BvF 1/20)
+    herausgeber: Bundesverfassungsgericht
+    jahr: 2021
+    url: https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2021/bvg21-028.html
+    art: gesetz
+  - id: dmq-2019
+    titel: "The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality: Evidence from San Francisco (American Economic Review)"
+    herausgeber: Diamond, McQuade, Qian
+    jahr: 2019
+    url: https://www.aeaweb.org/doi/10.1257/aer.20181289
+    art: wissenschaft
+  - id: bostadsformedlingen-ab-2025
+    titel: Bostadsförmedlingens årsberättelse 2025
+    herausgeber: Bostadsförmedlingen i Stockholm (kommunal)
+    jahr: 2026
+    url: https://bostad.stockholm.se/globalassets/broschyrer/ab2025/bostadsformedlingens-arsberattelse_2025.pdf
+    art: international
+  - id: wahlprogramm-2025-afd
+    titel: "Zeit für Deutschland. Programm der Alternative für Deutschland für die Wahl zum 21. Deutschen Bundestag"
+    herausgeber: Alternative für Deutschland
+    jahr: 2025
+    url: https://www.afd.de/wp-content/uploads/2025/02/AfD_Bundestagswahlprogramm2025_web.pdf
+    art: partei
+  - id: wahlprogramm-2025-cdu-csu
+    titel: "Politikwechsel für Deutschland. Wahlprogramm von CDU und CSU"
+    herausgeber: CDU Deutschlands / CSU
+    jahr: 2025
+    url: https://www.cdu.de/app/uploads/2025/01/km_btw_2025_wahlprogramm_langfassung_ansicht.pdf
+    art: partei
+  - id: wahlprogramm-2025-die-linke
+    titel: "Alle wollen regieren. Wir wollen verändern. Reichtum teilen. Preise senken. Füreinander. Wahlprogramm zur Bundestagswahl 2025"
+    herausgeber: Die Linke
+    jahr: 2025
+    url: https://www.die-linke.de/fileadmin/user_upload/Wahlprogramm_Langfassung_Linke-BTW25_01.pdf
+    art: partei
+  - id: wahlprogramm-2025-gruene
+    titel: "Zusammen wachsen – Regierungsprogramm 2025"
+    herausgeber: Bündnis 90/Die Grünen
+    jahr: 2025
+    url: https://cms.gruene.de/uploads/assets/20250205_Regierungsprogramm_DIGITAL_DINA5.pdf
+    art: partei
+  - id: wahlprogramm-2025-spd
+    titel: "Mehr für Dich. Besser für Deutschland. Regierungsprogramm der SPD für die Bundestagswahl 2025"
+    herausgeber: SPD
+    jahr: 2025
+    url: https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/2025_SPD_Regierungsprogramm.pdf
+    art: partei

@@ -1,6 +1,6 @@
 # Wohnen, Runde 2: Sind Wohnungen falsch verteilt? Recherche Stand 07.12.2026.
 bereich: wohnungsnot
-reihenfolge: 2
+reihenfolge: 3
 status: entwurf
 stand: "2026-12-07"
 titel: Sind Wohnungen falsch verteilt, und was soll man tun?
@@ -28,15 +28,7 @@ runde:
       antwort: 83
       aufloesung: 83 m². Pro Kopf haben Haushalte ab 65 im Schnitt 68,5 m², Haushalte von 25- bis 44-Jährigen nur 44,7 m².
       quelle: destatis-pm-wohnflaeche-65plus-2023
-    - frage: Wie viel Prozent der Menschen ab 65 denken über einen Umzug in eine altersgerechte Wohnung nach?
-      einheit: "%"
-      min: 0
-      max: 100
-      schritt: 1
-      antwort: 10
-      aufloesung: Rund 10 %, bei den über 80-Jährigen nur 3 %. Die meisten wollen bleiben, solange es geht.
-      quelle: bpb-sozialbericht-2024-wohnen-alter
-  # Ausgewogen: zwei Karten zur ungleichen Verteilung, zwei dazu, warum ein Ausgleich schwer ist.
+  # Eine richtige, eine falsche Aussage. Warum ein Ausgleich schwer ist, zeigen Rechner, Tauschspiel und Haken.
   stimmt_das:
     - aussage: Kinder leben viel häufiger in zu engen Wohnungen als Menschen ab 65.
       stimmt: true
@@ -46,14 +38,42 @@ runde:
       stimmt: false
       erklaerung: Wer vor 1999 eingezogen ist, zahlt im Schnitt 6,10 € pro m², wer seit 2019 eingezogen ist, 8,40 € (2022). Umziehen wird so teuer.
       quelle: destatis-tabelle-mieten-einzugsjahr
-    - aussage: Würden ältere Eigentümer ihre Häuser abgeben, wäre Berlins Wohnungsnot gelöst.
-      stimmt: false
-      erklaerung: In Berlin stehen rund 90.000 älteren Eigentümerhaushalten rund 434.000 junge Mieterhaushalte gegenüber. Die meisten großen Häuser stehen auf dem Land.
-      quelle: cash-online-iw-boomer-2026
-    - aussage: Auch in der Schweiz zahlen langjährige Mieter deutlich weniger als neue.
-      stimmt: true
-      erklaerung: In der Stadt Zürich rund 26 % weniger. Eine Bank nennt das den „goldenen Käfig“, weil man den Vorteil beim Umzug verliert.
-      quelle: zkb-bestandesmieter-2023
+  texte:
+    - rolle: idee
+      titel: Die Wohnungen sind da, nur falsch verteilt
+      text: Ältere wohnen oft groß, Familien eng. Würden mehr Menschen in passende Wohnungen ziehen, bräuchte es weniger Neubau. Tauschbörsen, Prämien oder ein Recht auf Tausch sollen das anschieben.
+    - rolle: haken
+      titel: Die meisten wollen nicht umziehen
+      text: Nur rund 10 % der Menschen ab 65 denken über einen Umzug in eine altersgerechte Wohnung nach. Und viele große Häuser stehen dort, wo keine Wohnungen fehlen. Selbst wenn alles klappt, bleibt die Wirkung in den Großstädten klein.
+      quelle: bpb-sozialbericht-2024-wohnen-alter
+  regler:
+    frage: Wie stark soll der Staat Umzüge anschieben?
+    start: 0
+    stufen:
+      - label: Freiwillige Tauschbörse
+        text: Berlins landeseigene Vermieter schlossen 2025 rund 350 Verträge per Tausch, bei 12.789 Neuvermietungen. Die Miete bleibt beim Tausch gleich.
+        bestand: 0
+        suchende: 0
+        vermieter: 0
+        staat: 0
+        tempo: sofort, aber selten
+        quelle: berlin-koopv-2025
+      - label: Umzugsprämie
+        text: Berlin zahlte von 2014 bis 2017 bis zu 2.500 € fürs Verkleinern. Laut Senat stieg die Zahl der Tausche dadurch nicht spürbar.
+        bestand: 0
+        suchende: 0
+        vermieter: 0
+        staat: -1
+        tempo: sofort, aber selten
+        quelle: berlin-s19-11792
+      - label: Recht auf Tausch zur alten Miete
+        text: Wer tauscht, zahlt nicht drauf. Vermieter können die Miete beim Wechsel nicht mehr anpassen. Österreich hat ein solches Recht seit Jahrzehnten. Laut Bundesregierung hat es dort keine nennenswerte praktische Bedeutung erlangt.
+        bestand: 1
+        suchende: null
+        vermieter: -1
+        staat: 0
+        tempo: sofort, Wirkung offen
+        quelle: bt-20-14395
   umzug:
     person: Frau K., 74,
     text: wohnt seit 1995 allein auf 90 m² in Berlin.
@@ -111,6 +131,11 @@ runde:
       richtig: null
       aufloesung: Gemessen ist das noch nicht, der Plan ist von 2026. Die Wohnungsunternehmen erwarten, dass die meisten bleiben, weil es kaum Alternativen gibt. Befürworter hoffen auf mehr Platz für Bedürftige.
       quelle: rijksoverheid-scheefhuur-2026
+
+pult:
+  rolle: schraube
+  name: Bestand besser nutzen
+  kurz: Tauschen, umziehen, kleiner wohnen. Reichen die Wohnungen, wenn man sie anders verteilt?
 
 optionen:
   - id: tausch-erleichtern
@@ -235,12 +260,6 @@ quellen:
     jahr: 2026
     url: https://www.cash-online.de/a/iw-studie-boomer-haeuser-entlasten-nur-den-laendlichen-wohnungsmarkt-728393/
     art: presse
-  - id: zkb-bestandesmieter-2023
-    titel: "Immobilienstudie: Bestandesmieter sparen jährlich Milliarden"
-    herausgeber: Zürcher Kantonalbank
-    jahr: 2023
-    url: https://www.zkb.ch/de/ueber-uns/medien/medienmitteilungen/2023/immobilienstudie-bestandesmieter.html
-    art: gutachten
   - id: ibb-wmb-2025
     titel: IBB Wohnungsmarktbericht 2025 – Zusammenfassung
     herausgeber: Investitionsbank Berlin

@@ -53,25 +53,19 @@ runde:
       stimmt: true
       erklaerung: Der Baupreisindex für Wohngebäude stieg bis 2025 um etwa 34 %. Dazu kamen ab 2022 deutlich höhere Zinsen.
       quelle: destatis-baupreise
-  vorhersagen:
-    - land: Neuseeland
-      frage: Auckland erlaubte 2016 auf drei Vierteln der Wohngrundstücke mehrstöckige Häuser. Was passierte mit den Mieten?
-      optionen:
-        - Sie stiegen langsamer als ohne die Reform.
-        - Sie fielen sofort stark.
-        - Nichts, weil kaum mehr gebaut wurde.
-      richtig: 0
-      aufloesung: Es wurde deutlich mehr gebaut. Laut einer Studie der Universität Auckland wären die Mieten ohne Reform nach sechs Jahren rund 28 % höher. Ob das in Deutschland so wirkt, ist offen. Hier bremsen auch Baukosten, Zinsen und fehlende Fachkräfte.
-      quelle: gmcgrevy-so-2024
-    - land: Singapur
-      frage: In Singapur baut der Staat Wohnungen und verkauft sie günstig an die Bewohner. Was wäre, wenn deutsche Städte ihre Wohnungen so an die Mieter verkaufen?
-      optionen:
-        - Mehr Eigentümer, aber weniger Mietwohnungen für Neue.
-        - Niemand will kaufen, es ändert sich nichts.
-        - Die Mieten sinken für alle.
-      richtig: null
-      aufloesung: In Singapur besitzen rund 9 von 10 Haushalten ihre Wohnung, drei Viertel der Einwohner leben in staatlich gebauten Wohnungen. Die Bedingungen dort sind aber ganz andere. Ob das in Deutschland so funktionieren würde, ist nicht belegt.
-      quelle: singstat-households
+  texte:
+    - rolle: modell
+      titel: Das Kernproblem ist Knappheit
+      text: In vielen Städten wollen mehr Menschen wohnen, als es Wohnungen gibt. Politik kann dagegen nur drei Dinge tun. Sie kann mehr Wohnungen schaffen, die vorhandenen anders verteilen oder regeln, wer wie viel zahlt.
+    - rolle: modell
+      titel: Zwei Gruppen, zwei Preise
+      text: Wer schon lange eine Wohnung hat, zahlt meist deutlich weniger als jemand, der neu einzieht. Deshalb trifft fast jede Maßnahme zwei Gruppen verschieden. Was Mieter mit Vertrag schützt, hilft Suchenden oft nicht, und umgekehrt.
+      quelle: destatis-tabelle-mieten-einzugsjahr
+
+pult:
+  rolle: einstieg
+  name: Einstieg
+  kurz: Wo Wohnungen fehlen und warum fast jede Maßnahme zwei Gruppen verschieden trifft.
 
 optionen:
   - id: bauen-erleichtern
@@ -171,6 +165,12 @@ parteien:
     quelle: wahlprogramm-2025-spd
 
 quellen:
+  - id: destatis-tabelle-mieten-einzugsjahr
+    titel: Mieten, Mietbelastung, Haushaltsgröße und Einzugsjahr (Mikrozensus 2022)
+    herausgeber: Statistisches Bundesamt
+    jahr: 2025
+    url: https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Wohnen/Tabellen/tabelle-wo7-mieten-einzugsjahr.html
+    art: amtlich
   - id: destatis-zensus-leerstand
     titel: "Zensus 2022: 4,3 % aller Wohnungen stehen leer"
     herausgeber: Statistisches Bundesamt
@@ -213,18 +213,6 @@ quellen:
     jahr: 2025
     url: https://www.justiz.bayern.de/media/pdf/gesetze/mieterschutzverordnung_vom_16._dezember_2025.pdf
     art: gesetz
-  - id: gmcgrevy-so-2024
-    titel: "Can Zoning Reform Reduce Housing Costs? Evidence from Rents in Auckland (Working Paper 016)"
-    herausgeber: University of Auckland, Economic Policy Centre
-    jahr: 2024
-    url: https://auckland.ac.nz/assets/business/our-research/docs/economic-policy-centre/EPC-WP-016.pdf
-    art: wissenschaft
-  - id: singstat-households
-    titel: Resident Households – Latest Data (Home Ownership)
-    herausgeber: Department of Statistics Singapore
-    jahr: 2025
-    url: https://www.singstat.gov.sg/find-data/search-by-theme/households/resident-households/latest-data
-    art: international
   - id: wahlprogramm-2025-afd
     titel: "Zeit für Deutschland. Programm der Alternative für Deutschland für die Wahl zum 21. Deutschen Bundestag"
     herausgeber: Alternative für Deutschland

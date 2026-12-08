@@ -18,6 +18,12 @@ type Props = {
   kurzErklaert: { typ: string; html: string }[];
   schaetzen: { frage: string; einheit: string; min: number; max: number; schritt: number; antwort: number; aufloesung: string; quelle: Quelle }[];
   stimmtDas: { aussage: string; stimmt: boolean; erklaerung: string; quelle: Quelle }[];
+  texte: { rolle: 'modell' | 'idee' | 'haken'; titel: string; text: string; quelle: Quelle }[];
+  regler: {
+    frage: string; start: number;
+    stufen: { label: string; text: string; bestand: number | null; suchende: number | null; vermieter: number | null; staat: number | null; tempo: string; quelle: Quelle }[];
+  } | null;
+  pult: { rolle: 'einstieg' | 'schraube'; name: string; url: string } | null;
   vorhersagen: { land?: string | undefined; frage: string; optionen: string[]; richtig: number | null; aufloesung: string; quelle: Quelle }[];
   umzug: {
     person: string; text: string; alt_flaeche: number; alt_miete_qm: number; neu_miete_qm: number; min_flaeche: number;
@@ -41,6 +47,8 @@ type Karte =
   | { art: 'zitat'; id: string; i: number }
   | { art: 'luecke'; id: string }
   | { art: 'vorhersage'; id: string; i: number }
+  | { art: 'text'; id: string; i: number }
+  | { art: 'regler'; id: string }
   | { art: 'umzug'; id: string }
   | { art: 'tausch'; id: string }
   | { art: 'entscheidung'; id: string }
@@ -55,6 +63,8 @@ const FARBE: Record<Karte['art'], { bg: string; fg: string }> = {
   zitat: { bg: 'var(--spiel-4)', fg: '#fff' },
   luecke: { bg: 'var(--spiel-5)', fg: '#fff' },
   vorhersage: { bg: 'var(--spiel-3)', fg: '#fff' },
+  text: { bg: '#0b0c0c', fg: '#fff' },
+  regler: { bg: 'var(--spiel-1)', fg: '#fff' },
   umzug: { bg: 'var(--spiel-5)', fg: '#fff' },
   tausch: { bg: 'var(--spiel-4)', fg: '#fff' },
   entscheidung: { bg: 'var(--spiel-1)', fg: '#fff' },
@@ -68,11 +78,15 @@ const KICKER: Record<Karte['art'], string> = {
   zitat: 'Wer fordert das?',
   luecke: 'Schließ die Lücke',
   vorhersage: 'Gedankenexperiment',
+  text: 'Kurz erklärt',
+  regler: 'Dreh selbst',
   umzug: 'Rechne mal',
   tausch: 'Tausch mal',
   entscheidung: 'Und jetzt?',
   auswertung: 'Geschafft',
 };
+
+const TEXT_KICKER = { modell: 'Das Grundmodell', idee: 'Die Idee', haken: 'Der Haken' } as const;
 
 export default function Runde(p: Props) {
   const { antworten, runden, geladen } = useAntworten();
@@ -88,6 +102,22 @@ export default function Runde(p: Props) {
     const v = p.schnipsel.map((_, i) => ({ art: 'video' as const, id: `video-${i}`, i }));
     const z = p.zitate.map((_, i) => ({ art: 'zitat' as const, id: `zitat-${i}`, i }));
     const vh = p.vorhersagen.map((_, i) => ({ art: 'vorhersage' as const, id: `vorhersage-${i}`, i }));
+    const tx = p.texte.map((t, i) => ({ art: 'text' as const, id: `text-${i}`, i, rolle: t.rolle }));
+    // Stellschraube und Einstieg (Schaltpult): erst das Modell oder die Idee, dann vorhersagen und selbst drehen,
+    // dann der Abgleich mit der Wirklichkeit, zuletzt der Haken und wer es fordert.
+    if (p.pult) {
+      k.push(...tx.filter((t) => t.rolle !== 'haken'));
+      if (s[0]) k.push(s[0]);
+      k.push(...vh.slice(0, 1));
+      if (p.regler) k.push({ art: 'regler', id: 'regler' });
+      if (p.umzug) k.push({ art: 'umzug', id: 'umzug' });
+      if (p.tausch) k.push({ art: 'tausch', id: 'tausch' });
+      k.push(...st, ...s.slice(1), ...vh.slice(1), ...v);
+      k.push(...tx.filter((t) => t.rolle === 'haken'));
+      k.push(...z);
+      k.push({ art: 'entscheidung', id: 'entscheidung' }, { art: 'auswertung', id: 'auswertung' });
+      return k;
+    }
     if (s[0]) k.push(s[0]);
     k.push(...st.slice(0, 2));
     if (p.umzug) k.push({ art: 'umzug', id: 'umzug' });
@@ -168,7 +198,13 @@ export default function Runde(p: Props) {
       {/* Kopf: Kapitel und Fortschritt */}
       <div class="flex items-center justify-between text-xs font-semibold mb-2 gap-3">
         <span class="truncate">
-          {p.frage.bereich} · Runde {p.kapitel.nr} von {p.kapitel.von}
+          {p.pult ? (
+            <a href={p.pult.url} class="underline underline-offset-2">
+              ← {p.pult.rolle === 'einstieg' ? 'Einstieg' : `Stellschraube: ${p.pult.name}`}
+            </a>
+          ) : (
+            `${p.frage.bereich} · Runde ${p.kapitel.nr} von ${p.kapitel.von}`
+          )}
         </span>
         <a href={p.frage.genauUrl} class="shrink-0 text-muted underline underline-offset-2">
           Alles lesen
@@ -192,7 +228,7 @@ export default function Runde(p: Props) {
         onPointerCancel={() => (start.current = null)}
       >
         <div ref={ueberschriftRef} tabIndex={-1} class="text-xs font-bold uppercase tracking-[0.1em] opacity-85 mb-3 outline-none">
-          {KICKER[karte.art]}
+          {karte.art === 'text' ? TEXT_KICKER[p.texte[karte.i]!.rolle] : KICKER[karte.art]}
         </div>
         {karte.art === 'bauch' && (
           <AntwortKarte
@@ -221,6 +257,8 @@ export default function Runde(p: Props) {
         {karte.art === 'vorhersage' && (
           <Vorhersage v={p.vorhersagen[karte.i]!} ergebnis={ergebnisse[karte.id]} onAntwort={(richtig) => ergebnis(karte.id, richtig)} />
         )}
+        {karte.art === 'text' && <TextKarte t={p.texte[karte.i]!} />}
+        {karte.art === 'regler' && p.regler && <Regler r={p.regler} />}
         {karte.art === 'umzug' && p.umzug && <Umzug u={p.umzug} />}
         {karte.art === 'tausch' && p.tausch && <Tausch t={p.tausch} geloest={karte.id in ergebnisse} onGeloest={(ohneHilfe) => ergebnis(karte.id, ohneHilfe)} />}
         {karte.art === 'entscheidung' && (
@@ -783,6 +821,91 @@ function Tausch({ t, geloest, onGeloest }: { t: NonNullable<Props['tausch']>; ge
           <QuelleZeile q={t.quelle} />
         </div>
       )}
+    </div>
+  );
+}
+
+function TextKarte({ t }: { t: Props['texte'][number] }) {
+  return (
+    <div class="flex flex-col gap-4 flex-1">
+      <Gross>{t.titel}</Gross>
+      <p class="text-[1.1rem] leading-relaxed">{t.text}</p>
+      {t.quelle && (
+        <div class="mt-auto">
+          <QuelleZeile q={t.quelle} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+const WIRKUNG_TEXT: Record<string, string> = { '-2': 'deutlich schlechter', '-1': 'schlechter', '0': 'wie heute', '1': 'besser', '2': 'deutlich besser' };
+
+/** Eine Anzeige: Balken von der Mitte nach links (schlechter) oder rechts (besser), immer mit Wort. */
+function Anzeige({ wer, wert }: { wer: string; wert: number | null }) {
+  const breite = wert === null ? 0 : Math.abs(wert) * 25;
+  return (
+    <div class="grid grid-cols-[7.2rem_1fr] items-center gap-x-3 gap-y-0.5 text-[#0b0c0c]">
+      <span class="text-sm font-bold leading-tight">{wer}</span>
+      <div>
+        <div class="relative h-3 rounded-full bg-black/10" aria-hidden="true">
+          <span class="absolute top-0 bottom-0 left-1/2 w-px bg-black/40" />
+          {wert !== null && wert !== 0 && (
+            <span
+              class="absolute top-0 bottom-0 rounded-full transition-all duration-300"
+              style={{ width: `${breite}%`, background: wert > 0 ? 'var(--richtig)' : 'var(--falsch)', ...(wert > 0 ? { left: '50%' } : { right: '50%' }) }}
+            />
+          )}
+        </div>
+        <span class="text-xs font-semibold">
+          {wert === null ? '? umstritten' : `${wert > 0 ? '▲ ' : wert < 0 ? '▼ ' : ''}${WIRKUNG_TEXT[String(wert)]}`}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** „Dreh selbst“: Stufen einer Stellschraube durchschalten und sehen, wen es wie trifft. */
+function Regler({ r }: { r: NonNullable<Props['regler']> }) {
+  const [i, setI] = useState(r.start);
+  const st = r.stufen[i]!;
+  return (
+    <div class="flex flex-col gap-4 flex-1">
+      <Gross>{r.frage}</Gross>
+      <div>
+        <input
+          type="range"
+          class="schieber w-full"
+          min={0}
+          max={r.stufen.length - 1}
+          step={1}
+          value={i}
+          onInput={(e) => setI(Number((e.target as HTMLInputElement).value))}
+          aria-label="Stufe der Stellschraube"
+          aria-valuetext={st.label}
+        />
+        <div class="flex justify-between text-xs font-semibold mt-1 opacity-90">
+          <span>{r.stufen[0]!.label}</span>
+          <span class="text-right">{r.stufen[r.stufen.length - 1]!.label}</span>
+        </div>
+      </div>
+      <div class="rounded-xl bg-white p-4 grid gap-3" aria-live="polite">
+        <p class="text-[#0b0c0c] font-bold text-lg leading-tight">
+          {st.label}
+          {i === r.start && <span class="font-normal text-sm"> (heute)</span>}
+        </p>
+        <Anzeige wer="Mieter mit Vertrag" wert={st.bestand} />
+        <Anzeige wer="Suchende" wert={st.suchende} />
+        <Anzeige wer="Vermieter" wert={st.vermieter} />
+        <Anzeige wer="Staatskasse" wert={st.staat} />
+        <p class="text-sm text-[#0b0c0c]">
+          <strong>Wirkt:</strong> {st.tempo}
+        </p>
+      </div>
+      <div class="mt-auto rounded-xl bg-white/15 p-4">
+        <p>{st.text}</p>
+        <QuelleZeile q={st.quelle} />
+      </div>
     </div>
   );
 }

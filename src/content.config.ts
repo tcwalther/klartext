@@ -146,6 +146,40 @@ const fragen = defineCollection({
             }),
           )
           .default([]),
+        // Textkarten: das Grundmodell (Einstieg), die Idee einer Stellschraube, ihr Haken
+        texte: z
+          .array(
+            z.object({
+              rolle: z.enum(['modell', 'idee', 'haken']),
+              titel: z.string().max(90),
+              text: z.string().max(340),
+              quelle: slug.optional(),
+            }),
+          )
+          .default([]),
+        // „Dreh selbst“: Stufen einer Stellschraube mit ihren belegten Wirkungen.
+        // Werte von -2 (deutlich schlechter) bis +2 (deutlich besser) gegenüber heute; null = umstritten/nicht belegt.
+        regler: z
+          .object({
+            frage: z.string().max(110),
+            start: z.number().int().min(0), // Index der Stufe „wie heute“
+            stufen: z
+              .array(
+                z.object({
+                  label: z.string().max(50),
+                  text: z.string().max(300),
+                  bestand: z.number().int().min(-2).max(2).nullable(), // Mieter mit Vertrag
+                  suchende: z.number().int().min(-2).max(2).nullable(),
+                  vermieter: z.number().int().min(-2).max(2).nullable(),
+                  staat: z.number().int().min(-2).max(2).nullable(), // Staatskasse
+                  tempo: z.string().max(40), // „sofort“, „nach Jahren“
+                  quelle: slug,
+                }),
+              )
+              .min(2)
+              .max(5),
+          })
+          .optional(),
         // Gedankenexperiment: Was passiert, wenn …? Oft mit Erfahrungen anderer Länder.
         // `richtig` ist der Index der Antwort, die die Belege stützen, oder null, wenn es umstritten ist.
         vorhersagen: z
@@ -198,6 +232,8 @@ const fragen = defineCollection({
           .optional(),
       })
       .optional(),
+    // Schaltpult (Thema Wohnen): Einstieg oder Stellschraube mit Namen für die Übersicht
+    pult: z.object({ rolle: z.enum(['einstieg', 'schraube']), name: z.string().max(40), kurz: z.string().max(110) }).optional(),
     optionen: z.array(option).min(2).max(4),
 
     // Ebene 1 – Worum geht's? (in zwei Minuten lesbar)

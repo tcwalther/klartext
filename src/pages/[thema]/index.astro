@@ -1,49 +1,82 @@
 ---
-/** Übersicht eines Themas (außer Gesundheit, das eine eigene, ausführlichere Seite hat). */
+/**
+ * Übersicht eines Themas (außer Gesundheit, das eine eigene Seite hat).
+ * Hat das Thema Stellschrauben (`pult`), ist die Übersicht ein Schaltpult:
+ * erst der Einstieg, dann die Stellschrauben in freier Reihenfolge.
+ */
 import Layout from '../../layouts/Layout.astro';
-import { getFragen, getBereiche, frageUrl } from '../../lib/content';
-import { THEMEN, thema as themaVonId } from '../../lib/themen';
+import { getFragen, frageUrl } from '../../lib/content';
+import { THEMEN, SCHRAUBEN_GEPLANT, thema as themaVonId } from '../../lib/themen';
 
 export function getStaticPaths() {
   return THEMEN.filter((t) => t.id !== 'gesundheit').map((t) => ({ params: { thema: t.id } }));
 }
 const t = themaVonId(Astro.params.thema!);
 const fragen = await getFragen(t.id);
-const bereiche = (await getBereiche()).filter((b) => b.data.thema === t.id);
+const einstieg = fragen.find((f) => f.data.pult?.rolle === 'einstieg');
+const schrauben = fragen.filter((f) => f.data.pult?.rolle === 'schraube');
+const farben = ['var(--spiel-3)', 'var(--spiel-4)', 'var(--spiel-5)', 'var(--spiel-1)'];
 ---
 
 <Layout title={t.titel} description={t.kurz}>
-  <section class="mx-auto max-w-3xl px-4 pt-10 sm:pt-16 pb-10">
-    <h1 class="text-[2.4rem] sm:text-5xl font-bold leading-[1.05] tracking-tight">{t.titel}</h1>
-    <p class="mt-4 text-lg text-muted max-w-xl">{t.kurz}</p>
+  <section class="mx-auto max-w-3xl px-4 pt-8 sm:pt-14 pb-10">
+    <h1 class="text-[2.2rem] sm:text-5xl font-bold leading-[1.05] tracking-tight">{t.titel}</h1>
+    <p class="mt-3 text-lg text-muted max-w-xl">{t.kurz}</p>
+
     {
-      fragen.length > 0 ? (
-        <>
-          <a href={`/${t.id}/fragen/`} class="btn btn-primary mt-7">
-            Erste Runde starten →
-          </a>
-          {bereiche.map((b) => {
-            const fs = fragen.filter((f) => f.data.bereich === b.id);
-            return fs.length === 0 ? null : (
-              <section class="mt-12 border-t-2 border-ink pt-3">
-                <h2 class="text-xl font-bold">{b.data.titel}</h2>
-                <ol class="mt-3 border-t border-line">
-                  {fs.map((f, i) => (
-                    <li class="border-b border-line">
-                      <a href={frageUrl(f.id)} class="flex gap-3 py-3 no-underline hover:underline">
-                        <span class="font-bold tabular-nums">{i + 1}</span>
-                        <span>{f.data.kurzfrage ?? f.data.titel}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            );
-          })}
-        </>
-      ) : (
-        <p class="mt-8 rounded-[20px] bg-surface-2 p-5">In Arbeit. Die ersten Runden kommen bald.</p>
+      einstieg && (
+        <a href={frageUrl(einstieg.id)} data-frage={einstieg.id} class="pult-karte mt-7 block rounded-[20px] p-5 no-underline text-white" style="background: #0b0c0c">
+          <span class="block text-xs font-bold uppercase tracking-[0.1em] opacity-80">Start · 2 Minuten</span>
+          <span class="block mt-1 text-[1.5rem] font-bold leading-tight">Worum geht es eigentlich?</span>
+          <span class="block mt-1 opacity-90">{einstieg.data.pult!.kurz}</span>
+          <span class="block mt-3 font-semibold pult-status">Los geht’s →</span>
+        </a>
       )
     }
+
+    <h2 class="mt-10 text-xl font-bold">Die Stellschrauben</h2>
+    <p class="mt-1 text-muted">Such dir aus, woran du drehen willst. Jede dauert etwa drei Minuten.</p>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      {
+        schrauben.map((f, i) => (
+          <a href={frageUrl(f.id)} data-frage={f.id} class="pult-karte block rounded-[20px] p-5 no-underline text-white" style={`background: ${farben[i % farben.length]}`}>
+            <span class="block text-[1.35rem] font-bold leading-tight">{f.data.pult!.name}</span>
+            <span class="block mt-1 opacity-90">{f.data.pult!.kurz}</span>
+            <span class="block mt-3 font-semibold pult-status">Ausprobieren →</span>
+          </a>
+        ))
+      }
+      {
+        SCHRAUBEN_GEPLANT.map((s) => (
+          <div class="rounded-[20px] p-5 bg-surface-2 text-muted">
+            <span class="block text-[1.35rem] font-bold leading-tight">{s.name}</span>
+            <span class="block mt-1">{s.kurz}</span>
+            <span class="block mt-3 font-semibold">In Arbeit</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 rounded-[20px] border-2 border-dashed border-line p-5 text-muted">
+      <span class="block text-xs font-bold uppercase tracking-[0.1em]">Finale · in Arbeit</span>
+      <span class="block mt-1 text-[1.35rem] font-bold leading-tight">Dein Plan</span>
+      <span class="block mt-1">Alle Stellschrauben zusammen einstellen und sehen, wen dein Mix wie trifft.</span>
+    </div>
+
+    <p class="mt-8 text-sm">
+      <a href="/feedback/" class="link">Fertig für heute? Kurzes Feedback geben</a>
+    </p>
   </section>
 </Layout>
+
+<script>
+  // Erledigte Runden markieren (Antworten liegen nur im Browser)
+  try {
+    const antworten = JSON.parse(localStorage.getItem('klartext:antworten:v1') ?? '{}');
+    document.querySelectorAll<HTMLElement>('.pult-karte').forEach((k) => {
+      if (antworten[k.dataset.frage ?? '']) k.querySelector('.pult-status')!.textContent = '✓ Erledigt · noch mal ansehen';
+    });
+  } catch {
+    /* ohne Speicher bleibt alles unmarkiert */
+  }
+</script>

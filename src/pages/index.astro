@@ -13,7 +13,7 @@ const farbe = ['var(--spiel-1)', 'var(--spiel-5)'];
     <h1 class="text-[2.4rem] sm:text-6xl font-bold leading-[1.05] tracking-tight max-w-3xl">
       Politik verstehen, bevor man sie bewertet
     </h1>
-    <p class="mt-5 text-lg sm:text-xl text-muted max-w-xl">Kurze Runden: schätzen, Fakten prüfen, Parteien raten.</p>
+    <p class="mt-5 text-lg sm:text-xl text-muted max-w-xl">Kurze Runden: schätzen, ausprobieren, Parteien raten.</p>
     <div class="mt-8 grid gap-3 sm:grid-cols-2 max-w-3xl">
       {
         themen.map((t, i) => {
@@ -21,13 +21,13 @@ const farbe = ['var(--spiel-1)', 'var(--spiel-5)'];
           const Tag = bereit ? 'a' : 'div';
           return (
             <Tag
-              href={bereit ? `/${t.id}/fragen/` : undefined}
+              href={bereit ? (t.id === 'gesundheit' ? `/${t.id}/fragen/` : `/${t.id}/`) : undefined}
               class="block rounded-[20px] p-5 text-white no-underline"
               style={`background: ${farbe[i % farbe.length]}; ${bereit ? '' : 'opacity: .55'}`}
             >
               <span class="block text-[1.6rem] font-bold leading-tight">{t.titel}</span>
               <span class="block mt-1 opacity-90">{t.kurz}</span>
-              <span class="block mt-4 font-semibold">{bereit ? `${t.runden} Runden spielen →` : 'In Arbeit'}</span>
+              <span class="block mt-4 font-semibold">{bereit ? (t.id === 'gesundheit' ? `${t.runden} Runden spielen →` : 'Stellschrauben ausprobieren →') : 'In Arbeit'}</span>
             </Tag>
           );
         })
