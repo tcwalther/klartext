@@ -1,6 +1,6 @@
 # Wohnen, Stellschraube „Mieten begrenzen“. Recherche Stand 07.12.2026.
 bereich: wohnungsnot
-reihenfolge: 2
+reihenfolge: 5
 status: entwurf
 stand: "2026-12-08"
 titel: Wie streng sollen Mieten begrenzt werden?
@@ -17,7 +17,7 @@ kurz_erklaert:
     text: Eine Mietgrenze schützt die, die schon eine Wohnung haben. Wer eine sucht, hat es eher schwerer. Je strenger die Grenze, desto stärker beides.
 
 pult:
-  rolle: schraube
+  rolle: kapitel
   name: Mieten begrenzen
   kurz: Bremsen, einfrieren oder lockern. Wen schützt eine Grenze, und wer zahlt dafür?
 
@@ -28,8 +28,8 @@ runde:
       text: Wenn Mieten kaum noch steigen dürfen, wird niemand aus seiner Wohnung verdrängt. Das kostet den Staat fast nichts und wirkt sofort. Je nach Strenge reicht es von einer Bremse für neue Verträge bis zum Einfrieren aller Mieten.
     - rolle: haken
       titel: Eine Grenze schafft keine Wohnung
-      text: Begrenzte Mieten verteilen die Knappheit anders, sie beseitigen sie nicht. Wo Vermieten weniger einbringt, werden Wohnungen eher verkauft oder selbst genutzt. Wer drin ist, gewinnt. Wer sucht, findet schwerer etwas.
-      quelle: dmq-2019
+      text: Begrenzte Mieten verteilen die Knappheit anders, sie beseitigen sie nicht. Eine Übersicht über mehr als 100 Studien zeigt, dass regulierte Mieten sinken, die übrigen aber steigen und weniger Menschen umziehen. Wer drin ist, gewinnt. Wer sucht, findet schwerer etwas.
+      quelle: kholodilin-2024
   vorhersagen:
     - land: USA
       frage: San Francisco hat 1994 die Mietpreisbindung auf viele ältere Häuser ausgeweitet. Was passierte?
@@ -84,8 +84,8 @@ runde:
       quelle: bverfg-mietendeckel
     - aussage: Die Mietpreisbremse gilt auch für Neubauten.
       stimmt: false
-      erklaerung: Neubauten sind ausgenommen, damit die Bremse das Bauen nicht unattraktiv macht.
-      quelle: bundestag-mpb-2025
+      erklaerung: Wohnungen, die ab Oktober 2014 erstmals vermietet wurden, sind ausgenommen, damit die Bremse das Bauen nicht unattraktiv macht.
+      quelle: wd5-045-25
     - aussage: Unter dem Berliner Mietendeckel wurden gedeckelte Wohnungen günstiger angeboten.
       stimmt: true
       erklaerung: Rund 7 bis 11 % günstiger als vergleichbare Wohnungen ohne Deckel. Allerdings hielt sich nur etwa jedes vierte Inserat an die Regeln.
@@ -237,3 +237,15 @@ quellen:
     jahr: 2025
     url: https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/2025_SPD_Regierungsprogramm.pdf
     art: partei
+  - id: wd5-045-25
+    titel: "Marktverzerrungen und Nebeneffekte durch Mietpreisdeckel (WD 5 - 3000 - 045/25)"
+    herausgeber: "Wissenschaftliche Dienste des Bundestages"
+    jahr: 2025
+    url: https://www.bundestag.de/resource/blob/1136534/WD-5-045-25.pdf
+    art: amtlich
+  - id: kholodilin-2024
+    titel: "Rent control effects through the lens of empirical research: An almost complete review of the literature"
+    herausgeber: "Journal of Housing Economics 63"
+    jahr: 2024
+    url: https://www.sciencedirect.com/science/article/pii/S1051137724000020
+    art: wissenschaft

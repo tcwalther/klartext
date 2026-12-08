@@ -162,6 +162,8 @@ const fragen = defineCollection({
         regler: z
           .object({
             frage: z.string().max(110),
+            // Namen der vier Anzeigen (Reihenfolge: bestand, suchende, vermieter, staat)
+            namen: z.array(z.string().max(24)).length(4).default(['Mieter mit Vertrag', 'Suchende', 'Vermieter', 'Staatskasse']),
             start: z.number().int().min(0), // Index der Stufe „wie heute“
             stufen: z
               .array(
@@ -178,6 +180,50 @@ const fragen = defineCollection({
               )
               .min(2)
               .max(5),
+          })
+          .optional(),
+        // Kostenrechner Neubau: Herstellkosten zusammenstellen und sehen, welche Kaltmiete nötig ist (vereinfachtes Modell)
+        kostenrechner: z
+          .object({
+            frage: z.string().max(110),
+            grundstueck: z.object({
+              min: z.number(), max: z.number(), start: z.number(), schritt: z.number().positive(),
+              marken: z.array(z.object({ label: z.string(), wert: z.number() })).default([]),
+            }),
+            bauwerk: z.number().positive(), // €/m² Wohnfläche
+            nebenkosten: z.number().nonnegative(), // übrige Kosten €/m² Wohnfläche
+            bausteine: z.array(
+              z.object({
+                label: z.string().max(60),
+                euro: z.number().optional(), // Ersparnis in €/m² Wohnfläche
+                prozent_bauwerk: z.number().optional(), // Ersparnis in % des Bauwerks
+                hinweis: z.string().max(140),
+              }),
+            ),
+            zins: z.object({ min: z.number(), max: z.number(), start: z.number(), schritt: z.number().positive() }),
+            aufschlag: z.number().nonnegative(), // Prozent pro Jahr zusätzlich zum Zins (Abnutzung, Tilgung)
+            vergleich: z.array(z.object({ label: z.string().max(50), wert: z.number() })).default([]),
+            aufloesung: z.string().max(320),
+            quelle: slug,
+          })
+          .optional(),
+        // Eigentum verkleinern: alte Wohnung verkaufen, kleinere kaufen, alle Nebenkosten einzeln
+        verkleinern: z
+          .object({
+            frage: z.string().max(120),
+            flaeche_alt: z.number().positive(),
+            flaeche_neu: z.number().positive(),
+            preis: z.object({ min: z.number(), max: z.number(), start: z.number(), schritt: z.number().positive(), hinweis: z.string() }),
+            modelle: z
+              .array(
+                z.object({
+                  name: z.string().max(40),
+                  posten: z.array(z.object({ label: z.string().max(40), kauf: z.number(), verkauf: z.number() })),
+                  quelle: slug,
+                }),
+              )
+              .min(1),
+            aufloesung: z.string().max(320),
           })
           .optional(),
         // Gedankenexperiment: Was passiert, wenn …? Oft mit Erfahrungen anderer Länder.
@@ -233,7 +279,7 @@ const fragen = defineCollection({
       })
       .optional(),
     // Schaltpult (Thema Wohnen): Einstieg oder Stellschraube mit Namen für die Übersicht
-    pult: z.object({ rolle: z.enum(['einstieg', 'schraube']), name: z.string().max(40), kurz: z.string().max(110) }).optional(),
+    pult: z.object({ rolle: z.enum(['einstieg', 'schraube', 'kapitel']), name: z.string().max(40), kurz: z.string().max(110) }).optional(),
     optionen: z.array(option).min(2).max(4),
 
     // Ebene 1 – Worum geht's? (in zwei Minuten lesbar)

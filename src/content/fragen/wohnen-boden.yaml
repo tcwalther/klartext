@@ -1,0 +1,230 @@
+# Wohnen, Kapitel 6: Der Boden und die Stadt. Faktencheck Stand 08.12.2026.
+bereich: wohnungsnot
+reihenfolge: 6
+status: entwurf
+stand: "2026-12-08"
+titel: Wem gehört der Wertgewinn des Bodens?
+frage: Wenn eine Stadt Bauland ausweist oder eine Bahn baut, werden Grundstücke mehr wert, ohne dass der Eigentümer etwas tut. Wem soll dieser Gewinn zustehen?
+kurzfrage: Bauland wird plötzlich viel mehr wert. Wem soll der Gewinn gehören?
+kurz_erklaert:
+  - typ: schaetzung
+    text: Den größten Teil des Hauspreisanstiegs seit 1950 macht der Boden aus. Wer Boden besitzt, gewinnt, wenn eine Stadt wächst.
+    quellen: [knoll-2017]
+  - typ: fakt
+    text: München lässt sich bei neuem Baurecht bis zu zwei Drittel des Wertgewinns in Kitas, Straßen und geförderten Wohnungen bezahlen.
+    quellen: [sobon-2026]
+  - typ: fakt
+    text: Ulm gibt Baurecht nur auf Flächen, die der Stadt selbst gehören. Sie kauft vorher, zum Preis von Ackerland.
+    quellen: [ulm-soldner-2021]
+
+pult:
+  rolle: kapitel
+  name: Der Boden und die Stadt
+  kurz: Du bist Bürgermeisterin. Wer bekommt den Gewinn, wenn deine Stadt Bauland schafft?
+
+runde:
+  texte:
+    - rolle: idee
+      titel: Du bist Bürgermeisterin
+      text: Deine Stadt baut eine neue Bahnlinie und weist am Stadtrand Bauland aus. Über Nacht sind die Grundstücke dort ein Vielfaches wert. Die Eigentümer haben dafür nichts getan, bezahlt hat die Stadt. Wem steht dieser Gewinn zu?
+    - rolle: haken
+      titel: Abschöpfen hat Nebenwirkungen
+      text: Wer Eigentümern den Gewinn nimmt, riskiert, dass sie nicht verkaufen und abwarten. Oder sie geben die Kosten an Käufer und Mieter weiter. Und eine Stadt, die Boden selbst kaufen will, braucht zuerst sehr viel Geld und einen langen Atem.
+  schaetzen:
+    - frage: Um wie viel Prozent sind Wohnungen in Bahnhofsnähe im Schnitt teurer?
+      einheit: "%"
+      min: 0
+      max: 50
+      schritt: 1
+      antwort: 4
+      aufloesung: Rund 4 % laut einer Auswertung vieler Studien, bei Läden und Büros rund 16 %. Die Unterschiede zwischen den Städten sind groß.
+      quelle: debrezion-2007
+  regler:
+    frage: Wie viel vom Wertgewinn soll die Stadt bekommen, wenn sie Bauland schafft?
+    namen: [Mieter, Suchende, Grundeigentümer, Stadtkasse]
+    start: 0
+    stufen:
+      - label: Nichts
+        text: Wo ohne neuen Bebauungsplan gebaut wird, bleibt der Gewinn beim Eigentümer. In München läuft laut Oberbürgermeister bis zu 60 % des Wohnungsbaus so.
+        bestand: 0
+        suchende: 0
+        vermieter: 0
+        staat: 0
+        tempo: gilt heute vielerorts
+        quelle: muc-reiter-2018
+      - label: Ein Fünftel (Schweiz)
+        text: Seit 2014 müssen Schweizer Kantone bei neuem Bauland mindestens 20 % des Mehrwerts abschöpfen. Inzwischen machen das alle Kantone.
+        bestand: 0
+        suchende: null
+        vermieter: -1
+        staat: 1
+        tempo: bei jedem neuen Bauland
+        quelle: are-mehrwert
+      - label: Bis zu zwei Drittel (München)
+        text: "Eigentümer behalten mindestens ein Drittel. Den Rest zahlen sie als Kitas, Straßen und geförderte Wohnungen: von 1994 bis 2021 rund 16.000 geförderte von 59.000 Wohnungen."
+        bestand: 0
+        suchende: 1
+        vermieter: -1
+        staat: 1
+        tempo: über Jahre, bei neuem Baurecht
+        quelle: sobon-2026
+      - label: Alles (Ulm)
+        text: Ulm kauft Flächen vor der Planung und schafft Baurecht nur auf eigenem Boden. Der Planungsgewinn bleibt so ganz bei der Stadt. Dafür braucht sie viel Geld, Ulm macht das seit über 100 Jahren.
+        bestand: 0
+        suchende: null
+        vermieter: -2
+        staat: 1
+        tempo: über Jahrzehnte
+        quelle: ulm-soldner-2021
+  # Je zwei richtige und falsche Aussagen.
+  stimmt_das:
+    - aussage: München hat die Grundstückspreise eingefroren.
+      stimmt: false
+      erklaerung: Einen allgemeinen Preisstopp gibt es nicht. München kauft aber Flächen für geförderte Wohnungen zu Festpreisen, etwa 400 € je m² Geschossfläche.
+      quelle: sobon-2026
+    - aussage: Wien deckelt im geförderten Wohnungsbau die Kosten für das Grundstück.
+      stimmt: true
+      erklaerung: Auf 188 € je m² Bruttogrundfläche (Stand 2018). Bei neuem Bauland müssen dort meist zwei Drittel der Wohnfläche gefördert sein.
+      quelle: wien-ma21-2018
+    - aussage: In Baden-Württemberg richtet sich die Grundsteuer seit 2025 nur nach dem Wert des Bodens.
+      stimmt: true
+      erklaerung: Das Gebäude zählt nicht mehr. Wer ein Grundstück unbebaut liegen lässt, zahlt so viel wie mit Haus. Das soll Bauen belohnen.
+      quelle: bw-grundsteuer
+    - aussage: In München steigen die Grundstückspreise immer weiter.
+      stimmt: false
+      erklaerung: 2025 fielen die Preise für Wohnbaugrundstücke in durchschnittlichen und guten Lagen um 15 %.
+      quelle: gaa-muenchen-2026
+  vorhersagen:
+    - land: Singapur
+      frage: In Singapur gehört fast aller Boden dem Staat. Er baut Wohnungen und verkauft sie günstig an die Bewohner. Was wäre, wenn deutsche Städte das versuchen?
+      optionen:
+        - Mehr Eigentümer, aber weniger Mietwohnungen für Neue.
+        - Niemand will kaufen, es ändert sich nichts.
+        - Die Mieten sinken für alle.
+      richtig: null
+      aufloesung: In Singapur besitzen rund 9 von 10 Haushalten ihre Wohnung, drei Viertel der Einwohner leben in staatlich gebauten Wohnungen. Die Bedingungen dort sind aber ganz andere. Ob das in Deutschland so funktionieren würde, ist nicht belegt.
+      quelle: singstat-households
+
+optionen:
+  - id: eigentuemer
+    titel: Den Eigentümern
+    kurz: Wer Boden besitzt, trägt das Risiko und soll auch den Gewinn behalten.
+    kurz_pro: Eigentum wird geschützt; Grundstücke kommen eher auf den Markt.
+    kurz_contra: Die Allgemeinheit zahlt, Einzelne kassieren.
+    pro:
+      - typ: wertung
+        text: Wer Eigentum hat, soll darüber verfügen. Hohe Abgaben können dazu führen, dass Eigentümer gar nicht verkaufen.
+    contra:
+      - typ: wertung
+        text: Den Wertgewinn hat die Stadt geschaffen, etwa mit Bahnlinien und Baurecht. Er fällt den Eigentümern ohne eigene Leistung zu.
+  - id: teilen
+    titel: Teilen
+    kurz: Die Stadt schöpft einen Teil ab und baut davon Kitas, Straßen und geförderte Wohnungen.
+    kurz_pro: Bewährt in München und der Schweiz.
+    kurz_contra: Greift nur bei neuem Baurecht, nicht im Bestand.
+    pro:
+      - typ: fakt
+        text: In München entstanden so von 1994 bis 2021 rund 16.000 geförderte Wohnungen auf privaten Flächen.
+        quellen: [sobon-2026]
+    contra:
+      - typ: fakt
+        text: In München läuft laut Oberbürgermeister bis zu 60 % des Wohnungsbaus ohne neuen Bebauungsplan, dort greift das Modell nicht.
+        quellen: [muc-reiter-2018]
+  - id: stadt-besitzt
+    titel: Die Stadt soll den Boden besitzen
+    kurz: Die Stadt kauft Flächen vorher und vergibt sie günstig oder im Erbbaurecht.
+    kurz_pro: Der ganze Wertgewinn bleibt bei der Allgemeinheit.
+    kurz_contra: Sehr teuer am Anfang; braucht Jahrzehnte.
+    pro:
+      - typ: fakt
+        text: Ulm schafft Baurecht nur auf eigenem Boden und besitzt rund 4.600 Hektar.
+        quellen: [ulm-soldner-2021]
+    contra:
+      - typ: wertung
+        text: Städte mit wenig Geld können kaum vorab Boden kaufen. Und der Staat ist nicht automatisch der bessere Entwickler.
+  - id: besteuern
+    titel: Laufend besteuern
+    kurz: Eine Grundsteuer, die vor allem den Bodenwert besteuert.
+    kurz_pro: Belohnt Bauen, bestraft Spekulation mit Brachflächen.
+    kurz_contra: Kann Eigentümer in teuren Lagen stark belasten.
+    pro:
+      - typ: fakt
+        text: Baden-Württemberg besteuert seit 2025 nur noch den Bodenwert. Unbebaute Grundstücke zahlen so viel wie bebaute.
+        quellen: [bw-grundsteuer]
+    contra:
+      - typ: wertung
+        text: Wer in einer teuren Lage ein altes Haus besitzt, zahlt viel, auch wenn er wenig Einkommen hat.
+
+erklaerung:
+  - typ: fakt
+    text: Münchens „Sozialgerechte Bodennutzung“ gibt es seit 1994. Eigentümern bleibt mindestens ein Drittel des planungsbedingten Wertgewinns.
+    quellen: [sobon-2026]
+  - typ: fakt
+    text: In der Schweiz müssen die Kantone seit 2014 bei neuem Bauland mindestens 20 % des Mehrwerts abschöpfen.
+    quellen: [are-mehrwert]
+
+zielkonflikte:
+  - typ: wertung
+    text: Je mehr die Stadt vom Bodengewinn nimmt, desto mehr kann sie in bezahlbare Wohnungen stecken. Je weniger Eigentümern bleibt, desto eher warten sie ab und verkaufen nicht.
+
+quellen:
+  - id: knoll-2017
+    titel: "No Price Like Home: Global House Prices, 1870–2012"
+    herausgeber: "American Economic Review (Knoll, Schularick, Steger)"
+    jahr: 2017
+    url: https://econpapers.repec.org/RePEc:aea:aecrev:v:107:y:2017:i:2:p:331-53
+    art: wissenschaft
+  - id: sobon-2026
+    titel: "Die Sozialgerechte Bodennutzung 2021 mit Aktualisierungen 2024 und 2025"
+    herausgeber: "Landeshauptstadt München"
+    jahr: 2026
+    url: https://stadt.muenchen.de/dam/jcr:a8472d29-380e-4d00-a45c-4075f5c4445c/LHM_SoBoN_2026_R_01_web.pdf
+    art: amtlich
+  - id: ulm-soldner-2021
+    titel: "Land policy of the city of Ulm (Folien)"
+    herausgeber: "Stadt Ulm"
+    jahr: 2021
+    url: https://housingrightswatch.org/sites/default/files/2.%20English%20-Bodenpolitik%20der%20Stadt%20Ulm%20-%20Ulrich%20Soldner.pdf
+    art: amtlich
+  - id: debrezion-2007
+    titel: "The Impact of Railway Stations on Residential and Commercial Property Value: A Meta-analysis"
+    herausgeber: "J. Real Estate Finance and Economics"
+    jahr: 2007
+    url: https://link.springer.com/article/10.1007/s11146-007-9032-z
+    art: wissenschaft
+  - id: muc-reiter-2018
+    titel: "Soziales Bodenrecht – Änderung des BauGB (Brief OB Reiter an Bundeskanzlerin)"
+    herausgeber: "Landeshauptstadt München"
+    jahr: 2018
+    url: https://lhm.muenchen.swm.de/dam/jcr:58f32474-4815-45ae-84b9-2928f1bb585f/Bundeskanzlerin_Soziales_Bodenrecht_Aenderung_des_BauGB.pdf
+    art: amtlich
+  - id: are-mehrwert
+    titel: "Mehrwertabgabe gemäß Artikel 5 Raumplanungsgesetz (Pflicht seit 2014)"
+    herausgeber: "Bundesamt für Raumentwicklung ARE (Schweiz)"
+    jahr: 2014
+    url: https://www.are.admin.ch/dam/are/de/dokumente/raumplanung/mehrwertabgabe_gemaessartikel5raumplanungsgesetz.pdf.download.pdf/mehrwertabgabe_gemaessartikel5raumplanungsgesetz.pdf
+    art: international
+  - id: wien-ma21-2018
+    titel: "Planungsgrundlagen zur Widmung „Gebiete für geförderten Wohnbau“"
+    herausgeber: "Stadt Wien, MA 21"
+    jahr: 2018
+    url: https://www.wien.gv.at/pdf/ma21/planungsgrundlagen-gefoerderter-wohnbau.pdf
+    art: international
+  - id: bw-grundsteuer
+    titel: "Fragen und Antworten zur Grundsteuer"
+    herausgeber: "Landesregierung Baden-Württemberg"
+    jahr: 2024
+    url: https://www.baden-wuerttemberg.de/de/service/alle-meldungen/meldung/pid/fragen-und-antworten-zur-grundsteuer
+    art: amtlich
+  - id: gaa-muenchen-2026
+    titel: "Frühjahrsticker 2026"
+    herausgeber: "Gutachterausschuss für Grundstückswerte München"
+    jahr: 2026
+    url: https://lhm.muenchen.swm.de/dam/jcr:b6c8618d-f245-4d24-acd1-da22ef321581/Fruehjahrsticker%202026.pdf
+    art: amtlich
+  - id: singstat-households
+    titel: "Resident Households – Latest Data (Home ownership)"
+    herausgeber: "Department of Statistics Singapore"
+    jahr: 2025
+    url: https://www.singstat.gov.sg/find-data/search-by-theme/households/resident-households/latest-data
+    art: amtlich

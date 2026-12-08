@@ -170,11 +170,13 @@ Eine Runde zeigt nur eine Auswahl. Diese Auswahl darf nicht kippen, auch wenn je
 - **Gedankenexperimente** („Was passiert, wenn …?“) stützen sich auf Erfahrungen anderer Länder oder Studien. Ist die Übertragung auf Deutschland nicht belegt, ist die Karte „umstritten“ (`richtig: null`): Die Auflösung nennt dann beide Seiten, und die Karte zählt nicht als Überraschung.
 - **Rechner und Spiele** (Umzugsrechner, Tauschspiel, Lücke) sollen einen Mechanismus erlebbar machen, nicht eine Lösung nahelegen. Die Auflösung nennt, was in der Wirklichkeit dagegen spricht oder dafür.
 
-## 10. Stellschrauben (Thema Wohnen)
+## 10. Planspiel in Kapiteln (Thema Wohnen)
 
-Ein Thema kann statt fester Runden ein Schaltpult haben: ein Einstieg mit dem Grundmodell, dann Stellschrauben in freier Reihenfolge.
+Ein Thema kann statt einzelner Runden ein Planspiel in Kapiteln sein. Jedes Kapitel erklärt einen Mechanismus, den man selbst ausprobiert: Kosten rechnen, tauschen, an einer Stellschraube drehen. Fakten und Parteipositionen kommen danach, als Abgleich.
 
 - **Jede Stellschraube läuft gleich ab:** die Idee, eine Vorhersage, „Dreh selbst“, der Abgleich mit der Wirklichkeit, der Haken, wer es fordert.
 - **„Dreh selbst“ zeigt Stufen, keine Formel.** Jede Stufe ist ein Fall, den es gibt oder gab (ein Gesetz, eine Stadt, ein Land), mit Quelle.
 - **Immer dieselben vier Anzeigen:** Mieter mit Vertrag, Suchende, Vermieter, Staatskasse, dazu das Tempo. Die Werte (−2 bis +2 gegenüber heute) sind redaktionelle Urteile und brauchen einen Beleg im Text der Stufe. Fehlt er oder widersprechen sich Studien, steht „umstritten“ (`null`).
 - **Der Haken** nennt die Nebenwirkung, die Befürworter gern weglassen. Jede Stellschraube hat einen, auch die, die gut klingt.
+- **Rechner sind Modelle, keine Prognosen.** Jede Annahme steht auf der Karte (etwa „Annahme, kein Durchschnittswert“ oder „abgestimmt auf die Rechnung der ARGE Kiel“). Ein Rechner darf vereinfachen, aber keine Zahl erfinden.
+- **Thesen von Nutzern und Testern sind Input, kein Inhalt.** Bevor eine Behauptung in ein Kapitel kommt, wird sie geprüft, auch gegen Gegenbelege. Beispiele aus Gesprächen (eine bestimmte Stadt, ein Bekannter) werden nicht wörtlich übernommen, wenn sie für die meisten Menschen keine Bedeutung haben.

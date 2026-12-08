@@ -1,0 +1,241 @@
+# Wohnen, Kapitel 4: Was kostet eine neue Wohnung? Faktencheck Stand 08.12.2026.
+bereich: wohnungsnot
+reihenfolge: 4
+status: entwurf
+stand: "2026-12-08"
+titel: Was kostet eine neue Wohnung, und wo kann man sparen?
+frage: Neue Wohnungen sind teuer. Wo soll die Politik ansetzen, damit mehr und günstiger gebaut wird?
+kurzfrage: Neue Wohnungen sind teuer. Wo soll man ansetzen?
+kurz_erklaert:
+  - typ: fakt
+    text: Eine neue Wohnung in der Großstadt kostet rund 5.100 € pro Quadratmeter. Gut zwei Drittel davon sind das Gebäude, rund ein Sechstel das Grundstück.
+    quellen: [arge-walberg-2024]
+  - typ: schaetzung
+    text: Damit sich das trägt, braucht es bei heutigen Zinsen mindestens 18 € Kaltmiete pro Quadratmeter. Berliner Bestandsmieten liegen bei rund 7 €.
+    quellen: [baustoffwissen-2026]
+    unsicherheit: Rechnung der ARGE Kiel für das Verbändebündnis Wohnungsbau, zu dem Bau-, Wohnungs- und Mieterverbände gehören.
+  - typ: fakt
+    text: Seit dem Zinsanstieg 2022 bricht der Neubau ein. 2025 wurden 206.586 Wohnungen fertig, so wenige wie seit 2012 nicht.
+    quellen: [destatis-fertig-2025]
+
+pult:
+  rolle: kapitel
+  name: Was kostet eine neue Wohnung?
+  kurz: Boden, Bau, Zinsen, Vorschriften. Rechne selbst, welche Miete nötig ist.
+
+runde:
+  texte:
+    - rolle: idee
+      titel: Mehr bauen
+      text: Die häufigste Antwort auf Wohnungsnot ist, mehr zu bauen. Neue Wohnungen machen ältere frei, wenn Menschen umziehen. Studien aus den USA und Finnland zeigen, dass das auch Mieten in der Nachbarschaft dämpft. Aber was kostet eine neue Wohnung, und wer kann sie bezahlen?
+      quelle: asquith-2023
+    - rolle: haken
+      titel: Neubau ist teuer und langsam
+      text: Eine neue Wohnung braucht heute rund 18 € Kaltmiete. Das zahlen nur Gutverdienende. Anderen hilft Neubau nur über Umzugsketten, und das dauert. Vom Bauantrag bis zum Einzug vergehen im Schnitt über zwei Jahre. Günstige neue Wohnungen gibt es nur mit Förderung.
+      quelle: destatis-fertig-2025
+  kostenrechner:
+    frage: Stell eine neue Mietwohnung in einer Großstadt zusammen. Welche Kaltmiete braucht sie?
+    grundstueck:
+      min: 150
+      max: 2500
+      start: 823
+      schritt: 10
+      marken:
+        - label: günstig (185 €)
+          wert: 185
+        - label: Großstadt-Mittel (823 €)
+          wert: 823
+        - label: teuer (1.645 €)
+          wert: 1645
+    bauwerk: 3476
+    nebenkosten: 842
+    bausteine:
+      - label: Keine Tiefgarage
+        euro: 244
+        hinweis: Oft schreibt die Stadt Stellplätze vor.
+      - label: Kein Keller
+        euro: 137
+        hinweis: Eine Entscheidung des Bauherrn.
+      - label: Einfacherer Energiestandard
+        euro: 104
+        hinweis: Höhere Heizkosten später, mehr CO₂.
+      - label: Gebäudetyp E
+        prozent_bauwerk: 12
+        hinweis: Weniger Komfortstandards per Vertrag. Erwartung der Regierung 10 bis 15 %, noch nicht beschlossen.
+    zins:
+      min: 2.5
+      max: 6
+      start: 4
+      schritt: 0.25
+    aufschlag: 0.5
+    vergleich:
+      - label: Angebotsmiete Berlin
+        wert: 15.78
+      - label: Mietspiegel Berlin
+        wert: 7.21
+      - label: Sozialmiete
+        wert: 6.65
+    aufloesung: "Vereinfachtes Modell, ohne Verwaltung und Instandhaltung, abgestimmt auf die Rechnung der ARGE Kiel (5.000 € je m² bei 4 % Zins ergeben 17,50 bis 20 € Kaltmiete). Damit eine neue Wohnung 6,50 € kostet, braucht es rund 2.900 € Förderung je m². Die Ersparnisse der Bausteine sind Werte von 2018 aus Schleswig-Holstein."
+    quelle: arge-walberg-2024
+  # Je zwei richtige und falsche Aussagen.
+  stimmt_das:
+    - aussage: Seit 2020 sind in Großstädten die Baukosten stärker gestiegen als die Grundstückspreise.
+      stimmt: true
+      erklaerung: Von 2020 bis Ende 2023 stieg das Bauwerk um 42 %, das Grundstück (Mittelwert) um 13 %.
+      quelle: arge-walberg-2024
+    - aussage: Unter dem Berliner Mietendeckel wurde kaum noch Neubau genehmigt.
+      stimmt: false
+      erklaerung: Neubau war vom Deckel ausgenommen. Die Baugenehmigungen lagen 2020 sogar leicht über dem Vorjahr. Bei strengen Mietstopps ohne Ausnahme finden aber die meisten Studien weniger neuen Mietwohnungsbau.
+      quelle: senat-s18-26372
+    - aussage: Der Einbruch beim Wohnungsbau seit 2022 kommt vor allem von der Mietpreisbremse.
+      stimmt: false
+      erklaerung: Fachleute nennen fast einhellig den Zinsanstieg und die Baukosten. Für die Mietpreisbremse, die Neubau ausnimmt, gibt es keinen belastbaren Beleg für weniger Neubau.
+      quelle: wd5-045-25
+    - aussage: Die Bundesregierung will Bauen billiger machen, indem man von üblichen Komfortstandards abweichen darf.
+      stimmt: true
+      erklaerung: Das Kabinett hat im Dezember 2026 den „Gebäudetyp E“ beschlossen. Die Regierung erwartet 10 bis 15 % geringere Baukosten. Der Bundestag muss noch zustimmen.
+      quelle: breg-gebtyp-e-2026
+  vorhersagen:
+    - land: Neuseeland
+      frage: Auckland erlaubte 2016 auf drei Vierteln der Wohngrundstücke mehrstöckige Häuser. Was passierte mit den Mieten?
+      optionen:
+        - Sie stiegen langsamer als ohne die Reform.
+        - Sie fielen sofort stark.
+        - Nichts, weil kaum mehr gebaut wurde.
+      richtig: 0
+      aufloesung: Es wurde deutlich mehr gebaut. Laut einer Studie der Universität Auckland wären die Mieten ohne Reform nach sechs Jahren rund 28 % höher. Ob das in Deutschland so wirkt, ist offen. Hier bremsen auch Baukosten, Zinsen und fehlende Fachkräfte.
+      quelle: gmcgrevy-so-2024
+
+optionen:
+  - id: standards-senken
+    titel: Standards senken
+    kurz: Weniger Vorschriften zu Stellplätzen, Energie und Komfort.
+    kurz_pro: Senkt die Baukosten direkt.
+    kurz_contra: Schlechtere Qualität, höhere Heizkosten später.
+    pro:
+      - typ: fakt
+        text: Allein eine Tiefgarage kostete 2018 in Schleswig-Holstein im Schnitt 244 € je m² Wohnfläche.
+        quellen: [arge-walberg-2024]
+    contra:
+      - typ: wertung
+        text: Billiger gebaute Häuser können später teurer im Betrieb sein, etwa bei der Heizung.
+  - id: boden-guenstiger
+    titel: Boden günstiger machen
+    kurz: Städte stellen Grundstücke günstig bereit oder schöpfen Wertgewinne ab.
+    kurz_pro: Der Boden ist in Toplagen der größte Preistreiber.
+    kurz_contra: Im Großstadtmittel ist der Boden nur ein Sechstel der Kosten.
+    pro:
+      - typ: schaetzung
+        text: Den größten Teil des Preisanstiegs seit 1950 machen die Grundstücke aus.
+        quellen: [knoll-2017]
+    contra:
+      - typ: fakt
+        text: Im Mittel der Großstädte macht das Grundstück rund 16 % der Kosten einer neuen Wohnung aus.
+        quellen: [arge-walberg-2024]
+  - id: foerdern
+    titel: Neubau fördern
+    kurz: Der Staat bezuschusst Wohnungen, damit die Miete bezahlbar bleibt.
+    kurz_pro: Nur so entstehen neue Wohnungen für Menschen mit wenig Geld.
+    kurz_contra: Sehr teuer, und die Bindung läuft irgendwann aus.
+    pro:
+      - typ: fakt
+        text: Für eine Miete von 6,50 € je m² braucht eine neue Wohnung rund 2.900 € Förderung je m².
+        quellen: [arge-walberg-2024]
+    contra:
+      - typ: fakt
+        text: Die Zahl der Sozialwohnungen ist von rund 2,9 Millionen (1990) auf rund 1 Million gesunken, weil die Bindungen auslaufen.
+        quellen: [iw-sozialwhg]
+  - id: schneller-planen
+    titel: Schneller genehmigen
+    kurz: Kürzere Verfahren, mehr Bauland, höhere Häuser erlauben.
+    kurz_pro: Mehr Bauland und Höhe senken die Kosten pro Wohnung.
+    kurz_contra: Wirkt langsam; Nachbarn und Umweltschutz verlieren.
+    pro:
+      - typ: wertung
+        text: Wo mehr und höher gebaut werden darf, verteilt sich der Boden auf mehr Wohnungen.
+    contra:
+      - typ: wertung
+        text: Mehr Dichte heißt weniger Grün und mehr Streit mit Nachbarn. Und schneller Planen hilft nicht gegen hohe Zinsen.
+
+erklaerung:
+  - typ: fakt
+    text: "Kosten einer neuen Wohnung in Großstädten Ende 2023 (Mittelwert je m² Wohnfläche): Bauwerk 3.476 €, Grundstück 823 €, übrige Kosten rund 840 €."
+    quellen: [arge-walberg-2024]
+  - typ: fakt
+    text: Ende 2025 waren rund 760.000 Wohnungen genehmigt, aber noch nicht fertig. Vom Antrag bis zur Fertigstellung vergingen im Schnitt 27 Monate.
+    quellen: [destatis-fertig-2025]
+  - typ: schaetzung
+    text: Eine Übersicht über mehr als 100 Studien findet, dass strenge Mietregeln oft zu weniger neuen Mietwohnungen führen, häufig weil stattdessen Eigentum gebaut wird.
+    quellen: [kholodilin-2024]
+
+zielkonflikte:
+  - typ: wertung
+    text: Billiger bauen heißt oft, auf etwas zu verzichten, das andere wichtig finden, etwa Stellplätze, Klimaschutz oder Komfort. Gefördert bauen macht Wohnungen günstig, kostet aber Steuergeld, das an anderer Stelle fehlt.
+
+quellen:
+  - id: arge-walberg-2024
+    titel: "Regelstandard Erleichtertes Bauen Schleswig-Holstein (Vortrag Walberg)"
+    herausgeber: "ARGE//eV Kiel, über Bundesstiftung Baukultur"
+    jahr: 2024
+    url: https://www.bundesstiftung-baukultur.de/fileadmin/files/event/EG2024_Vortrag_Walberg.pdf
+    art: gutachten
+  - id: baustoffwissen-2026
+    titel: "Eingefrorener Wohnungsmarkt (zur ARGE-Studie für das Verbändebündnis Wohnungsbau)"
+    herausgeber: "baustoffwissen.de"
+    jahr: 2026
+    url: https://www.baustoffwissen.de/eingefrorener-wohnungsmarkt-01042026
+    art: verband
+  - id: destatis-fertig-2025
+    titel: "18,0 % weniger fertiggestellte Wohnungen im Jahr 2025 (PM 174)"
+    herausgeber: "Destatis"
+    jahr: 2026
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/05/PD26_174_31121.html
+    art: amtlich
+  - id: asquith-2023
+    titel: "Local Effects of Large New Apartment Buildings in Low-Income Areas"
+    herausgeber: "Review of Economics and Statistics 105(2)"
+    jahr: 2023
+    url: https://ideas.repec.org/a/tpr/restat/v105y2023i2p359-375.html
+    art: wissenschaft
+  - id: senat-s18-26372
+    titel: "Ein Jahr Mietendeckel – Wirkung und Umsetzung (Schriftl. Anfrage 18/26372)"
+    herausgeber: "Abgeordnetenhaus Berlin / Senatsverwaltung für Stadtentwicklung und Wohnen"
+    jahr: 2021
+    url: https://pardok.parlament-berlin.de/starweb/adis/citat/VT/18/SchrAnfr/S18-26372.pdf
+    art: amtlich
+  - id: wd5-045-25
+    titel: "Marktverzerrungen und Nebeneffekte durch Mietpreisdeckel (WD 5 - 3000 - 045/25)"
+    herausgeber: "Wissenschaftliche Dienste des Bundestages"
+    jahr: 2025
+    url: https://www.bundestag.de/resource/blob/1136534/WD-5-045-25.pdf
+    art: amtlich
+  - id: breg-gebtyp-e-2026
+    titel: "Im Kabinett: Gesetz zur Regelung des Basisstandards Gebäudetyp E"
+    herausgeber: "Bundesregierung"
+    jahr: 2026
+    url: https://www.bundesregierung.de/breg-de/aktuelles/gebaeudetyp-e-2463364
+    art: amtlich
+  - id: gmcgrevy-so-2024
+    titel: "Can Zoning Reform Reduce Housing Costs? Evidence from Rents in Auckland (EPC WP 016)"
+    herausgeber: "University of Auckland, Economic Policy Centre"
+    jahr: 2024
+    url: https://auckland.ac.nz/assets/business/our-research/docs/economic-policy-centre/EPC-WP-016.pdf
+    art: wissenschaft
+  - id: knoll-2017
+    titel: "No Price Like Home: Global House Prices, 1870–2012"
+    herausgeber: "American Economic Review (Knoll, Schularick, Steger)"
+    jahr: 2017
+    url: https://econpapers.repec.org/RePEc:aea:aecrev:v:107:y:2017:i:2:p:331-53
+    art: wissenschaft
+  - id: iw-sozialwhg
+    titel: "Wie groß ist der Bedarf an neuen Sozialwohnungen?"
+    herausgeber: "IW Köln (Deschermeier/Henger)"
+    jahr: 2024
+    url: https://www.iwkoeln.de/studien/philipp-deschermeier-ralph-henger-wie-gross-ist-der-bedarf-an-neuen-sozialwohnungen.html
+    art: presse
+  - id: kholodilin-2024
+    titel: "Rent control effects through the lens of empirical research: An almost complete review of the literature"
+    herausgeber: "Journal of Housing Economics 63"
+    jahr: 2024
+    url: https://www.sciencedirect.com/science/article/pii/S1051137724000020
+    art: wissenschaft

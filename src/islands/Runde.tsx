@@ -20,10 +20,26 @@ type Props = {
   stimmtDas: { aussage: string; stimmt: boolean; erklaerung: string; quelle: Quelle }[];
   texte: { rolle: 'modell' | 'idee' | 'haken'; titel: string; text: string; quelle: Quelle }[];
   regler: {
-    frage: string; start: number;
+    frage: string; namen: string[]; start: number;
     stufen: { label: string; text: string; bestand: number | null; suchende: number | null; vermieter: number | null; staat: number | null; tempo: string; quelle: Quelle }[];
   } | null;
-  pult: { rolle: 'einstieg' | 'schraube'; name: string; url: string } | null;
+  pult: { rolle: 'einstieg' | 'schraube' | 'kapitel'; name: string; nr: number; url: string } | null;
+  kostenrechner: {
+    frage: string;
+    grundstueck: { min: number; max: number; start: number; schritt: number; marken: { label: string; wert: number }[] };
+    bauwerk: number; nebenkosten: number;
+    bausteine: { label: string; euro?: number | undefined; prozent_bauwerk?: number | undefined; hinweis: string }[];
+    zins: { min: number; max: number; start: number; schritt: number };
+    aufschlag: number;
+    vergleich: { label: string; wert: number }[];
+    aufloesung: string; quelle: Quelle;
+  } | null;
+  verkleinern: {
+    frage: string; flaeche_alt: number; flaeche_neu: number;
+    preis: { min: number; max: number; start: number; schritt: number; hinweis: string };
+    modelle: { name: string; posten: { label: string; kauf: number; verkauf: number }[]; quelle: Quelle }[];
+    aufloesung: string;
+  } | null;
   vorhersagen: { land?: string | undefined; frage: string; optionen: string[]; richtig: number | null; aufloesung: string; quelle: Quelle }[];
   umzug: {
     person: string; text: string; alt_flaeche: number; alt_miete_qm: number; neu_miete_qm: number; min_flaeche: number;
@@ -49,6 +65,8 @@ type Karte =
   | { art: 'vorhersage'; id: string; i: number }
   | { art: 'text'; id: string; i: number }
   | { art: 'regler'; id: string }
+  | { art: 'kosten'; id: string }
+  | { art: 'verkleinern'; id: string }
   | { art: 'umzug'; id: string }
   | { art: 'tausch'; id: string }
   | { art: 'entscheidung'; id: string }
@@ -65,6 +83,8 @@ const FARBE: Record<Karte['art'], { bg: string; fg: string }> = {
   vorhersage: { bg: 'var(--spiel-3)', fg: '#fff' },
   text: { bg: '#0b0c0c', fg: '#fff' },
   regler: { bg: 'var(--spiel-1)', fg: '#fff' },
+  kosten: { bg: 'var(--spiel-5)', fg: '#fff' },
+  verkleinern: { bg: 'var(--spiel-3)', fg: '#fff' },
   umzug: { bg: 'var(--spiel-5)', fg: '#fff' },
   tausch: { bg: 'var(--spiel-4)', fg: '#fff' },
   entscheidung: { bg: 'var(--spiel-1)', fg: '#fff' },
@@ -80,6 +100,8 @@ const KICKER: Record<Karte['art'], string> = {
   vorhersage: 'Gedankenexperiment',
   text: 'Kurz erklärt',
   regler: 'Dreh selbst',
+  kosten: 'Rechne mal',
+  verkleinern: 'Rechne mal',
   umzug: 'Rechne mal',
   tausch: 'Tausch mal',
   entscheidung: 'Und jetzt?',
@@ -110,7 +132,9 @@ export default function Runde(p: Props) {
       if (s[0]) k.push(s[0]);
       k.push(...vh.slice(0, 1));
       if (p.regler) k.push({ art: 'regler', id: 'regler' });
+      if (p.kostenrechner) k.push({ art: 'kosten', id: 'kosten' });
       if (p.umzug) k.push({ art: 'umzug', id: 'umzug' });
+      if (p.verkleinern) k.push({ art: 'verkleinern', id: 'verkleinern' });
       if (p.tausch) k.push({ art: 'tausch', id: 'tausch' });
       k.push(...st, ...s.slice(1), ...vh.slice(1), ...v);
       k.push(...tx.filter((t) => t.rolle === 'haken'));
@@ -200,7 +224,7 @@ export default function Runde(p: Props) {
         <span class="truncate">
           {p.pult ? (
             <a href={p.pult.url} class="underline underline-offset-2">
-              ← {p.pult.rolle === 'einstieg' ? 'Einstieg' : `Stellschraube: ${p.pult.name}`}
+              ← Kapitel {p.pult.nr}: {p.pult.name}
             </a>
           ) : (
             `${p.frage.bereich} · Runde ${p.kapitel.nr} von ${p.kapitel.von}`
@@ -259,6 +283,8 @@ export default function Runde(p: Props) {
         )}
         {karte.art === 'text' && <TextKarte t={p.texte[karte.i]!} />}
         {karte.art === 'regler' && p.regler && <Regler r={p.regler} />}
+        {karte.art === 'kosten' && p.kostenrechner && <Kostenrechner k={p.kostenrechner} />}
+        {karte.art === 'verkleinern' && p.verkleinern && <Verkleinern v={p.verkleinern} />}
         {karte.art === 'umzug' && p.umzug && <Umzug u={p.umzug} />}
         {karte.art === 'tausch' && p.tausch && <Tausch t={p.tausch} geloest={karte.id in ergebnisse} onGeloest={(ohneHilfe) => ergebnis(karte.id, ohneHilfe)} />}
         {karte.art === 'entscheidung' && (
@@ -894,10 +920,10 @@ function Regler({ r }: { r: NonNullable<Props['regler']> }) {
           {st.label}
           {i === r.start && <span class="font-normal text-sm"> (heute)</span>}
         </p>
-        <Anzeige wer="Mieter mit Vertrag" wert={st.bestand} />
-        <Anzeige wer="Suchende" wert={st.suchende} />
-        <Anzeige wer="Vermieter" wert={st.vermieter} />
-        <Anzeige wer="Staatskasse" wert={st.staat} />
+        <Anzeige wer={r.namen[0]!} wert={st.bestand} />
+        <Anzeige wer={r.namen[1]!} wert={st.suchende} />
+        <Anzeige wer={r.namen[2]!} wert={st.vermieter} />
+        <Anzeige wer={r.namen[3]!} wert={st.staat} />
         <p class="text-sm text-[#0b0c0c]">
           <strong>Wirkt:</strong> {st.tempo}
         </p>
@@ -905,6 +931,144 @@ function Regler({ r }: { r: NonNullable<Props['regler']> }) {
       <div class="mt-auto rounded-xl bg-white/15 p-4">
         <p>{st.text}</p>
         <QuelleZeile q={st.quelle} />
+      </div>
+    </div>
+  );
+}
+
+const euro0 = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+const euro2 = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const prozent = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
+
+/** Kostenrechner Neubau: Was kostet ein Quadratmeter, und welche Kaltmiete braucht es dafür? */
+function Kostenrechner({ k }: { k: NonNullable<Props['kostenrechner']> }) {
+  const [grund, setGrund] = useState(k.grundstueck.start);
+  const [zins, setZins] = useState(k.zins.start);
+  const [an, setAn] = useState<Record<number, boolean>>({});
+  const ersparnis = k.bausteine.reduce(
+    (sum, b, i) => sum + (an[i] ? (b.euro ?? 0) + ((b.prozent_bauwerk ?? 0) / 100) * k.bauwerk : 0),
+    0,
+  );
+  const bauwerk = k.bauwerk - ersparnis;
+  const gesamt = grund + bauwerk + k.nebenkosten;
+  const miete = (gesamt * (zins + k.aufschlag)) / 100 / 12;
+  const max = Math.max(miete, ...k.vergleich.map((v) => v.wert)) * 1.1;
+  const teile = [
+    { label: 'Grundstück', wert: grund, farbe: '#facc15' },
+    { label: 'Bauwerk', wert: bauwerk, farbe: '#fff' },
+    { label: 'Nebenkosten', wert: k.nebenkosten, farbe: 'rgba(255,255,255,0.55)' },
+  ];
+  return (
+    <div class="flex flex-col gap-4 flex-1">
+      <Gross>{k.frage}</Gross>
+      <div class="rounded-xl bg-white text-[#0b0c0c] p-4 grid gap-3">
+        <div>
+          <div class="flex h-4 rounded-full overflow-hidden border border-black/20" aria-hidden="true">
+            {teile.map((t) => (
+              <span key={t.label} style={{ width: `${(t.wert / gesamt) * 100}%`, background: t.farbe === '#fff' ? '#0b0c0c' : t.farbe === '#facc15' ? '#ca8a04' : '#9ca3af' }} />
+            ))}
+          </div>
+          <p class="mt-1 text-sm">
+            {teile.map((t, i) => (
+              <span key={t.label}>
+                {i > 0 && ' · '}
+                {t.label} {euro0.format(t.wert)} €
+              </span>
+            ))}
+          </p>
+          <p class="font-bold">Zusammen {euro0.format(gesamt)} € pro m² Wohnfläche</p>
+        </div>
+        <label class="grid gap-1">
+          <span class="text-sm font-bold">Grundstück: {euro0.format(grund)} € pro m² Wohnfläche</span>
+          <input type="range" class="schieber w-full" min={k.grundstueck.min} max={k.grundstueck.max} step={k.grundstueck.schritt} value={grund}
+            onInput={(e) => setGrund(Number((e.target as HTMLInputElement).value))} />
+          <span class="flex justify-between text-xs">
+            {k.grundstueck.marken.map((m) => (
+              <button type="button" key={m.label} class="underline underline-offset-2" onClick={() => setGrund(m.wert)}>{m.label}</button>
+            ))}
+          </span>
+        </label>
+        <label class="grid gap-1">
+          <span class="text-sm font-bold">Bauzins: {fmt.format(zins)} %</span>
+          <input type="range" class="schieber w-full" min={k.zins.min} max={k.zins.max} step={k.zins.schritt} value={zins}
+            onInput={(e) => setZins(Number((e.target as HTMLInputElement).value))} />
+        </label>
+        <fieldset class="grid gap-1.5">
+          <legend class="text-sm font-bold mb-1">Billiger bauen:</legend>
+          {k.bausteine.map((b, i) => (
+            <label key={b.label} class="flex items-start gap-2 text-sm">
+              <input type="checkbox" class="mt-1 size-4 accent-[#0b0c0c]" checked={!!an[i]} onChange={() => setAn({ ...an, [i]: !an[i] })} />
+              <span>
+                <strong>{b.label}</strong> ({b.euro ? `−${euro0.format(b.euro)} €` : `−${b.prozent_bauwerk} % Bauwerk`}). {b.hinweis}
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      </div>
+      <div class="rounded-xl bg-white/15 p-4 grid gap-2" aria-live="polite">
+        <p class="text-lg font-bold">Nötige Kaltmiete: {euro2.format(miete)} € pro m²</p>
+        {[{ label: 'Neubau, so gerechnet', wert: miete, du: true }, ...k.vergleich.map((v) => ({ ...v, du: false }))].map((v) => (
+          <div key={v.label} class="grid grid-cols-[8.5rem_1fr] items-center gap-2 text-sm">
+            <span class={v.du ? 'font-bold' : ''}>{v.label}</span>
+            <span class="flex items-center gap-2">
+              <span class="h-3 rounded-full" style={{ width: `${(v.wert / max) * 100}%`, background: v.du ? '#fff' : 'rgba(255,255,255,0.5)' }} />
+              <span class="tabular-nums whitespace-nowrap">{euro2.format(v.wert)} €</span>
+            </span>
+          </div>
+        ))}
+      </div>
+      <div class="mt-auto rounded-xl bg-white/15 p-4">
+        <p>{k.aufloesung}</p>
+        <QuelleZeile q={k.quelle} />
+      </div>
+    </div>
+  );
+}
+
+/** Eigentum verkleinern: große Wohnung verkaufen, kleinere kaufen. Was bleibt übrig, was frisst der Wechsel? */
+function Verkleinern({ v }: { v: NonNullable<Props['verkleinern']> }) {
+  const [preis, setPreis] = useState(v.preis.start);
+  const [mi, setMi] = useState(0);
+  const m = v.modelle[mi]!;
+  const verkauf = v.flaeche_alt * preis;
+  const kauf = v.flaeche_neu * preis;
+  const kostenVerkauf = m.posten.reduce((s, p) => s + (p.verkauf / 100) * verkauf, 0);
+  const kostenKauf = m.posten.reduce((s, p) => s + (p.kauf / 100) * kauf, 0);
+  const rest = verkauf - kostenVerkauf - kauf - kostenKauf;
+  return (
+    <div class="flex flex-col gap-4 flex-1">
+      <Gross>{v.frage}</Gross>
+      {v.modelle.length > 1 && (
+        <div class="grid gap-2" style={{ gridTemplateColumns: `repeat(${v.modelle.length}, minmax(0,1fr))` }} role="group" aria-label="Regeln">
+          {v.modelle.map((mo, i) => (
+            <button key={mo.name} type="button" aria-pressed={mi === i} onClick={() => setMi(i)}
+              class="rounded-xl px-3 py-2.5 font-semibold"
+              style={mi === i ? { background: '#fff', color: '#0b0c0c' } : { background: 'rgba(255,255,255,0.18)', color: '#fff' }}>
+              {mo.name}
+            </button>
+          ))}
+        </div>
+      )}
+      <label class="grid gap-1">
+        <span class="text-sm font-bold">Preis pro m²: {euro0.format(preis)} € <span class="font-normal opacity-90">({v.preis.hinweis})</span></span>
+        <input type="range" class="schieber w-full" min={v.preis.min} max={v.preis.max} step={v.preis.schritt} value={preis}
+          onInput={(e) => setPreis(Number((e.target as HTMLInputElement).value))} />
+      </label>
+      <div class="rounded-xl bg-white text-[#0b0c0c] p-4 grid gap-1.5 text-[0.95rem] tabular-nums" aria-live="polite">
+        <p class="flex justify-between gap-3"><span>Verkauf {v.flaeche_alt} m²</span><strong>+{euro0.format(verkauf)} €</strong></p>
+        {m.posten.filter((p) => p.verkauf > 0).map((p) => (
+          <p key={'v' + p.label} class="flex justify-between gap-3 text-sm"><span>– {p.label} ({prozent.format(p.verkauf)} %)</span><span>−{euro0.format((p.verkauf / 100) * verkauf)} €</span></p>
+        ))}
+        <p class="flex justify-between gap-3 mt-1"><span>Kauf {v.flaeche_neu} m²</span><strong>−{euro0.format(kauf)} €</strong></p>
+        {m.posten.filter((p) => p.kauf > 0).map((p) => (
+          <p key={'k' + p.label} class="flex justify-between gap-3 text-sm"><span>– {p.label} ({prozent.format(p.kauf)} %)</span><span>−{euro0.format((p.kauf / 100) * kauf)} €</span></p>
+        ))}
+        <p class="flex justify-between gap-3 border-t border-black/20 pt-1.5 mt-1 text-lg"><span class="font-bold">Bleibt für Helga</span><strong>{euro0.format(rest)} €</strong></p>
+        <p class="text-sm">Davon gehen für den Wechsel drauf: <strong>{euro0.format(kostenVerkauf + kostenKauf)} €</strong></p>
+      </div>
+      <div class="mt-auto rounded-xl bg-white/15 p-4">
+        <p>{v.aufloesung}</p>
+        <QuelleZeile q={m.quelle} />
       </div>
     </div>
   );

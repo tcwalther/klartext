@@ -207,9 +207,68 @@ test('Wohnen: Umzugsrechner, Tauschspiel und Gedankenexperiment', async ({ page 
   }
   await expect(karte).toContainText('Überraschungen gelöst');
   expect(gesehen).toEqual({ umzug: true, tausch: true, gedanke: true, regler: true });
-  // Nach der Stellschraube geht es zurück zum Schaltpult, dort ist sie als erledigt markiert
-  await karte.getByRole('link', { name: /Nächste Stellschraube wählen/ }).click();
-  await expect(page).toHaveURL(/\/wohnen\/$/);
+  // Nach dem Kapitel geht es zum nächsten; in der Übersicht ist es als erledigt markiert
+  await karte.getByRole('link', { name: /Nächstes Kapitel/ }).click();
+  await expect(page).toHaveURL(/\/wohnen\/wohnen-bauen\/$/);
+  await page.goto('/wohnen/');
   await expect(page.locator('a.pult-karte[data-frage="wohnen-verteilung"]')).toContainText('Erledigt');
   expect(fehler).toEqual([]);
+});
+
+/** Spielt ein Wohnen-Kapitel bis zur gesuchten Kartenart durch und gibt die Karte zurück. */
+async function bisKarte(page: import('@playwright/test').Page, url: string, ziel: string) {
+  await page.goto(url);
+  const karte = page.locator('section.karte');
+  for (let i = 0; i < 20; i++) {
+    const kicker = (await karte.locator('div').first().innerText()).trim().toUpperCase();
+    const art = ((await karte.getAttribute('aria-label')) ?? '').split(': ')[1] ?? '';
+    if (art === ziel && (await karte.locator('input[type=range]').count()) > 0 && kicker === 'RECHNE MAL') return karte;
+    if (kicker === 'DEIN BAUCHGEFÜHL') {
+      await karte.getByRole('button', { name: /Weiß ich noch nicht/ }).click();
+      await page.waitForTimeout(350);
+      continue;
+    }
+    if (kicker === 'SCHÄTZ MAL') {
+      await karte.locator('input[type=range]').press('ArrowRight');
+      await karte.getByRole('button', { name: 'Auflösen' }).click();
+    }
+    if (kicker === 'STIMMT DAS?') await karte.getByRole('button', { name: /Stimmt nicht/ }).click();
+    if (kicker === 'GEDANKENEXPERIMENT') await karte.getByRole('group', { name: 'Was passiert?' }).getByRole('button').first().click();
+    await page.getByRole('button', { name: /Weiter/ }).click();
+  }
+  throw new Error(`Karte ${ziel} nicht gefunden`);
+}
+
+test('Wohnen: Kostenrechner reagiert auf Grundstück, Zins und Bausteine', async ({ page }) => {
+  const karte = await bisKarte(page, '/wohnen/wohnen-bauen/', 'Rechne mal');
+  await expect(karte).toContainText('Nötige Kaltmiete: 19,28 €');
+  await karte.getByRole('button', { name: /günstig/ }).click();
+  await expect(karte).not.toContainText('Nötige Kaltmiete: 19,28 €');
+  await karte.getByRole('checkbox', { name: /Keine Tiefgarage/ }).check();
+  await expect(karte).toContainText('Zusammen');
+});
+
+test('Wohnen: Helga als Eigentümerin, Berlin gegen Stockholm', async ({ page }) => {
+  await page.goto('/wohnen/wohnen-eigentum/');
+  const karte = page.locator('section.karte');
+  for (let i = 0; i < 20; i++) {
+    if ((await karte.getByRole('group', { name: 'Regeln' }).count()) > 0) break;
+    const kicker = (await karte.locator('div').first().innerText()).trim().toUpperCase();
+    if (kicker === 'DEIN BAUCHGEFÜHL') {
+      await karte.getByRole('button', { name: /Weiß ich noch nicht/ }).click();
+      await page.waitForTimeout(350);
+      continue;
+    }
+    if (kicker === 'SCHÄTZ MAL') {
+      await karte.locator('input[type=range]').press('ArrowRight');
+      await karte.getByRole('button', { name: 'Auflösen' }).click();
+    }
+    if (kicker === 'STIMMT DAS?') await karte.getByRole('button', { name: /Stimmt nicht/ }).click();
+    if (kicker === 'GEDANKENEXPERIMENT') await karte.getByRole('group', { name: 'Was passiert?' }).getByRole('button').first().click();
+    await page.getByRole('button', { name: /Weiter/ }).click();
+  }
+  // 90 m² × 5.000 € verkaufen, 50 m² kaufen. Berlin: 3,57 % + 11,57 % Nebenkosten
+  await expect(karte).toContainText('Davon gehen für den Wechsel drauf: 44.990 €');
+  await karte.getByRole('button', { name: 'Stockholm' }).click();
+  await expect(karte).toContainText('Davon gehen für den Wechsel drauf: 7.650 €');
 });

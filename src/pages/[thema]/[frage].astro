@@ -62,7 +62,9 @@ if (r) {
     kapitel: { nr: nr + 1, von: kapitel.length },
     // Nach der letzten Runde: weiter im Durchlauf, oder (solange es nur Runden gibt) zum Feedback
     naechste: d.pult
-      ? { url: `/${themaId}/`, label: 'Weiter', titel: d.pult.rolle === 'einstieg' ? 'Zu den Stellschrauben' : 'Nächste Stellschraube wählen' }
+      ? naechste && naechste.data.pult
+        ? { url: frageUrl(naechste.id), label: 'Nächstes Kapitel', titel: naechste.data.pult.name }
+        : { url: `/${themaId}/`, label: 'Geschafft', titel: 'Zur Kapitelübersicht' }
       : naechste
       ? { url: frageUrl(naechste.id), label: 'Nächste Runde', titel: naechste.data.kurzfrage ?? naechste.data.titel }
       : (() => {
@@ -75,9 +77,11 @@ if (r) {
     kurzErklaert: (d.kurz_erklaert ?? []).map((a) => ({ typ: a.typ, html: md(a.text) })),
     schaetzen: r.schaetzen.map((s) => ({ ...s, quelle: quelle(s.quelle) })),
     stimmtDas: r.stimmt_das.map((s) => ({ ...s, quelle: quelle(s.quelle) })),
+    kostenrechner: r.kostenrechner ? { ...r.kostenrechner, quelle: quelle(r.kostenrechner.quelle) } : null,
+    verkleinern: r.verkleinern ? { ...r.verkleinern, modelle: r.verkleinern.modelle.map((m) => ({ ...m, quelle: quelle(m.quelle) })) } : null,
     texte: r.texte.map((t) => ({ ...t, quelle: t.quelle ? quelle(t.quelle) : null })),
     regler: r.regler ? { ...r.regler, stufen: r.regler.stufen.map((st) => ({ ...st, quelle: quelle(st.quelle) })) } : null,
-    pult: d.pult ? { rolle: d.pult.rolle, name: d.pult.name, url: `/${themaId}/` } : null,
+    pult: d.pult ? { rolle: d.pult.rolle, name: d.pult.name, nr: nr + 1, url: `/${themaId}/` } : null,
     vorhersagen: r.vorhersagen.map((v) => ({ ...v, quelle: quelle(v.quelle) })),
     umzug: r.umzug ? { ...r.umzug, quelle_alt: quelle(r.umzug.quelle_alt), quelle_neu: quelle(r.umzug.quelle_neu) } : null,
     tausch: r.tausch ? { ...r.tausch, quelle: quelle(r.tausch.quelle) } : null,

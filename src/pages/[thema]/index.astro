@@ -1,21 +1,19 @@
 ---
 /**
  * Übersicht eines Themas (außer Gesundheit, das eine eigene Seite hat).
- * Hat das Thema Stellschrauben (`pult`), ist die Übersicht ein Schaltpult:
- * erst der Einstieg, dann die Stellschrauben in freier Reihenfolge.
+ * Hat das Thema Kapitel (`pult`), zeigt die Übersicht sie nummeriert in der vorgeschlagenen Reihenfolge.
  */
 import Layout from '../../layouts/Layout.astro';
 import { getFragen, frageUrl } from '../../lib/content';
-import { THEMEN, SCHRAUBEN_GEPLANT, thema as themaVonId } from '../../lib/themen';
+import { THEMEN, thema as themaVonId } from '../../lib/themen';
 
 export function getStaticPaths() {
   return THEMEN.filter((t) => t.id !== 'gesundheit').map((t) => ({ params: { thema: t.id } }));
 }
 const t = themaVonId(Astro.params.thema!);
 const fragen = await getFragen(t.id);
-const einstieg = fragen.find((f) => f.data.pult?.rolle === 'einstieg');
-const schrauben = fragen.filter((f) => f.data.pult?.rolle === 'schraube');
-const farben = ['var(--spiel-3)', 'var(--spiel-4)', 'var(--spiel-5)', 'var(--spiel-1)'];
+const kapitel = fragen.filter((f) => f.data.pult);
+const farben = ['#0b0c0c', 'var(--spiel-3)', 'var(--spiel-4)', 'var(--spiel-5)', 'var(--spiel-1)'];
 ---
 
 <Layout title={t.titel} description={t.kurz}>
@@ -23,45 +21,26 @@ const farben = ['var(--spiel-3)', 'var(--spiel-4)', 'var(--spiel-5)', 'var(--spi
     <h1 class="text-[2.2rem] sm:text-5xl font-bold leading-[1.05] tracking-tight">{t.titel}</h1>
     <p class="mt-3 text-lg text-muted max-w-xl">{t.kurz}</p>
 
-    {
-      einstieg && (
-        <a href={frageUrl(einstieg.id)} data-frage={einstieg.id} class="pult-karte mt-7 block rounded-[20px] p-5 no-underline text-white" style="background: #0b0c0c">
-          <span class="block text-xs font-bold uppercase tracking-[0.1em] opacity-80">Start · 2 Minuten</span>
-          <span class="block mt-1 text-[1.5rem] font-bold leading-tight">Worum geht es eigentlich?</span>
-          <span class="block mt-1 opacity-90">{einstieg.data.pult!.kurz}</span>
-          <span class="block mt-3 font-semibold pult-status">Los geht’s →</span>
-        </a>
-      )
-    }
-
-    <h2 class="mt-10 text-xl font-bold">Die Stellschrauben</h2>
-    <p class="mt-1 text-muted">Such dir aus, woran du drehen willst. Jede dauert etwa drei Minuten.</p>
-    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+    <p class="mt-6 max-w-xl">
+      Ein Planspiel in sieben Kapiteln. Du rechnest, tauschst und drehst an Stellschrauben, statt Parolen zu lesen.
+      Die Reihenfolge ist ein Vorschlag, jedes Kapitel dauert etwa vier Minuten.
+    </p>
+    <ol class="mt-6 grid gap-3">
       {
-        schrauben.map((f, i) => (
-          <a href={frageUrl(f.id)} data-frage={f.id} class="pult-karte block rounded-[20px] p-5 no-underline text-white" style={`background: ${farben[i % farben.length]}`}>
-            <span class="block text-[1.35rem] font-bold leading-tight">{f.data.pult!.name}</span>
-            <span class="block mt-1 opacity-90">{f.data.pult!.kurz}</span>
-            <span class="block mt-3 font-semibold pult-status">Ausprobieren →</span>
-          </a>
+        kapitel.map((f, i) => (
+          <li>
+            <a href={frageUrl(f.id)} data-frage={f.id} class="pult-karte flex gap-4 rounded-[20px] p-5 no-underline text-white" style={`background: ${farben[i % farben.length]}`}>
+              <span class="text-[2rem] font-bold leading-none tabular-nums">{i + 1}</span>
+              <span>
+                <span class="block text-[1.3rem] font-bold leading-tight">{f.data.pult!.name}</span>
+                <span class="block mt-1 opacity-90">{f.data.pult!.kurz}</span>
+                <span class="block mt-2 font-semibold pult-status">{i === 0 ? 'Hier anfangen →' : 'Los →'}</span>
+              </span>
+            </a>
+          </li>
         ))
       }
-      {
-        SCHRAUBEN_GEPLANT.map((s) => (
-          <div class="rounded-[20px] p-5 bg-surface-2 text-muted">
-            <span class="block text-[1.35rem] font-bold leading-tight">{s.name}</span>
-            <span class="block mt-1">{s.kurz}</span>
-            <span class="block mt-3 font-semibold">In Arbeit</span>
-          </div>
-        ))
-      }
-    </div>
-
-    <div class="mt-10 rounded-[20px] border-2 border-dashed border-line p-5 text-muted">
-      <span class="block text-xs font-bold uppercase tracking-[0.1em]">Finale · in Arbeit</span>
-      <span class="block mt-1 text-[1.35rem] font-bold leading-tight">Dein Plan</span>
-      <span class="block mt-1">Alle Stellschrauben zusammen einstellen und sehen, wen dein Mix wie trifft.</span>
-    </div>
+    </ol>
 
     <p class="mt-8 text-sm">
       <a href="/feedback/" class="link">Fertig für heute? Kurzes Feedback geben</a>

@@ -1,58 +1,29 @@
-# Wohnen, Runde 1: Wo fehlen Wohnungen? Recherche Stand 07.12.2026.
+# Wohnen, Kapitel 1: Warum wird es teurer? Faktencheck Stand 08.12.2026.
 bereich: wohnungsnot
 reihenfolge: 1
 status: entwurf
-stand: "2026-12-07"
-titel: Wo fehlen Wohnungen, und was soll vor allem passieren?
-frage: Wohnungen sind in vielen Städten knapp und teuer. Worauf soll die Politik vor allem setzen?
-kurzfrage: Wohnungen sind knapp und teuer. Was soll vor allem passieren?
+stand: "2026-12-08"
+titel: Warum wird Wohnen in den Großstädten teurer?
+frage: Mieten und Kaufpreise in den Großstädten sind stark gestiegen. Was ist der wichtigste Grund?
+kurzfrage: Warum wird Wohnen in den Großstädten teurer? Was ist der Hauptgrund?
 kurz_erklaert:
   - typ: fakt
-    text: Wohnungen fehlen vor allem in Großstädten und Unistädten. In Teilen des Ostens und auf dem Land stehen dagegen viele leer.
-    quellen: [destatis-zensus-leerstand, iw-baubedarf-2024]
+    text: Jeder Mensch hat heute im Schnitt fast 50 m², 1956 waren es 18. Weil mehr Menschen allein leben, braucht dieselbe Zahl an Menschen mehr Wohnungen.
+    quellen: [diw-2026-wohnflaeche]
+  - typ: schaetzung
+    text: Den größten Teil des Preisanstiegs seit 1950 machen die Grundstücke aus, nicht die Gebäude.
+    quellen: [knoll-2017]
+    unsicherheit: Studie über 14 Länder; der Wert für Deutschland allein ist hier nicht geprüft.
   - typ: fakt
-    text: Gebaut wird zu wenig. 2025 wurden gut 200.000 Wohnungen fertig, so wenige wie seit 2012 nicht. Bauen ist seit 2021 um rund ein Drittel teurer geworden.
-    quellen: [destatis-fertig-2025, destatis-baupreise]
-  - typ: fakt
-    text: Wie sehr die Miete drückt, hängt vor allem am Einkommen. Wer wenig verdient, zahlt oft fast die Hälfte seines Einkommens für die Miete.
-    quellen: [destatis-mietbelastung-einkommen]
+    text: Stadt und Land sind zwei Welten. In den sieben größten Städten besitzen 20 % der Haushalte ihre Wohnung, in ländlichen Kreisen 52 %.
+    quellen: [sozialbericht-2024]
+
+pult:
+  rolle: kapitel
+  name: Warum wird es teurer?
+  kurz: Vier Treiber, und warum die Großstadt anders tickt als das Land.
 
 runde:
-  schaetzen:
-    - frage: Wie viele Wohnungen stehen in Deutschland leer?
-      einheit: Mio.
-      min: 0
-      max: 5
-      schritt: 0.1
-      antwort: 1.9
-      aufloesung: Rund 1,9 Millionen (4,3 %). Aber nur gut jede dritte war schnell bezugsfertig. Viele stehen seit Jahren leer, vor allem im Osten und auf dem Land.
-      quelle: destatis-zensus-leerstand
-    - frage: Wie viele Wohnungen wurden 2025 in Deutschland fertig gebaut?
-      einheit: Tsd.
-      min: 0
-      max: 600
-      schritt: 10
-      antwort: 207
-      aufloesung: "206.586, so wenige wie seit 2012 nicht. Die Ampel-Regierung hatte sich 400.000 im Jahr vorgenommen."
-      quelle: destatis-fertig-2025
-  # Ausgewogen: je zwei Karten richtig und falsch; Regionen, Einkommen, Kosten.
-  stimmt_das:
-    - aussage: In Berlin stehen anteilig mehr Wohnungen leer als im Bundesschnitt.
-      stimmt: false
-      erklaerung: Berlin 2,0 %, Deutschland 4,3 %. Damit Umzüge überhaupt klappen, gelten 2 bis 3 % Leerstand als nötig.
-      quelle: koeln-zensus-leerstand
-    - aussage: Wer wenig verdient, zahlt oft fast die Hälfte seines Einkommens für die Miete.
-      stimmt: true
-      erklaerung: Unter 1.500 € netto sind es im Schnitt 44,6 %, ab 4.000 € nur 15,9 %. Die Stadtgröße macht viel weniger aus (Großstadt 29 %, Land 26 %).
-      quelle: destatis-mietbelastung-einkommen
-    - aussage: Auf dem Land leben anteilig genauso viele Menschen in zu engen Wohnungen wie in der Großstadt.
-      stimmt: false
-      erklaerung: In größeren Städten leben 16,9 % in überbelegten Wohnungen, auf dem Land 5,5 % (2025).
-      quelle: destatis-pm-ueberbelegung-2025
-    - aussage: Seit 2021 ist der Bau von Wohnhäusern um rund ein Drittel teurer geworden.
-      stimmt: true
-      erklaerung: Der Baupreisindex für Wohngebäude stieg bis 2025 um etwa 34 %. Dazu kamen ab 2022 deutlich höhere Zinsen.
-      quelle: destatis-baupreise
   texte:
     - rolle: modell
       titel: Das Kernproblem ist Knappheit
@@ -61,185 +32,195 @@ runde:
       titel: Zwei Gruppen, zwei Preise
       text: Wer schon lange eine Wohnung hat, zahlt meist deutlich weniger als jemand, der neu einzieht. Deshalb trifft fast jede Maßnahme zwei Gruppen verschieden. Was Mieter mit Vertrag schützt, hilft Suchenden oft nicht, und umgekehrt.
       quelle: destatis-tabelle-mieten-einzugsjahr
-
-pult:
-  rolle: einstieg
-  name: Einstieg
-  kurz: Wo Wohnungen fehlen und warum fast jede Maßnahme zwei Gruppen verschieden trifft.
+  schaetzen:
+    - frage: Wie viel Wohnfläche hat heute jeder Mensch in Deutschland im Schnitt? (1956 waren es 18 m²)
+      einheit: m² pro Kopf
+      min: 0
+      max: 120
+      schritt: 1
+      antwort: 49
+      aufloesung: Rund 49 m² (2024). Ein Grund ist, dass mehr Menschen allein leben. 42 % aller Haushalte sind Single-Haushalte.
+      quelle: diw-2026-wohnflaeche
+    - frage: Wie viele Jahreseinkommen Eigenkapital braucht man heute im Schnitt für eine Eigentumswohnung?
+      einheit: Jahreseinkommen
+      min: 0
+      max: 8
+      schritt: 0.1
+      antwort: 3.2
+      aufloesung: Rund 3,2 (2024). Bis etwa 2008 waren es 1,7 bis 1,8. Auch auf dem Land ist Kaufen dadurch nicht leichter geworden.
+      quelle: ifw-wirtschaftsdienst-2026
+  # Je zwei richtige und falsche Aussagen. Mythen auf beiden Seiten: „nur Bauen hilft“ und „Preise steigen immer“.
+  stimmt_das:
+    - aussage: Der größte Teil des Preisanstiegs bei Häusern seit 1950 geht auf teurere Grundstücke zurück.
+      stimmt: true
+      erklaerung: Rund 80 % laut einer Studie über 14 Länder, darunter Deutschland. Die Gebäude selbst wurden real kaum teurer, der Boden schon.
+      quelle: knoll-2017
+    - aussage: Berlin wächst vor allem, weil Menschen aus dem Rest Deutschlands zuziehen.
+      stimmt: false
+      erklaerung: Berlin wächst durch Zuzug aus dem Ausland. Ohne ihn hätte die Stadt von 2018 bis 2025 über 100.000 Einwohner verloren.
+      quelle: afs-zuwanderung-2026
+    - aussage: Hauspreise können in Deutschland auch fallen.
+      stimmt: true
+      erklaerung: 2023 sanken sie um 8,5 %, so stark wie nie seit Beginn der Statistik 2000. Von 1995 bis 2010 fielen sie inflationsbereinigt um rund ein Viertel.
+      quelle: destatis-hpi-tab
+    - aussage: Auf dem Land leben anteilig genauso viele Menschen in zu engen Wohnungen wie in der Großstadt.
+      stimmt: false
+      erklaerung: In größeren Städten leben 16,9 % in überbelegten Wohnungen, auf dem Land 5,5 % (2025).
+      quelle: destatis-pm-ueberbelegung-2025
+  vorhersagen:
+    - land: USA
+      frage: Austin in Texas hat von 2015 bis 2024 rund 30 % mehr Wohnungen gebaut, im US-Schnitt waren es 9 %. Was passierte mit den Mieten?
+      optionen:
+        - Sie sanken, inflationsbereinigt um fast ein Fünftel.
+        - Sie stiegen wie überall.
+        - Es zogen so viele hin, dass sie explodierten.
+      richtig: 0
+      aufloesung: Von 2021 bis 2025 sanken die Mieten inflationsbereinigt um 19 %. Auch Studien aus anderen Städten zeigen, dass Neubau die Mieten in der Nachbarschaft dämpft. In Texas wird aber viel schneller und billiger gebaut als in Deutschland.
+      quelle: pew-austin-2026
 
 optionen:
-  - id: bauen-erleichtern
-    titel: Bauen erleichtern
-    kurz: Weniger Vorschriften, schnellere Genehmigungen, mehr Bauland.
-    kurz_pro: Mehr Wohnungen dämpfen die Mieten auf Dauer.
-    kurz_contra: Wirkt erst nach Jahren; auch Kosten und Zinsen bremsen.
+  - id: zu-wenig-gebaut
+    titel: Es wird zu wenig gebaut
+    kurz: Es entstehen weniger neue Wohnungen, als gebraucht werden.
+    kurz_pro: 2025 wurde so wenig gebaut wie seit 2012 nicht.
+    kurz_contra: Bauen allein senkt den Bodenpreis nicht.
     pro:
-      - typ: wertung
-        text: Wenn mehr gebaut wird, steigen die Mieten langsamer. Das hilft vor allem denen, die eine Wohnung suchen.
+      - typ: fakt
+        text: 2025 wurden 206.586 Wohnungen fertig, so wenige wie seit 2012 nicht.
+        quellen: [destatis-fertig-2025]
     contra:
       - typ: wertung
-        text: Bauen dauert. Und weniger Regeln allein helfen wenig, wenn Baukosten und Zinsen hoch sind.
-    gewinnt: [Wohnungssuchende, Bauwirtschaft]
-    kostet: [Nachbarn, die Verdichtung nicht wollen, Umwelt- und Baustandards]
-  - id: eigentum-foerdern
-    titel: Eigentum fördern
-    kurz: Den Kauf der eigenen Wohnung erleichtern, etwa über weniger Grunderwerbsteuer.
-    kurz_pro: Wer kauft, ist vor Mieterhöhungen geschützt.
-    kurz_contra: Hilft vor allem denen, die sich Kaufen leisten können.
+        text: Mehr Neubau dämpft die Mieten, aber in begehrten Lagen bleibt der Boden knapp und teuer.
+  - id: boden
+    titel: Grundstücke werden teurer
+    kurz: Der Boden in guten Lagen ist knapp und gewinnt an Wert.
+    kurz_pro: Den größten Teil des Preisanstiegs seit 1950 macht der Boden aus.
+    kurz_contra: Bei neuen Wohnungen sind die Baukosten zuletzt stärker gestiegen.
+    pro:
+      - typ: schaetzung
+        text: Rund 80 % des Hauspreisanstiegs seit 1950 entfallen auf den Boden.
+        quellen: [knoll-2017]
+    contra:
+      - typ: fakt
+        text: Von 2020 bis Ende 2023 stiegen in Großstädten die Kosten für das Bauwerk um 42 %, für das Grundstück um 13 %.
+        quellen: [arge-walberg-2024]
+  - id: mehr-haushalte
+    titel: Mehr Menschen und Haushalte
+    kurz: Mehr Menschen ziehen in die Städte, und mehr leben allein.
+    kurz_pro: Jeder Mensch hat heute fast dreimal so viel Fläche wie 1956.
+    kurz_contra: Die Großstädte verlieren Einwohner an andere Regionen in Deutschland.
+    pro:
+      - typ: fakt
+        text: Die Wohnfläche pro Kopf stieg von 18 m² (1956) auf rund 49 m² (2024).
+        quellen: [diw-2026-wohnflaeche]
+    contra:
+      - typ: fakt
+        text: Berlin wächst nur durch Zuzug aus dem Ausland. Ohne ihn hätte die Stadt seit 2018 Einwohner verloren.
+        quellen: [afs-zuwanderung-2026]
+  - id: zinsen
+    titel: Billiges Geld
+    kurz: Niedrige Zinsen haben Kaufen und Bauen jahrelang billig gemacht.
+    kurz_pro: Mit den Niedrigzinsen nach 2010 stiegen die Preise stark.
+    kurz_contra: Seit dem Zinsanstieg 2022 bremst Geld eher, als dass es treibt.
     pro:
       - typ: wertung
-        text: Eigentum schützt vor steigenden Mieten und ist eine Altersvorsorge. Wer kauft, macht oft eine Mietwohnung frei.
+        text: Wenn Kredite billig sind, können Käufer mehr bieten. Das treibt die Preise.
     contra:
-      - typ: wertung
-        text: Steuererleichterungen kosten den Staat Geld und helfen Haushalten mit wenig Einkommen kaum.
-    gewinnt: [Kaufwillige mit Eigenkapital]
-    kostet: [Länderhaushalte (Grunderwerbsteuer)]
-  - id: mieten-begrenzen
-    titel: Mieten begrenzen
-    kurz: Mietpreisbremse verschärfen oder Mieten deckeln.
-    kurz_pro: Schützt Mieter sofort vor großen Sprüngen.
-    kurz_contra: Schafft keine Wohnung; Vermieter bieten teils weniger an.
-    pro:
-      - typ: wertung
-        text: Mieter mit Vertrag sind sofort geschützt. Niemand muss wegen einer Mieterhöhung aus seinem Viertel weg.
-    contra:
-      - typ: wertung
-        text: Begrenzte Mieten machen Vermieten und Bauen weniger lohnend. Suchende finden dann noch schwerer etwas.
-    gewinnt: [Mieter mit bestehendem Vertrag]
-    kostet: [Vermieter, Wohnungssuchende]
-  - id: oeffentlich-bauen
-    titel: Mehr öffentliche Wohnungen
-    kurz: Städte, Länder und Genossenschaften bauen und vermieten selbst.
-    kurz_pro: Dauerhaft günstige Mieten, unabhängig vom Markt.
-    kurz_contra: Teuer für den Staat; Wartelisten und wenig Wechsel.
-    pro:
-      - typ: wertung
-        text: Öffentliche Vermieter können dauerhaft günstig vermieten und sind nicht auf Rendite angewiesen.
-    contra:
-      - typ: wertung
-        text: Das kostet viel Steuergeld. Wer eine günstige Wohnung hat, gibt sie ungern ab, Neue warten lange.
-    gewinnt: [Haushalte mit wenig Einkommen]
-    kostet: [Steuerzahler]
+      - typ: fakt
+        text: 2023 fielen die Hauspreise um 8,5 %, nachdem die Zinsen gestiegen waren. Gleichzeitig brach der Neubau ein.
+        quellen: [destatis-hpi-tab]
 
 erklaerung:
   - typ: fakt
-    text: Laut Zensus 2022 standen 4,3 % der Wohnungen leer. In Berlin waren es 2,0 %, in Hamburg 1,9 %. In Thüringen und Sachsen-Anhalt standen zwei Drittel der leeren Wohnungen schon seit mindestens einem Jahr leer.
-    quellen: [destatis-zensus-leerstand, koeln-zensus-leerstand]
-  - typ: schaetzung
-    text: In den sieben größten Städten wurde von 2021 bis 2023 nur rund 59 % der benötigten Wohnungen gebaut, bundesweit 79 %.
-    quellen: [iw-baubedarf-2024]
-    unsicherheit: Bedarfsschätzungen hängen stark von der Methode ab. Eine amtliche Zahl zum Wohnungsmangel gibt es nicht.
+    text: In den sieben größten Städten besitzen 20,3 % der Haushalte ihre Wohnung, in ländlichen Kreisen 51,7 % (2022).
+    quellen: [sozialbericht-2024]
   - typ: fakt
-    text: Ende 2025 waren rund 760.000 Wohnungen genehmigt, aber noch nicht fertig. Vom Antrag bis zur Fertigstellung vergingen im Schnitt 27 Monate.
-    quellen: [destatis-fertig-2025]
+    text: Ende 2024 standen in München und Frankfurt nur 0,1 % der Geschosswohnungen bezugsbereit leer, bundesweit 2,2 %. Als gesund gelten 2 bis 3 %.
+    quellen: [cbre-empirica-2025]
+  - typ: fakt
+    text: Laut Zensus 2022 standen 4,3 % aller Wohnungen leer, viele davon lange und auf dem Land.
+    quellen: [destatis-zensus-leerstand]
 
 zielkonflikte:
   - typ: wertung
-    text: Schutz für heutige Mieter und mehr Wohnungen für Suchende können sich in die Quere kommen. Strenge Mietregeln helfen sofort, machen Vermieten aber weniger attraktiv. Mehr Neubau hilft Suchenden, aber erst nach Jahren.
-
-parteien:
-  - partei: AfD
-    option: eigentum-foerdern
-    beleg: "So sind die Grunderwerbsteuer für Selbstnutzer, die Grundsteuer und der Rundfunkbeitrag (GEZ) aufzuheben, sowie die Grunderwerbssteuer für ausländische Käufer mit Hauptwohnsitz außerhalb der EU auf 20 % zu erhöhen, so wie in Österreich."
-    seite: "36"
-    quelle: wahlprogramm-2025-afd
-  - partei: CDU/CSU
-    option: bauen-erleichtern
-    beleg: "Um den Markt zu entspannen, hilft nur mehr Angebot."
-    seite: "70"
-    quelle: wahlprogramm-2025-cdu-csu
-  - partei: Die Linke
-    option: mieten-begrenzen
-    beleg: "Wir fordern einen bundesweiten Mietendeckel! Unser Ziel: Die Explosion der Mieten nicht nur bremsen, sondern beenden und rückgängig machen."
-    seite: "8"
-    quelle: wahlprogramm-2025-die-linke
-  - partei: Grüne
-    option: mieten-begrenzen
-    beleg: "Wir werden die Mietpreisbremse verlängern und sie durch die Abschaffung von Ausnahmen verschärfen."
-    seite: "69"
-    quelle: wahlprogramm-2025-gruene
-  - partei: SPD
-    option: mieten-begrenzen
-    beleg: "Die Mietpreisbremse soll unbefristet und auch für Immobilien, die bis 2019 bezogen wurden, gelten, um langfristig für stabile und bezahlbare Mieten in angespannten Wohnungsmärkten zu sorgen."
-    seite: "20"
-    quelle: wahlprogramm-2025-spd
+    text: Je nachdem, welchen Grund man für den wichtigsten hält, folgen ganz andere Antworten. Wer auf Neubau setzt, muss erklären, wie der Boden bezahlbar wird. Wer auf den Boden setzt, muss erklären, wie trotzdem genug gebaut wird.
 
 quellen:
   - id: destatis-tabelle-mieten-einzugsjahr
-    titel: Mieten, Mietbelastung, Haushaltsgröße und Einzugsjahr (Mikrozensus 2022)
-    herausgeber: Statistisches Bundesamt
+    titel: "Mieten, Mietbelastung, Haushaltsgröße und Einzugsjahr (MZ 2022)"
+    herausgeber: "Statistisches Bundesamt"
     jahr: 2025
     url: https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Wohnen/Tabellen/tabelle-wo7-mieten-einzugsjahr.html
     art: amtlich
-  - id: destatis-zensus-leerstand
-    titel: "Zensus 2022: 4,3 % aller Wohnungen stehen leer"
-    herausgeber: Statistisches Bundesamt
-    jahr: 2024
-    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/Zensus2022-Pressemitteilungen/PM_zenus2022_46.html
-    art: amtlich
-  - id: koeln-zensus-leerstand
-    titel: Wohnungsleerstände in Köln – Ergebnisse des Zensus 2022 (mit Großstadtvergleich)
-    herausgeber: Stadt Köln, Amt für Stadtentwicklung und Statistik
-    jahr: 2024
-    url: https://www.stadt-koeln.de/mediaasset/content/pdf15/statistik-bauen-und-wohnen/wohnungsleerstaende_in_koeln_-_ergebnisse_des_zensus_2022.pdf
-    art: amtlich
-  - id: destatis-mietbelastung-einkommen
-    titel: Mieten, Mietbelastung, Haushaltsgröße und Haushaltsnettoeinkommen (Mikrozensus 2022)
-    herausgeber: Statistisches Bundesamt
-    jahr: 2024
-    url: https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Wohnen/Tabellen/tabelle-wo6-mieten-haushaltsnettoeinkommen.html
-    art: amtlich
-  - id: destatis-fertig-2025
-    titel: 18,0 % weniger fertiggestellte Wohnungen im Jahr 2025
-    herausgeber: Statistisches Bundesamt
+  - id: diw-2026-wohnflaeche
+    titel: "Zeitalter der immer größer werdenden Wohnungen endet"
+    herausgeber: "DIW Wochenbericht 1/2 2026"
     jahr: 2026
-    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/05/PD26_174_31121.html
-    art: amtlich
-  - id: destatis-baupreise
-    titel: Preisindizes für Bauwerke, Wohngebäude
-    herausgeber: Statistisches Bundesamt
-    jahr: 2026
-    url: https://www.destatis.de/DE/Themen/Wirtschaft/Konjunkturindikatoren/Preise/bpr110.html
-    art: amtlich
-  - id: iw-baubedarf-2024
-    titel: Mehr Wohnungsmangel durch steigende Bedarfe und sinkende Bautätigkeit
-    herausgeber: Institut der deutschen Wirtschaft (arbeitgebernah)
+    url: https://www.diw.de/de/diw_01.c.993913.de/publikationen/wochenberichte/2026_01_1/zeitalter_der_immer_groesser_werdenden_wohnungen_endet.html
+    art: wissenschaft
+  - id: knoll-2017
+    titel: "No Price Like Home: Global House Prices, 1870–2012"
+    herausgeber: "American Economic Review (Knoll, Schularick, Steger)"
+    jahr: 2017
+    url: https://econpapers.repec.org/RePEc:aea:aecrev:v:107:y:2017:i:2:p:331-53
+    art: wissenschaft
+  - id: sozialbericht-2024
+    titel: "Sozialbericht 2024, Kap. 6.1 Wohnen (Mikrozensus-Zusatzprogramm 2022)"
+    herausgeber: "Destatis / WZB / BiB, hrsg. bpb"
     jahr: 2024
-    url: https://www.iwkoeln.de/studien/philipp-deschermeier-ralph-henger-michael-voigtlaender-mehr-wohnungsmangel-durch-steigende-bedarfe-und-sinkende-bautaetigkeit.html
-    art: gutachten
+    url: https://www.bpb.de/system/files/dokument_pdf/6.1.pdf
+    art: amtlich
+  - id: ifw-wirtschaftsdienst-2026
+    titel: "Wenn Preise den Einkommen davonlaufen: Zugang zu Wohneigentum in Deutschland"
+    herausgeber: "Wirtschaftsdienst / IfW Kiel (Amaral u. a.)"
+    jahr: 2026
+    url: https://www.wirtschaftsdienst.eu/inhalt/jahr/2026/heft/5/beitrag/wenn-preise-den-einkommen-davonlaufen-zugang-zu-wohneigentum-in-deutschland-9618.html
+    art: wissenschaft
+  - id: afs-zuwanderung-2026
+    titel: "Zuwanderung Ausland Berlin"
+    herausgeber: "Amt für Statistik Berlin-Brandenburg"
+    jahr: 2026
+    url: https://www.statistik-berlin-brandenburg.de/news/2026/zuwanderung-ausland-berlin
+    art: amtlich
+  - id: destatis-hpi-tab
+    titel: "Preisindizes für Wohnimmobilien: Indizes und Veränderungsraten"
+    herausgeber: "Destatis"
+    jahr: 2026
+    url: https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Baupreise-Immobilienpreisindex/Tabellen/Haeuserpreise-Bauland.html
+    art: amtlich
   - id: destatis-pm-ueberbelegung-2025
-    titel: 11,7 % der Bevölkerung lebten 2025 in überbelegten Wohnungen
-    herausgeber: Statistisches Bundesamt
+    titel: "11,7 % der Bevölkerung lebten 2025 in überbelegten Wohnungen (PM N 030, 11.05.2026)"
+    herausgeber: "Statistisches Bundesamt"
     jahr: 2026
     url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/05/PD26_N030_63.html
     art: amtlich
-  - id: wahlprogramm-2025-afd
-    titel: "Zeit für Deutschland. Programm der Alternative für Deutschland für die Wahl zum 21. Deutschen Bundestag"
-    herausgeber: Alternative für Deutschland
+  - id: pew-austin-2026
+    titel: "Austin's Surge of New Housing Construction Drove Down Rents"
+    herausgeber: "Pew Charitable Trusts"
+    jahr: 2026
+    url: https://www.pew.org/pl/research-and-analysis/articles/2026/03/18/austins-surge-of-new-housing-construction-drove-down-rents
+    art: gutachten
+  - id: destatis-fertig-2025
+    titel: "18,0 % weniger fertiggestellte Wohnungen im Jahr 2025 (PM 174)"
+    herausgeber: "Destatis"
+    jahr: 2026
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/05/PD26_174_31121.html
+    art: amtlich
+  - id: arge-walberg-2024
+    titel: "Regelstandard Erleichtertes Bauen Schleswig-Holstein (Vortrag Walberg)"
+    herausgeber: "ARGE//eV Kiel, über Bundesstiftung Baukultur"
+    jahr: 2024
+    url: https://www.bundesstiftung-baukultur.de/fileadmin/files/event/EG2024_Vortrag_Walberg.pdf
+    art: gutachten
+  - id: cbre-empirica-2025
+    titel: "CBRE-empirica-Leerstandsindex 2025 (Methode) / Bericht cash-online"
+    herausgeber: "CBRE, empirica"
     jahr: 2025
-    url: https://www.afd.de/wp-content/uploads/2025/02/AfD_Bundestagswahlprogramm2025_web.pdf
-    art: partei
-  - id: wahlprogramm-2025-cdu-csu
-    titel: "Politikwechsel für Deutschland. Wahlprogramm von CDU und CSU"
-    herausgeber: CDU Deutschlands / CSU
-    jahr: 2025
-    url: https://www.cdu.de/app/uploads/2025/01/km_btw_2025_wahlprogramm_langfassung_ansicht.pdf
-    art: partei
-  - id: wahlprogramm-2025-die-linke
-    titel: "Alle wollen regieren. Wir wollen verändern. Reichtum teilen. Preise senken. Füreinander. Wahlprogramm zur Bundestagswahl 2025"
-    herausgeber: Die Linke
-    jahr: 2025
-    url: https://www.die-linke.de/fileadmin/user_upload/Wahlprogramm_Langfassung_Linke-BTW25_01.pdf
-    art: partei
-  - id: wahlprogramm-2025-gruene
-    titel: "Zusammen wachsen – Regierungsprogramm 2025"
-    herausgeber: Bündnis 90/Die Grünen
-    jahr: 2025
-    url: https://cms.gruene.de/uploads/assets/20250205_Regierungsprogramm_DIGITAL_DINA5.pdf
-    art: partei
-  - id: wahlprogramm-2025-spd
-    titel: "Mehr für Dich. Besser für Deutschland. Regierungsprogramm der SPD für die Bundestagswahl 2025"
-    herausgeber: SPD
-    jahr: 2025
-    url: https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/2025_SPD_Regierungsprogramm.pdf
-    art: partei
+    url: https://www.cash-online.de/a/wohnungsleerstand-sinkt-deutlich-auf-522-000-einheiten-708662/
+    art: gutachten
+  - id: destatis-zensus-leerstand
+    titel: "Zensus 2022: 4,3 % aller Wohnungen stehen leer (PM vom 04.07.2024)"
+    herausgeber: "Destatis"
+    jahr: 2024
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/Zensus2022-Pressemitteilungen/PM_zenus2022_46.html
+    art: amtlich

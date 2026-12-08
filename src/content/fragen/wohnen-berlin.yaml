@@ -1,7 +1,7 @@
 # Wohnen, Runde 3: Berlin – vergesellschaften, begrenzen oder bauen? Recherche Stand 07.12.2026.
 # Achtung, aktuelle Lage: Koalitionsverhandlungen in Berlin laufen; vor Veröffentlichung neu prüfen.
 bereich: wohnungsnot
-reihenfolge: 4
+reihenfolge: 7
 status: entwurf
 stand: "2026-12-07"
 titel: Soll Berlin große Wohnungskonzerne vergesellschaften?
@@ -9,7 +9,7 @@ frage: In Berlin sollen große private Wohnungsunternehmen gegen Entschädigung 
 kurzfrage: Berlin will große Wohnungskonzerne vergesellschaften. Was hältst du davon?
 kurz_erklaert:
   - typ: fakt
-    text: Beim Volksentscheid 2021 stimmten 59,1 % dafür, große Wohnungskonzerne zu vergesellschaften. Ein Gesetz war das nicht, nur eine Aufforderung an den Senat.
+    text: Beim Volksentscheid 2021 stimmten 59,1 % der gültigen Stimmen dafür, große Wohnungskonzerne zu vergesellschaften. Ein Gesetz war das nicht, nur eine Aufforderung an den Senat.
     quellen: [wiki-dwe]
   - typ: fakt
     text: Nach der Wahl im September 2026 verhandeln Linke, Grüne und SPD über eine Koalition. Laut Sondierungspapier sollen Unternehmen mit mehr als 10.000 Berliner Wohnungen vergesellschaftet werden, für höchstens 16 Mrd. € Entschädigung.
@@ -28,23 +28,40 @@ runde:
       antwort: 85
       aufloesung: 84,6 % (2022). Nur gut jeder siebte Berliner Haushalt wohnt in den eigenen vier Wänden.
       quelle: afsbb-mz-wohnen
-    - frage: Was kostet eine inserierte Berliner Mietwohnung im Mittel pro Quadratmeter (kalt)?
-      einheit: € pro m²
+    - frage: Wie viel Prozent der Mietwohnungen in Deutschland vermieten Privatleute?
+      einheit: "%"
       min: 0
-      max: 40
-      schritt: 0.5
-      antwort: 15.78
-      aufloesung: 15,78 € (2025). Im Mietspiegel, der bestehende Verträge abbildet, sind es im Schnitt 7,21 €. Neue Verträge kosten also etwa doppelt so viel.
-      quelle: ibb-wmb-2025
-  # Ausgewogen: eine richtige und eine falsche Aussage. Der Mietendeckel steht bei „Mieten begrenzen“.
+      max: 100
+      schritt: 1
+      antwort: 64
+      aufloesung: "Rund 64 % (Zensus 2022). Wohnungsunternehmen haben 11 %, Kommunen 11 %, Genossenschaften 9 %. Vonovia, der größte Konzern, hat höchstens rund 2 %. In Berlin sind private Unternehmen stärker: 19 % aller Wohnungen."
+      quelle: rls-zensus-2025
+  # Je zwei richtige und falsche Aussagen. Der Mietendeckel steht bei „Mieten begrenzen“.
   stimmt_das:
+    - aussage: Große Wohnungskonzerne wie Vonovia haben in den letzten Jahren Rekordgewinne gemacht.
+      stimmt: false
+      erklaerung: Operativ verdient Vonovia gut, die Marge liegt bei 79 %. Unterm Strich standen 2022 bis 2024 aber Verluste von zusammen über 8 Mrd. €, weil die Wohnungen an Wert verloren. Die Dividende stieg trotzdem jedes Jahr.
+      quelle: vonovia-kf-2025
+    - aussage: Berlin hat 2021 Wohnungen deutlich teurer zurückgekauft, als es sie 2004 verkauft hatte.
+      stimmt: true
+      erklaerung: 2004 gingen rund 65.000 GSW-Wohnungen für 405 Mio. € plus Schulden weg, mitten in der Haushaltskrise. 2021 kaufte Berlin 14.750 Wohnungen für 2,46 Mrd. €, rund 167.000 € je Wohnung.
+      quelle: senfin-2021
     - aussage: Der Volksentscheid 2021 hat die Enteignung der Konzerne direkt beschlossen.
       stimmt: false
-      erklaerung: 59,1 % stimmten mit Ja. Es war aber nur eine Aufforderung an den Senat, rechtlich nicht bindend.
+      erklaerung: 59,1 % der gültigen Stimmen waren Ja. Es war aber nur eine Aufforderung an den Senat, rechtlich nicht bindend.
       quelle: wiki-dwe
     - aussage: Durch eine Vergesellschaftung entsteht keine einzige neue Wohnung.
       stimmt: true
       erklaerung: Es wechselt nur der Eigentümer. Befürworter setzen auf dauerhaft niedrigere Mieten im Bestand, Kritiker wollen das Geld lieber in Neubau stecken.
+      quelle: dpa-sondierung
+  texte:
+    - rolle: idee
+      titel: Wer vermietet eigentlich?
+      text: Wer an Vermieter denkt, denkt oft an große Konzerne. Bundesweit vermieten aber vor allem Privatleute. In Berlin ist es anders, dort haben große Unternehmen und die landeseigenen Gesellschaften je rund ein Fünftel aller Wohnungen. Und die Linke will die großen Konzerne vergesellschaften.
+      quelle: rls-zensus-2025
+    - rolle: haken
+      titel: Was die Milliarden sonst kaufen würden
+      text: Die Sondierung nennt bis zu 16 Mrd. € Entschädigung für rund 160.000 Wohnungen. Bei rund 5.100 € je m² würde das Geld für gut 40.000 neue Wohnungen mit je 70 m² reichen (eigener Überschlag). Befürworter halten dagegen, dass Neubau den heutigen Mietern der Konzerne nicht hilft.
       quelle: dpa-sondierung
   vorhersagen:
     - land: Österreich
@@ -58,9 +75,9 @@ runde:
       quelle: statat-wohnen-2024
 
 pult:
-  rolle: schraube
-  name: Öffentlich besitzen
-  kurz: "Beispiel Berlin: große Wohnungskonzerne vergesellschaften."
+  rolle: kapitel
+  name: Wer vermietet?
+  kurz: Kleinvermieter, Konzerne, Genossenschaften, Stadt. Und soll Berlin Konzerne vergesellschaften?
 
 optionen:
   - id: vergesellschaften
@@ -186,12 +203,6 @@ quellen:
     jahr: 2023
     url: https://www.statistik-berlin-brandenburg.de/f-i-2-4j
     art: amtlich
-  - id: ibb-wmb-2025
-    titel: IBB Wohnungsmarktbericht 2025 – Zusammenfassung
-    herausgeber: Investitionsbank Berlin
-    jahr: 2026
-    url: https://www.ibb.de/media/dokumente/publikationen/berliner-wohnungsmarkt/wohnungsmarktbericht/2025/ibb-wmb-2025-zusammenfassung_de.pdf
-    art: amtlich
   - id: bverfg-mietendeckel
     titel: Berliner Mietendeckel nichtig (Pressemitteilung 28/2021, 2 BvF 1/20)
     herausgeber: Bundesverfassungsgericht
@@ -252,3 +263,21 @@ quellen:
     jahr: 2025
     url: https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/2025_SPD_Regierungsprogramm.pdf
     art: partei
+  - id: rls-zensus-2025
+    titel: "Den Wohnungsmarkt nicht den Milliardären überlassen (Tabelle Zensus 4000W-2027)"
+    herausgeber: "Rosa-Luxemburg-Stiftung (Linke-nah)"
+    jahr: 2025
+    url: https://www.rosalux.de/news/id/53105/den-wohnungsmarkt-nicht-den-milliardaeren-ueberlassen
+    art: verband
+  - id: vonovia-kf-2025
+    titel: "Annual Report 2025 – Key Figures"
+    herausgeber: "Vonovia SE (Unternehmen)"
+    jahr: 2026
+    url: https://report.vonovia.com/2025/q4/app/uploads/Vonovia-SE_Annual-Report_2025-Key-Figures.pdf
+    art: verband
+  - id: senfin-2021
+    titel: "Ankauf von rund 14.750 Wohnungen (PM 2021-016)"
+    herausgeber: "Senatsverwaltung für Finanzen Berlin"
+    jahr: 2021
+    url: https://www.berlin.de/sen/finanzen/presse/pressemitteilungen/pressemitteilung.1127587.php
+    art: amtlich

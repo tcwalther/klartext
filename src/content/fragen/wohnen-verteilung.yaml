@@ -44,8 +44,8 @@ runde:
       text: Ältere wohnen oft groß, Familien eng. Würden mehr Menschen in passende Wohnungen ziehen, bräuchte es weniger Neubau. Tauschbörsen, Prämien oder ein Recht auf Tausch sollen das anschieben.
     - rolle: haken
       titel: Die meisten wollen nicht umziehen
-      text: Nur rund 10 % der Menschen ab 65 denken über einen Umzug in eine altersgerechte Wohnung nach. Und viele große Häuser stehen dort, wo keine Wohnungen fehlen. Selbst wenn alles klappt, bleibt die Wirkung in den Großstädten klein.
-      quelle: bpb-sozialbericht-2024-wohnen-alter
+      text: Nur rund 10 % der Menschen ab 65 denken über einen Umzug in eine altersgerechte Wohnung nach. Der günstige alte Vertrag erklärt davon nur einen kleinen Teil. Alter, Bindung ans Viertel und fehlende passende Wohnungen wiegen schwerer.
+      quelle: gmw-2025
   regler:
     frage: Wie stark soll der Staat Umzüge anschieben?
     start: 0
@@ -110,18 +110,18 @@ runde:
         will_zimmer_max: 5
         will_ort: Pankow
         grund: Zu fünft auf drei Zimmern. Die Oma wohnt in Pankow.
-    aufloesung: "Echte Tauschbörsen kämpfen genau damit. Berlins landeseigene Vermieter schlossen 2025 rund 350 Verträge per Tausch, bei 12.789 Neuvermietungen. Mit Preisen braucht es keinen passenden Ring: Jeder gibt seine Wohnung ab und sucht sich eine neue. Dafür zahlt dann jeder den heutigen Preis."
-    quelle: berlin-koopv-2025
+    aufloesung: "Der Ringtausch klappt ohne Geld. Dafür gibt es ein bewährtes Verfahren, nach dem heute auch Spendernieren getauscht werden. In Berlin scheitert es an etwas anderem: Auf jeden, der kleiner will, kommen fast fünf, die größer wollen."
+    quelle: shapley-scarf-1974
   vorhersagen:
-    - land: Schweden
-      frage: In Stockholm gibt es Mietwohnungen mit gedeckelter Miete nur über eine städtische Warteliste. Was passiert?
+    - frage: Viel mehr Leute wollen eine größere Wohnung als eine kleinere. Wer soll die große bekommen?
       optionen:
-        - Wer drin ist, wohnt günstig. Neue warten jahrelang.
-        - Alle bekommen schnell eine günstige Wohnung.
-        - Kaum Unterschied zu Deutschland.
-      richtig: 0
-      aufloesung: Im Schnitt wartet man 9 Jahre, in der Innenstadt 21. Wer einen Vertrag hat, gibt ihn kaum her. Anders bei Genossenschaftswohnungen, die wie Eigentum zum Marktpreis verkauft werden. Wer dort auszieht, nimmt den Wert mit.
-      quelle: bostadsformedlingen-ab-2025
+        - Wer am meisten zahlt.
+        - Wer am längsten wartet.
+        - Wer sie am dringendsten braucht.
+        - Das Los entscheidet.
+      richtig: null
+      aufloesung: Jede Regel hat einen Preis. Beim Geld gewinnt, wer mehr hat (der Markt). Bei der Warteliste, wer früh dran war (Stockholm, 9 Jahre). Nach Bedarf entscheidet eine Behörde mit Punkten (Wien gibt Punkte auch fürs Verkleinern). Beim Los entscheidet Glück.
+      quelle: wien-vergabe-neu
     - land: Niederlande
       frage: Die Niederlande wollen Sozialmietern, die inzwischen gut verdienen, 50 bis 100 € mehr Miete im Monat berechnen. Was passiert?
       optionen:
@@ -133,9 +133,9 @@ runde:
       quelle: rijksoverheid-scheefhuur-2026
 
 pult:
-  rolle: schraube
-  name: Bestand besser nutzen
-  kurz: Tauschen, umziehen, kleiner wohnen. Reichen die Wohnungen, wenn man sie anders verteilt?
+  rolle: kapitel
+  name: Tauschen und umziehen
+  kurz: Reichen die Wohnungen, wenn man sie anders verteilt? Probier einen Ringtausch.
 
 optionen:
   - id: tausch-erleichtern
@@ -278,12 +278,6 @@ quellen:
     jahr: 2022
     url: https://pardok.parlament-berlin.de/starweb/adis/citat/VT/19/SchrAnfr/S19-11792.pdf
     art: amtlich
-  - id: bostadsformedlingen-ab-2025
-    titel: Bostadsförmedlingens årsberättelse 2025
-    herausgeber: Bostadsförmedlingen i Stockholm (kommunal)
-    jahr: 2026
-    url: https://bostad.stockholm.se/globalassets/broschyrer/ab2025/bostadsformedlingens-arsberattelse_2025.pdf
-    art: international
   - id: rijksoverheid-scheefhuur-2026
     titel: Kabinet wil scheefhuur in sociale huur tegengaan
     herausgeber: Rijksoverheid (Niederländische Regierung)
@@ -302,3 +296,21 @@ quellen:
     jahr: 2025
     url: https://cms.gruene.de/uploads/assets/20250205_Regierungsprogramm_DIGITAL_DINA5.pdf
     art: partei
+  - id: shapley-scarf-1974
+    titel: "On cores and indivisibility (J. Math. Econ. 1(1), 23–37)"
+    herausgeber: "Shapley, Scarf / Elsevier (RAND-Report 1973)"
+    jahr: 1974
+    url: https://www.rand.org/pubs/reports/R1056-1.html
+    art: wissenschaft
+  - id: wien-vergabe-neu
+    titel: "Wohnungsvergabe NEU – Bonuspunkte-System"
+    herausgeber: "Stadt Wien"
+    jahr: 2026
+    url: https://www.wien.gv.at/wohnen/wohnungsvergabe-neu-bonuspunkte-system
+    art: international
+  - id: gmw-2025
+    titel: "The Incumbents' Cost of Living Advantage (Arbeitspapier, Nov. 2025)"
+    herausgeber: "Glitz, Monras, Wiegand (UPF)"
+    jahr: 2025
+    url: https://albrecht-glitz.com/GMW_incumbents.pdf
+    art: wissenschaft

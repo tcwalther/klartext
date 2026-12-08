@@ -1,0 +1,245 @@
+# Wohnen, Kapitel 2: Mieten oder besitzen? Faktencheck Stand 08.12.2026.
+bereich: wohnungsnot
+reihenfolge: 2
+status: entwurf
+stand: "2026-12-08"
+titel: Mieten oder besitzen, und was hält die Menschen fest?
+frage: Wer mietet, klebt am alten Vertrag. Wer besitzt, zahlt beim Wechsel hohe Nebenkosten. Soll der Staat etwas ändern?
+kurzfrage: Umziehen lohnt sich oft nicht. Was soll der Staat ändern?
+kurz_erklaert:
+  - typ: fakt
+    text: Wer seit 15 Jahren in derselben Mietwohnung lebt, zahlt im Schnitt rund 30 % weniger als ein Neumieter. Umziehen wird dadurch teuer.
+    quellen: [gmw-2025]
+  - typ: fakt
+    text: Wer in Deutschland kauft und später wieder verkauft, zahlt dafür leicht 11 bis 15 % des Preises an Steuer, Notar und Makler.
+    quellen: [svr-jg-2024-25-k4]
+  - typ: fakt
+    text: Deshalb kleben auch Eigentümer fest. Fast die Hälfte wohnt seit vor 1999 im selben Zuhause.
+    quellen: [pestel-eigentum]
+
+pult:
+  rolle: kapitel
+  name: Mieten oder besitzen?
+  kurz: Helga will kleiner wohnen. Einmal als Mieterin, einmal als Eigentümerin.
+
+runde:
+  texte:
+    - rolle: idee
+      titel: Zweimal Helga
+      text: Helga ist 74 und wohnt seit 30 Jahren auf 90 m² in Berlin. Die Kinder sind weg, sie würde gern kleiner wohnen und das gesparte Geld für Reisen nutzen. Wir spielen das zweimal durch, einmal als Mieterin, einmal als Eigentümerin.
+    - rolle: haken
+      titel: Eigentum ist kein Allheilmittel
+      text: Wer kauft, trägt das Preisrisiko. 2023 fielen die Hauspreise um 8,5 %, von 1995 bis 2010 inflationsbereinigt um ein Viertel. Wer nur wenige Jahre in einer Stadt bleibt, muss erst die Nebenkosten wieder hereinholen. Mieten heißt deshalb nicht nur „kann mir nichts leisten“, sondern oft auch „will flexibel bleiben“.
+      quelle: destatis-hpi-tab
+  umzug:
+    person: Helga als Mieterin,
+    text: zahlt für 90 m² den alten Vertragspreis.
+    alt_flaeche: 90
+    alt_miete_qm: 7.21
+    neu_miete_qm: 15.78
+    min_flaeche: 25
+    aufloesung: Gerechnet mit dem Berliner Mietspiegel für den alten Vertrag und der mittleren Angebotsmiete für die neue Wohnung (kalt). Ihr günstiger Vertrag ist ein Wert, den sie nicht verkaufen kann. Sie kann ihn nur behalten oder aufgeben.
+    quelle_alt: ibb-wmb-2025
+    quelle_neu: ibb-wmb-2025
+  verkleinern:
+    frage: Helga als Eigentümerin verkauft ihre 90 m² und kauft 50 m². Was bleibt ihr?
+    flaeche_alt: 90
+    flaeche_neu: 50
+    preis:
+      min: 2000
+      max: 10000
+      start: 5000
+      schritt: 100
+      hinweis: Annahme für beide Wohnungen, kein Durchschnittswert
+    modelle:
+      - name: Berlin
+        posten:
+          - label: Grunderwerbsteuer
+            kauf: 6.0
+            verkauf: 0
+          - label: Notar und Grundbuch
+            kauf: 2.0
+            verkauf: 0
+          - label: Makler
+            kauf: 3.57
+            verkauf: 3.57
+        quelle: svr-jg-2024-25-k4
+      - name: Stockholm
+        posten:
+          - label: Makler
+            kauf: 0
+            verkauf: 1.7
+        quelle: borskollen-arvode
+    aufloesung: "In Stockholm fällt auf Genossenschaftswohnungen keine Grunderwerbsteuer an, der Makler kostet den Verkäufer rund 1,4 bis 2 %. Dafür nimmt Schweden 22 % Steuer auf den Wertgewinn, die man aber aufschieben kann. In Deutschland ist der Gewinn auf das eigene Zuhause steuerfrei."
+  # Je zwei richtige und falsche Aussagen.
+  stimmt_das:
+    - aussage: Wer seine Wohnung besitzt, zieht in Deutschland häufiger um als ein Mieter.
+      stimmt: false
+      erklaerung: Fast die Hälfte der Eigentümer wohnt seit vor 1999 im selben Zuhause, bei Mietern jeder Sechste (2022).
+      quelle: pestel-eigentum
+    - aussage: Die Grunderwerbsteuer ist in Deutschland höher als in den meisten europäischen Ländern.
+      stimmt: true
+      erklaerung: Im Schnitt 5,3 %, der europäische Median liegt bei 2 %. Ein Prozentpunkt mehr Steuer bedeutet langfristig rund 6 % weniger Verkäufe.
+      quelle: svr-jg-2024-25-k4
+    - aussage: Ältere ziehen vor allem deshalb nicht um, weil ihr alter Mietvertrag so günstig ist.
+      stimmt: false
+      erklaerung: Der Preisvorteil bremst, erklärt aber nur rund ein Neuntel des Rückgangs der Umzüge, in teuren Städten bis ein Viertel. Alter, Bindung ans Viertel und fehlende passende Wohnungen wiegen schwerer.
+      quelle: gmw-2025
+    - aussage: Deutschland hat eine der niedrigsten Eigentumsquoten unter den Industrieländern.
+      stimmt: true
+      erklaerung: Laut Bundesbank die zweitniedrigste in der OECD, nach der Schweiz. Gründe sind unter anderem viele Sozialwohnungen nach dem Krieg, ein starker Mieterschutz und die Steuerregeln.
+      quelle: bundesbank-rb-30-2020
+  vorhersagen:
+    - land: Schweden
+      frage: In Stockholm kosten Kauf und Verkauf einer Genossenschaftswohnung nur rund 2 %. Wie oft wechseln die Wohnungen den Besitzer?
+      optionen:
+        - Etwa jede zwölfte Wohnung pro Jahr, also alle 12 Jahre.
+        - Fast jede Wohnung jedes Jahr.
+        - Kaum öfter als in Deutschland.
+      richtig: 0
+      aufloesung: Im Raum Stockholm wurden 2025 rund 8 % der Genossenschaftswohnungen verkauft. Eine deutsche Vergleichszahl für Eigentümer gibt es nicht genau. Der Wechsel ist aber nicht nur billiger, es fehlt auch die Alternative. Auf eine Mietwohnung wartet man in Stockholm im Schnitt 9 Jahre.
+      quelle: scb-brf-2025-nyhet
+
+optionen:
+  - id: nebenkosten-senken
+    titel: Kaufen und Verkaufen billiger machen
+    kurz: Grunderwerbsteuer, Notar- und Maklerkosten senken, damit Eigentümer leichter wechseln.
+    kurz_pro: Eigentum wird beweglicher, Wohnungen kommen eher auf den Markt.
+    kurz_contra: Den Ländern fehlt Steuergeld; Mieter haben nichts davon.
+    pro:
+      - typ: fakt
+        text: Ein Prozentpunkt weniger Grunderwerbsteuer bedeutet langfristig rund 6 % mehr Verkäufe.
+        quellen: [fritzsche-vandrei-2019]
+    contra:
+      - typ: wertung
+        text: Die Grunderwerbsteuer ist eine wichtige Einnahme der Länder. Wer sie senkt, muss anderswo Geld finden.
+  - id: eigentum-foerdern
+    titel: Ersterwerb fördern
+    kurz: Freibeträge oder Zuschüsse für alle, die zum ersten Mal kaufen.
+    kurz_pro: Junge Familien kommen leichter an Eigentum.
+    kurz_contra: Hilft vor allem denen, die schon Eigenkapital haben.
+    pro:
+      - typ: wertung
+        text: Eigentum schützt vor Mieterhöhungen und ist Altersvorsorge. Ein Freibetrag senkt die größte Hürde beim ersten Kauf.
+    contra:
+      - typ: fakt
+        text: Für eine Eigentumswohnung braucht man heute rund 3,2 Jahreseinkommen Eigenkapital. Ein Steuerrabatt ändert daran wenig.
+        quellen: [ifw-wirtschaftsdienst-2026]
+  - id: tausch-erleichtern
+    titel: Mietverträge mitnehmbar machen
+    kurz: Wer kleiner zieht, behält seinen günstigen Preis pro Quadratmeter oder darf tauschen.
+    kurz_pro: Der Vorteil des alten Vertrags geht beim Umzug nicht verloren.
+    kurz_contra: Vermieter verlieren Einnahmen; die Wirkung ist unklar.
+    pro:
+      - typ: wertung
+        text: Dann lohnt sich Verkleinern auch für Mieter. Die große Wohnung wird für Familien frei.
+    contra:
+      - typ: fakt
+        text: Österreich kennt seit Jahrzehnten ein Recht auf Wohnungstausch. Laut Bundesregierung hat es dort kaum praktische Bedeutung.
+        quellen: [bt-20-14395]
+  - id: nichts-aendern
+    titel: Nichts ändern
+    kurz: Wer bleiben will, soll bleiben. Der Staat soll nicht nachhelfen.
+    kurz_pro: Das Zuhause ist für viele ein Teil ihres Lebens.
+    kurz_contra: Wohnungen bleiben falsch verteilt, Familien suchen weiter.
+    pro:
+      - typ: wertung
+        text: Viele Ältere wollen gar nicht umziehen. Anreize ändern daran wenig und kosten Geld.
+    contra:
+      - typ: wertung
+        text: Ohne Änderung bleibt Umziehen ein Verlustgeschäft, für Mieter wie für Eigentümer.
+
+erklaerung:
+  - typ: fakt
+    text: Deutschland hat laut Bundesbank die zweitniedrigste Eigentumsquote in der OECD. In den sieben größten Städten besitzen 20 % der Haushalte ihre Wohnung, auf dem Land 52 %.
+    quellen: [bundesbank-rb-30-2020, sozialbericht-2024]
+  - typ: schaetzung
+    text: Die niedrige Quote hat mehrere Gründe, unter anderem die vielen Sozialwohnungen nach dem Krieg, dass Kreditzinsen fürs eigene Haus nicht absetzbar sind, und ein gut funktionierender Mietmarkt.
+    quellen: [kkps-2021]
+  - typ: fakt
+    text: Im Raum Stockholm werden pro Jahr 7 bis 10 % der Genossenschaftswohnungen verkauft (2015 bis 2025).
+    quellen: [scb-brf-2025-nyhet]
+
+zielkonflikte:
+  - typ: wertung
+    text: Mieten bietet Flexibilität und kein Preisrisiko, aber wer lange bleibt, klebt am alten Vertrag. Eigentum bietet Sicherheit und Vermögen, aber in Deutschland macht der Wechsel arm. Wer mehr Bewegung will, muss an beiden Stellen ansetzen.
+
+quellen:
+  - id: gmw-2025
+    titel: "The Incumbents' Cost of Living Advantage (Arbeitspapier, Nov. 2025)"
+    herausgeber: "Glitz, Monras, Wiegand (UPF)"
+    jahr: 2025
+    url: https://albrecht-glitz.com/GMW_incumbents.pdf
+    art: wissenschaft
+  - id: svr-jg-2024-25-k4
+    titel: "Jahresgutachten 2024/25, Kapitel 4: Housing in Germany – address shortages and facilitate access"
+    herausgeber: "Sachverständigenrat zur Begutachtung der gesamtwirtschaftlichen Entwicklung"
+    jahr: 2024
+    url: https://www.sachverstaendigenrat-wirtschaft.de/fileadmin/dateiablage/gutachten/jg202425/JG202425_Chapter_4.pdf
+    art: gutachten
+  - id: pestel-eigentum
+    titel: "Studie: Weniger Wohneigentümer in Deutschland"
+    herausgeber: "cash-online über Pestel i. A. BDB (Verband)"
+    jahr: 2025
+    url: https://www.cash-online.de/a/weniger-wohneigentuemer-in-deutschland-politik-schuld-690787/
+    art: verband
+  - id: destatis-hpi-tab
+    titel: "Preisindizes für Wohnimmobilien: Indizes und Veränderungsraten"
+    herausgeber: "Destatis"
+    jahr: 2026
+    url: https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Baupreise-Immobilienpreisindex/Tabellen/Haeuserpreise-Bauland.html
+    art: amtlich
+  - id: ibb-wmb-2025
+    titel: "IBB Wohnungsmarktbericht 2025 (Tabellen Angebotsmieten)"
+    herausgeber: "Investitionsbank Berlin"
+    jahr: 2026
+    url: https://www.ibb.de/media/dokumente/publikationen/berliner-wohnungsmarkt/wohnungsmarktbericht/2025/ibb-wohnungsmarktbericht-angebotsmieten_2012-2025.pdf
+    art: amtlich
+  - id: borskollen-arvode
+    titel: "Ny statistik: Så mycket betalar säljare i mäklararvode"
+    herausgeber: "Börskollen (Daten: MäklarOfferter)"
+    jahr: 2023
+    url: https://www.borskollen.se/nyheter/27/ny-statistik-sa-mycket-betalar-saljare-i-maklararvode
+    art: presse
+  - id: bundesbank-rb-30-2020
+    titel: "Reasons for the low homeownership rate in Germany (Research Brief 30)"
+    herausgeber: "Deutsche Bundesbank"
+    jahr: 2020
+    url: https://www.bundesbank.de/en/publications/research/research-brief/2020-30-homeownership-822176
+    art: amtlich
+  - id: scb-brf-2025-nyhet
+    titel: "Försäljning av bostadsrätter 2024 och 2025"
+    herausgeber: "SCB"
+    jahr: 2026
+    url: https://www.scb.se/hitta-statistik/statistik-efter-amne/boende-bebyggelse-och-mark/fastigheter/fastighetspriser-och-lagfarter/pong/statistiknyhet/forsaljning-av-bostadsratter-2024-och-2025/
+    art: presse
+  - id: fritzsche-vandrei-2019
+    titel: "The German real estate transfer tax: Evidence for single-family home transactions (RSUE 74, 131–143)"
+    herausgeber: "Fritzsche, Vandrei"
+    jahr: 2019
+    url: https://ideas.repec.org/p/ces/ifowps/_232.html
+    art: wissenschaft
+  - id: ifw-wirtschaftsdienst-2026
+    titel: "Wenn Preise den Einkommen davonlaufen: Zugang zu Wohneigentum in Deutschland"
+    herausgeber: "Wirtschaftsdienst / IfW Kiel (Amaral u. a.)"
+    jahr: 2026
+    url: https://www.wirtschaftsdienst.eu/inhalt/jahr/2026/heft/5/beitrag/wenn-preise-den-einkommen-davonlaufen-zugang-zu-wohneigentum-in-deutschland-9618.html
+    art: wissenschaft
+  - id: bt-20-14395
+    titel: "Antwort der Bundesregierung: Wohnsituation von Seniorinnen und Senioren in Deutschland (Drs. 20/14395)"
+    herausgeber: "Deutscher Bundestag"
+    jahr: 2024
+    url: https://dserver.bundestag.de/btd/20/143/2014395.pdf
+    art: amtlich
+  - id: sozialbericht-2024
+    titel: "Sozialbericht 2024, Kap. 6.1 Wohnen (Mikrozensus-Zusatzprogramm 2022)"
+    herausgeber: "Destatis / WZB / BiB, hrsg. bpb"
+    jahr: 2024
+    url: https://www.bpb.de/system/files/dokument_pdf/6.1.pdf
+    art: amtlich
+  - id: kkps-2021
+    titel: "Low Homeownership in Germany – a Quantitative Exploration (JEEA 19(1), 128–164)"
+    herausgeber: "Kaas, Kocharkov, Preugschat, Siassi"
+    jahr: 2021
+    url: https://econpapers.repec.org/RePEc:oup:jeurec:v:19:y:2021:i:1:p:128-164.
+    art: wissenschaft
