@@ -164,7 +164,7 @@ export default function Runde(p: Props) {
   const ergebnis = (id: string, richtig: boolean) => speichereRunde(p.frage.id, { ergebnisse: { [id]: richtig } });
 
   return (
-    <div class="mx-auto max-w-md px-3 sm:px-4 pt-3 pb-4 flex flex-col min-h-[calc(100dvh-3.5rem)]">
+    <div class="mx-auto max-w-md px-3 sm:px-4 pt-3 pb-4 flex flex-col min-h-[calc(100dvh-3.5rem)] [@media(min-width:640px)_and_(min-height:800px)]:justify-center">
       {/* Kopf: Kapitel und Fortschritt */}
       <div class="flex items-center justify-between text-xs font-semibold mb-2 gap-3">
         <span class="truncate">
@@ -183,7 +183,7 @@ export default function Runde(p: Props) {
       {/* Die Karte */}
       <section
         key={karte.id}
-        class="karte flex-1 rounded-[20px] p-5 sm:p-6 flex flex-col"
+        class="karte flex-1 rounded-[20px] p-5 sm:p-6 flex flex-col [@media(min-width:640px)_and_(min-height:800px)]:flex-none [@media(min-width:640px)_and_(min-height:800px)]:min-h-[620px]"
         style={{ background: farbe.bg, color: farbe.fg, border: karte.art === 'auswertung' ? '1px solid var(--line)' : 'none' }}
         aria-roledescription="Karte"
         aria-label={`Karte ${index + 1} von ${karten.length}: ${KICKER[karte.art]}`}
