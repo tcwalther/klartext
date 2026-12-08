@@ -45,10 +45,10 @@ runde:
       stimmt: true
       erklaerung: Unter 1.500 € netto sind es im Schnitt 44,6 %, ab 4.000 € nur 15,9 %. Die Stadtgröße macht viel weniger aus (Großstadt 29 %, Land 26 %).
       quelle: destatis-mietbelastung-einkommen
-    - aussage: In Kaufbeuren gilt die Mietpreisbremse.
+    - aussage: Auf dem Land leben anteilig genauso viele Menschen in zu engen Wohnungen wie in der Großstadt.
       stimmt: false
-      erklaerung: Kaufbeuren steht nicht auf Bayerns Liste der 285 Gemeinden mit angespanntem Wohnungsmarkt (2026–2029). Schwer kann die Suche trotzdem sein.
-      quelle: by-msv-2025
+      erklaerung: In größeren Städten leben 16,9 % in überbelegten Wohnungen, auf dem Land 5,5 % (2025).
+      quelle: destatis-pm-ueberbelegung-2025
     - aussage: Seit 2021 ist der Bau von Wohnhäusern um rund ein Drittel teurer geworden.
       stimmt: true
       erklaerung: Der Baupreisindex für Wohngebäude stieg bis 2025 um etwa 34 %. Dazu kamen ab 2022 deutlich höhere Zinsen.
@@ -207,12 +207,12 @@ quellen:
     jahr: 2024
     url: https://www.iwkoeln.de/studien/philipp-deschermeier-ralph-henger-michael-voigtlaender-mehr-wohnungsmangel-durch-steigende-bedarfe-und-sinkende-bautaetigkeit.html
     art: gutachten
-  - id: by-msv-2025
-    titel: Bayerische Mieterschutzverordnung vom 16. Dezember 2025
-    herausgeber: Freistaat Bayern
-    jahr: 2025
-    url: https://www.justiz.bayern.de/media/pdf/gesetze/mieterschutzverordnung_vom_16._dezember_2025.pdf
-    art: gesetz
+  - id: destatis-pm-ueberbelegung-2025
+    titel: 11,7 % der Bevölkerung lebten 2025 in überbelegten Wohnungen
+    herausgeber: Statistisches Bundesamt
+    jahr: 2026
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/05/PD26_N030_63.html
+    art: amtlich
   - id: wahlprogramm-2025-afd
     titel: "Zeit für Deutschland. Programm der Alternative für Deutschland für die Wahl zum 21. Deutschen Bundestag"
     herausgeber: Alternative für Deutschland
