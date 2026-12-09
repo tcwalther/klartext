@@ -21,7 +21,7 @@ const quelle = z.object({
   id: slug,
   titel: z.string(),
   herausgeber: z.string(),
-  jahr: z.number().int().min(1900).max(2100),
+  jahr: z.number().int().min(1800).max(2100),
   url: z.url().optional(),
   art: z.enum(['amtlich', 'wissenschaft', 'gutachten', 'verband', 'partei', 'gesetz', 'presse', 'international']),
 });
@@ -152,7 +152,7 @@ const fragen = defineCollection({
             z.object({
               rolle: z.enum(['modell', 'idee', 'haken']),
               titel: z.string().max(90),
-              text: z.string().max(340),
+              text: z.string().max(440),
               quelle: slug.optional(),
             }),
           )
@@ -226,6 +226,81 @@ const fragen = defineCollection({
             aufloesung: z.string().max(320),
           })
           .optional(),
+        // „Wenn Deutschland 100 Menschen wäre“: erst eine Gruppe schätzen, dann das Bild aus 100 Menschen
+        hundert: z
+          .object({
+            frage: z.string().max(110),
+            schaetz_gruppen: z.array(z.number().int().min(0)), // Indizes der Gruppen, deren Summe geschätzt wird
+            gruppen: z
+              .array(z.object({ label: z.string().max(40), anzahl: z.number().int().min(0), text: z.string().max(160) }))
+              .min(2)
+              .max(6),
+            aufloesung: z.string().max(300),
+            quelle: slug,
+          })
+          .optional(),
+        // Beitragsrechner: Was zahlt man selbst, gesetzlich und privat, je nach Lage?
+        beitrag: z
+          .object({
+            satz: z.number(), // allgemeiner Beitragssatz plus durchschnittlicher Zusatzbeitrag, in %
+            satz_ermaessigt: z.number(), // ermäßigter Satz (ohne Krankengeld) plus Zusatzbeitrag, z. B. für Beamte
+            bbg: z.number(), // Beitragsbemessungsgrenze €/Monat
+            pflichtgrenze: z.number(), // Versicherungspflichtgrenze €/Monat
+            mindest_selbststaendig: z.number(), // Mindestbeitrag freiwillig versicherter Selbstständiger €/Monat
+            pkv_schnitt: z.number(), // Durchschnittsbeitrag PKV ohne Beihilfe €/Monat
+            personen: z
+              .array(
+                z.object({
+                  name: z.string().max(40),
+                  status: z.enum(['angestellt', 'beamter', 'selbststaendig', 'rente']),
+                  einkommen: z.number(),
+                  kinder: z.number().int().min(0),
+                  text: z.string().max(140),
+                }),
+              )
+              .min(2),
+            aufloesung: z.string().max(320),
+            quelle: slug,
+          })
+          .optional(),
+        // Zeitleiste: Stationen, an manchen erst raten, was passierte
+        zeitleiste: z
+          .object({
+            frage: z.string().max(110),
+            stationen: z
+              .array(
+                z.object({
+                  jahr: z.string().max(12),
+                  titel: z.string().max(80),
+                  text: z.string().max(260),
+                  raten: z.object({ frage: z.string().max(120), optionen: z.array(z.string().max(60)).min(2).max(3), richtig: z.number().int().min(0) }).optional(),
+                  quelle: slug,
+                }),
+              )
+              .min(3)
+              .max(8),
+          })
+          .optional(),
+        // Ländervergleich: erst raten, wo Deutschland steht, dann die Werte
+        vergleich: z
+          .object({
+            frage: z.string().max(110),
+            fokus: z.string(), // z. B. „Deutschland“
+            kennzahlen: z
+              .array(
+                z.object({
+                  name: z.string().max(50),
+                  einheit: z.string().max(30),
+                  besser: z.enum(['hoch', 'niedrig', 'neutral']),
+                  werte: z.array(z.object({ land: z.string().max(30), wert: z.number() })).min(3),
+                  text: z.string().max(240),
+                  quelle: slug,
+                }),
+              )
+              .min(1)
+              .max(5),
+          })
+          .optional(),
         // Gedankenexperiment: Was passiert, wenn …? Oft mit Erfahrungen anderer Länder.
         // `richtig` ist der Index der Antwort, die die Belege stützen, oder null, wenn es umstritten ist.
         vorhersagen: z
@@ -279,8 +354,9 @@ const fragen = defineCollection({
       })
       .optional(),
     // Schaltpult (Thema Wohnen): Einstieg oder Stellschraube mit Namen für die Übersicht
-    pult: z.object({ rolle: z.enum(['einstieg', 'schraube', 'kapitel']), name: z.string().max(40), kurz: z.string().max(110) }).optional(),
-    optionen: z.array(option).min(2).max(4),
+    // meinung: false = Kapitel zum Verstehen, ohne Bauchgefühl und Entscheidung (dann sind keine Antwortoptionen nötig)
+    pult: z.object({ rolle: z.enum(['einstieg', 'schraube', 'kapitel']), name: z.string().max(40), kurz: z.string().max(110), meinung: z.boolean().default(true) }).optional(),
+    optionen: z.array(option).max(4).default([]),
 
     // Ebene 1 – Worum geht's? (in zwei Minuten lesbar)
     erklaerung: z.array(aussage).min(2),

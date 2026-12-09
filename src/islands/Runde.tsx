@@ -23,7 +23,21 @@ type Props = {
     frage: string; namen: string[]; start: number;
     stufen: { label: string; text: string; bestand: number | null; suchende: number | null; vermieter: number | null; staat: number | null; tempo: string; quelle: Quelle }[];
   } | null;
-  pult: { rolle: 'einstieg' | 'schraube' | 'kapitel'; name: string; nr: number; url: string } | null;
+  pult: { rolle: 'einstieg' | 'schraube' | 'kapitel'; name: string; nr: number; url: string; meinung: boolean } | null;
+  hundert: { frage: string; schaetz_gruppen: number[]; gruppen: { label: string; anzahl: number; text: string }[]; aufloesung: string; quelle: Quelle } | null;
+  beitrag: {
+    satz: number; satz_ermaessigt: number; bbg: number; pflichtgrenze: number; mindest_selbststaendig: number; pkv_schnitt: number;
+    personen: { name: string; status: 'angestellt' | 'beamter' | 'selbststaendig' | 'rente'; einkommen: number; kinder: number; text: string }[];
+    aufloesung: string; quelle: Quelle;
+  } | null;
+  zeitleiste: {
+    frage: string;
+    stationen: { jahr: string; titel: string; text: string; raten?: { frage: string; optionen: string[]; richtig: number } | undefined; quelle: Quelle }[];
+  } | null;
+  vergleich: {
+    frage: string; fokus: string;
+    kennzahlen: { name: string; einheit: string; besser: 'hoch' | 'niedrig' | 'neutral'; werte: { land: string; wert: number }[]; text: string; quelle: Quelle }[];
+  } | null;
   kostenrechner: {
     frage: string;
     grundstueck: { min: number; max: number; start: number; schritt: number; marken: { label: string; wert: number }[] };
@@ -66,6 +80,10 @@ type Karte =
   | { art: 'text'; id: string; i: number }
   | { art: 'regler'; id: string }
   | { art: 'kosten'; id: string }
+  | { art: 'hundert'; id: string }
+  | { art: 'beitrag'; id: string }
+  | { art: 'zeitleiste'; id: string }
+  | { art: 'vergleich'; id: string }
   | { art: 'verkleinern'; id: string }
   | { art: 'umzug'; id: string }
   | { art: 'tausch'; id: string }
@@ -84,6 +102,10 @@ const FARBE: Record<Karte['art'], { bg: string; fg: string }> = {
   text: { bg: '#0b0c0c', fg: '#fff' },
   regler: { bg: 'var(--spiel-1)', fg: '#fff' },
   kosten: { bg: 'var(--spiel-5)', fg: '#fff' },
+  hundert: { bg: 'var(--spiel-2)', fg: '#0b0c0c' },
+  beitrag: { bg: 'var(--spiel-3)', fg: '#fff' },
+  zeitleiste: { bg: '#0b0c0c', fg: '#fff' },
+  vergleich: { bg: 'var(--spiel-4)', fg: '#fff' },
   verkleinern: { bg: 'var(--spiel-3)', fg: '#fff' },
   umzug: { bg: 'var(--spiel-5)', fg: '#fff' },
   tausch: { bg: 'var(--spiel-4)', fg: '#fff' },
@@ -101,6 +123,10 @@ const KICKER: Record<Karte['art'], string> = {
   text: 'Kurz erklärt',
   regler: 'Dreh selbst',
   kosten: 'Rechne mal',
+  hundert: 'Wenn Deutschland 100 Menschen wäre',
+  beitrag: 'Rechne mal',
+  zeitleiste: 'Zeitreise',
+  vergleich: 'Wo steht Deutschland?',
   verkleinern: 'Rechne mal',
   umzug: 'Rechne mal',
   tausch: 'Tausch mal',
@@ -118,7 +144,8 @@ export default function Runde(p: Props) {
 
   // Kartenfolge: Abwechslung zwischen Raten und Erklären, am Ende Entscheidung und Auswertung
   const karten = useMemo<Karte[]>(() => {
-    const k: Karte[] = [{ art: 'bauch', id: 'bauch' }];
+    const mitMeinung = !p.pult || p.pult.meinung;
+    const k: Karte[] = mitMeinung ? [{ art: 'bauch', id: 'bauch' }] : [];
     const s = p.schaetzen.map((_, i) => ({ art: 'schaetzen' as const, id: `schaetzen-${i}`, i }));
     const st = p.stimmtDas.map((_, i) => ({ art: 'stimmt' as const, id: `stimmt-${i}`, i }));
     const v = p.schnipsel.map((_, i) => ({ art: 'video' as const, id: `video-${i}`, i }));
@@ -129,6 +156,9 @@ export default function Runde(p: Props) {
     // dann der Abgleich mit der Wirklichkeit, zuletzt der Haken und wer es fordert.
     if (p.pult) {
       k.push(...tx.filter((t) => t.rolle !== 'haken'));
+      if (p.hundert) k.push({ art: 'hundert', id: 'hundert' });
+      if (p.zeitleiste) k.push({ art: 'zeitleiste', id: 'zeitleiste' });
+      if (p.beitrag) k.push({ art: 'beitrag', id: 'beitrag' });
       if (s[0]) k.push(s[0]);
       k.push(...vh.slice(0, 1));
       if (p.regler) k.push({ art: 'regler', id: 'regler' });
@@ -136,10 +166,12 @@ export default function Runde(p: Props) {
       if (p.umzug) k.push({ art: 'umzug', id: 'umzug' });
       if (p.verkleinern) k.push({ art: 'verkleinern', id: 'verkleinern' });
       if (p.tausch) k.push({ art: 'tausch', id: 'tausch' });
+      if (p.vergleich) k.push({ art: 'vergleich', id: 'vergleich' });
       k.push(...st, ...s.slice(1), ...vh.slice(1), ...v);
       k.push(...tx.filter((t) => t.rolle === 'haken'));
       k.push(...z);
-      k.push({ art: 'entscheidung', id: 'entscheidung' }, { art: 'auswertung', id: 'auswertung' });
+      if (mitMeinung) k.push({ art: 'entscheidung', id: 'entscheidung' });
+      k.push({ art: 'auswertung', id: 'auswertung' });
       return k;
     }
     if (s[0]) k.push(s[0]);
@@ -163,7 +195,7 @@ export default function Runde(p: Props) {
   // Muss die Karte erst beantwortet werden, bevor es weitergeht?
   const erledigt = (k: Karte) => {
     if (k.art === 'bauch') return !!stand.bauch;
-    if (k.art === 'schaetzen' || k.art === 'stimmt' || k.art === 'zitat' || k.art === 'vorhersage' || k.art === 'tausch') return k.id in ergebnisse;
+    if (k.art === 'schaetzen' || k.art === 'stimmt' || k.art === 'zitat' || k.art === 'vorhersage' || k.art === 'tausch' || k.art === 'hundert') return k.id in ergebnisse;
     if (k.art === 'entscheidung') return !!entscheidung;
     return true;
   };
@@ -284,6 +316,10 @@ export default function Runde(p: Props) {
         {karte.art === 'text' && <TextKarte t={p.texte[karte.i]!} />}
         {karte.art === 'regler' && p.regler && <Regler r={p.regler} />}
         {karte.art === 'kosten' && p.kostenrechner && <Kostenrechner k={p.kostenrechner} />}
+        {karte.art === 'hundert' && p.hundert && <Hundert h={p.hundert} geloest={ergebnisse[karte.id]} onLoesen={(r) => ergebnis(karte.id, r)} />}
+        {karte.art === 'beitrag' && p.beitrag && <Beitrag b={p.beitrag} />}
+        {karte.art === 'zeitleiste' && p.zeitleiste && <Zeitleiste z={p.zeitleiste} />}
+        {karte.art === 'vergleich' && p.vergleich && <Vergleich v={p.vergleich} />}
         {karte.art === 'verkleinern' && p.verkleinern && <Verkleinern v={p.verkleinern} />}
         {karte.art === 'umzug' && p.umzug && <Umzug u={p.umzug} />}
         {karte.art === 'tausch' && p.tausch && <Tausch t={p.tausch} geloest={karte.id in ergebnisse} onGeloest={(ohneHilfe) => ergebnis(karte.id, ohneHilfe)} />}
@@ -597,7 +633,7 @@ function Auswertung(props: { p: Props; karten: Karte[]; bauch?: string | undefin
   const { p, karten, bauch, entscheidung, ergebnisse } = props;
   // Gezählt wird nur, was eine richtige Antwort hat (umstrittene Gedankenexperimente nicht)
   const ratekarten = karten.filter(
-    (k) => k.art === 'schaetzen' || k.art === 'stimmt' || k.art === 'zitat' || (k.art === 'vorhersage' && p.vorhersagen[k.i]!.richtig !== null),
+    (k) => k.art === 'schaetzen' || k.art === 'stimmt' || k.art === 'zitat' || k.art === 'hundert' || (k.art === 'vorhersage' && p.vorhersagen[k.i]!.richtig !== null),
   );
   const richtig = ratekarten.filter((k) => ergebnisse[k.id]).length;
   const titel = (id?: string) => p.optionen.find((o) => o.id === id)?.titel;
@@ -610,21 +646,28 @@ function Auswertung(props: { p: Props; karten: Karte[]; bauch?: string | undefin
           ? `Du bist bei „${titel(entscheidung)}“ geblieben.`
           : `Du hast deine Meinung geändert: von „${titel(bauch)}“ zu „${titel(entscheidung)}“.`;
   const gleiche = p.zitate.filter((z) => z.option === entscheidung).map((z) => z.partei);
+  const mitMeinung = !p.pult || p.pult.meinung;
+  // Kapitel ohne Meinungsfrage gelten mit der Auswertung als erledigt (für Durchlauf und Übersicht)
+  useEffect(() => {
+    if (!mitMeinung) speichereRunde(p.frage.id, { fertig: true });
+  }, []);
   return (
     <div class="flex flex-col gap-5">
-      <div class="grid grid-cols-2 gap-2">
+      <div class={`grid gap-2 ${mitMeinung ? 'grid-cols-2' : 'grid-cols-1'}`}>
         <div class="rounded-xl p-4" style={{ background: 'var(--spiel-2)', color: '#0b0c0c' }}>
           <div class="text-3xl font-bold tabular-nums">
             {richtig}/{ratekarten.length}
           </div>
           <div class="text-sm font-semibold leading-tight">Überraschungen gelöst</div>
         </div>
-        <div class="rounded-xl p-4" style={{ background: 'var(--spiel-1)', color: '#fff' }}>
-          <div class="text-3xl font-bold">{entscheidung && entscheidung !== 'unentschieden' ? p.optionen.find((o) => o.id === entscheidung)?.buchstabe : '?'}</div>
-          <div class="text-sm font-semibold leading-tight">Deine Antwort</div>
-        </div>
+        {mitMeinung && (
+          <div class="rounded-xl p-4" style={{ background: 'var(--spiel-1)', color: '#fff' }}>
+            <div class="text-3xl font-bold">{entscheidung && entscheidung !== 'unentschieden' ? p.optionen.find((o) => o.id === entscheidung)?.buchstabe : '?'}</div>
+            <div class="text-sm font-semibold leading-tight">Deine Antwort</div>
+          </div>
+        )}
       </div>
-      <p class="text-lg font-semibold leading-snug">{meinung}</p>
+      {mitMeinung && <p class="text-lg font-semibold leading-snug">{meinung}</p>}
       {gleiche.length > 0 && <p class="text-[0.95rem] text-muted">Das fordern auch: {gleiche.join(', ')}.</p>}
 
       <div class="border-t border-line pt-4">
@@ -1070,6 +1113,263 @@ function Verkleinern({ v }: { v: NonNullable<Props['verkleinern']> }) {
         <p>{v.aufloesung}</p>
         <QuelleZeile q={m.quelle} />
       </div>
+    </div>
+  );
+}
+
+const GRUPPEN_FARBEN = ['#0b0c0c', '#4338ca', '#0369a1', '#c2410c', '#a21caf', '#15803d'];
+
+/** „Wenn Deutschland 100 Menschen wäre“: erst schätzen, dann das Bild aus 100 Menschen. */
+function Hundert({ h, geloest, onLoesen }: { h: NonNullable<Props['hundert']>; geloest?: boolean | undefined; onLoesen: (richtig: boolean) => void }) {
+  const [wert, setWert] = useState(50);
+  const [bewegt, setBewegt] = useState(false);
+  const aufgeloest = geloest !== undefined;
+  const ziel = h.schaetz_gruppen.reduce((s, i) => s + h.gruppen[i]!.anzahl, 0);
+  const punkte = h.gruppen.flatMap((g, gi) => Array.from({ length: g.anzahl }, () => gi));
+  return (
+    <div class="flex flex-col gap-4 flex-1">
+      <Gross>{h.frage}</Gross>
+      {!aufgeloest ? (
+        <>
+          <div class="text-center">
+            <div class="text-5xl font-bold tabular-nums">{wert}</div>
+            <div class="text-sm font-semibold">von 100</div>
+          </div>
+          <input type="range" class="schieber w-full" min={0} max={100} step={1} value={wert} aria-label="Deine Schätzung von 100"
+            onInput={(e) => { setWert(Number((e.target as HTMLInputElement).value)); setBewegt(true); }} />
+          <button type="button" class="mt-auto rounded-xl bg-[#0b0c0c] text-white font-bold py-3.5 disabled:opacity-50" disabled={!bewegt}
+            onClick={() => onLoesen(Math.abs(wert - ziel) <= 3)}>
+            {bewegt ? 'Auflösen' : 'Erst den Regler bewegen'}
+          </button>
+        </>
+      ) : (
+        <>
+          <p class="font-bold">
+            {geloest ? '✓ Gut geschätzt!' : bewegt ? (wert > ziel ? '✗ Zu hoch geschätzt.' : '✗ Zu niedrig geschätzt.') : '✗ Daneben.'} Richtig: {ziel} von 100.
+          </p>
+          <div class="grid grid-cols-10 gap-1 rounded-xl bg-white p-2" role="img" aria-label={h.gruppen.map((g) => `${g.anzahl} ${g.label}`).join(', ')}>
+            {punkte.map((gi, i) => (
+              <span key={i} class="aspect-square rounded-full" style={{ background: GRUPPEN_FARBEN[gi % GRUPPEN_FARBEN.length], opacity: h.schaetz_gruppen.includes(gi) ? 1 : 0.35 }} />
+            ))}
+          </div>
+          <ul class="grid gap-1.5 text-[0.95rem]">
+            {h.gruppen.map((g, gi) => (
+              <li key={g.label} class="flex gap-2">
+                <span class="mt-1 size-3.5 shrink-0 rounded-full" style={{ background: GRUPPEN_FARBEN[gi % GRUPPEN_FARBEN.length], opacity: h.schaetz_gruppen.includes(gi) ? 1 : 0.35 }} />
+                <span><strong>{g.anzahl} {g.label}:</strong> {g.text}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-auto rounded-xl bg-white/70 p-4">
+            <p>{h.aufloesung}</p>
+            <QuelleZeile q={h.quelle} />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+const STATUS_NAME = { angestellt: 'Angestellt', beamter: 'Beamtin/Beamter', selbststaendig: 'Selbstständig', rente: 'In Rente' } as const;
+
+/** Beitragsrechner: Was zahlt man selbst, gesetzlich und privat? */
+function Beitrag({ b }: { b: NonNullable<Props['beitrag']> }) {
+  const [pi, setPi] = useState(0);
+  const start = b.personen[pi]!;
+  const [eink, setEink] = useState(start.einkommen);
+  const [kinder, setKinder] = useState(start.kinder);
+  const [hamburg, setHamburg] = useState(false);
+  const waehle = (i: number) => { setPi(i); setEink(b.personen[i]!.einkommen); setKinder(b.personen[i]!.kinder); setHamburg(false); };
+  const status = start.status;
+  const basis = Math.min(eink, b.bbg);
+  // Beamte haben keinen Anspruch auf Krankengeld und zahlen den ermäßigten Satz
+  const gesamt = (basis * (status === 'beamter' ? b.satz_ermaessigt : b.satz)) / 100;
+  let gkvSelbst = gesamt / 2;
+  let gkvHinweis = 'Die andere Hälfte zahlt der Arbeitgeber.';
+  if (status === 'beamter') {
+    gkvSelbst = hamburg ? gesamt / 2 : gesamt;
+    gkvHinweis = (hamburg ? 'Pauschale Beihilfe: Der Dienstherr zahlt die Hälfte (z. B. in Hamburg).' : 'Kein Arbeitgeberanteil: Beamte zahlen den ganzen Beitrag selbst.') + ' Ermäßigter Satz, weil es kein Krankengeld gibt.';
+  } else if (status === 'selbststaendig') {
+    gkvSelbst = Math.max(gesamt, b.mindest_selbststaendig);
+    gkvHinweis = 'Selbstständige zahlen den ganzen Beitrag allein, mindestens ' + euro0.format(b.mindest_selbststaendig) + ' €.';
+  } else if (status === 'rente') {
+    gkvHinweis = 'Die andere Hälfte zahlt die Rentenversicherung.';
+  }
+  const darfPrivat = status !== 'angestellt' || eink > b.pflichtgrenze;
+  const pkvText =
+    status === 'beamter'
+      ? 'Die Beihilfe zahlt 50 bis 80 % der Behandlungskosten. Privat versichert wird nur der Rest, das ist deutlich günstiger als ein voller Beitrag.'
+      : status === 'angestellt'
+        ? `Im Schnitt ${euro0.format(b.pkv_schnitt)} € pro Erwachsenem, die Hälfte zahlt der Arbeitgeber.`
+        : status === 'rente'
+          ? `Im Schnitt ${euro0.format(b.pkv_schnitt)} € pro Erwachsenem, unabhängig von der Rente. Die Rentenversicherung gibt einen Zuschuss.`
+          : `Im Schnitt ${euro0.format(b.pkv_schnitt)} € pro Erwachsenem, ganz aus eigener Tasche.`;
+  return (
+    <div class="flex flex-col gap-3 flex-1">
+      <Gross>Was zahlt man selbst? Probier verschiedene Leute aus.</Gross>
+      <div class="grid grid-cols-2 gap-2" role="group" aria-label="Person">
+        {b.personen.map((p, i) => (
+          <button key={p.name} type="button" aria-pressed={pi === i} onClick={() => waehle(i)}
+            class="rounded-xl px-3 py-2 text-left text-sm font-semibold leading-tight"
+            style={pi === i ? { background: '#fff', color: '#0b0c0c' } : { background: 'rgba(255,255,255,0.18)', color: '#fff' }}>
+            {p.name}
+            <span class="block font-normal opacity-80">{STATUS_NAME[p.status]}</span>
+          </button>
+        ))}
+      </div>
+      <p class="text-sm opacity-90">{start.text}</p>
+      <label class="grid gap-1">
+        <span class="text-sm font-bold">{status === 'rente' ? 'Rente' : 'Einkommen'}: {euro0.format(eink)} € brutto im Monat</span>
+        <input type="range" class="schieber w-full" min={500} max={10000} step={50} value={eink} onInput={(e) => setEink(Number((e.target as HTMLInputElement).value))} />
+      </label>
+      <div class="flex items-center gap-3 text-sm font-bold">
+        Kinder:
+        {[0, 1, 2, 3].map((n) => (
+          <button key={n} type="button" aria-pressed={kinder === n} onClick={() => setKinder(n)} class="size-9 rounded-full"
+            style={kinder === n ? { background: '#fff', color: '#0b0c0c' } : { background: 'rgba(255,255,255,0.18)' }}>{n}</button>
+        ))}
+      </div>
+      {status === 'beamter' && (
+        <label class="flex items-center gap-2 text-sm">
+          <input type="checkbox" class="size-4" checked={hamburg} onChange={() => setHamburg(!hamburg)} /> Land mit pauschaler Beihilfe (Hamburger Modell)
+        </label>
+      )}
+      <div class="grid grid-cols-2 gap-2 text-[#0b0c0c]" aria-live="polite">
+        <div class="rounded-xl bg-white p-3">
+          <div class="text-xs font-bold uppercase tracking-wide opacity-70">Gesetzlich</div>
+          <div class="text-2xl font-bold tabular-nums">{euro0.format(gkvSelbst)} €</div>
+          <div class="text-xs">selbst zu zahlen im Monat</div>
+          <p class="text-xs mt-1">{gkvHinweis} {kinder > 0 ? `${kinder === 1 ? 'Das Kind ist' : `Die ${kinder} Kinder sind`} kostenlos mitversichert.` : ''}</p>
+        </div>
+        <div class="rounded-xl bg-white p-3">
+          <div class="text-xs font-bold uppercase tracking-wide opacity-70">Privat</div>
+          {darfPrivat ? (
+            <>
+              <p class="text-xs mt-1">{pkvText}</p>
+              <p class="text-xs mt-1">Beitrag nach Alter und Gesundheit beim Eintritt, nicht nach Einkommen.{kinder > 0 ? ` Für ${kinder === 1 ? 'das Kind' : `jedes der ${kinder} Kinder`} kommt ein eigener Beitrag dazu.` : ''}</p>
+            </>
+          ) : (
+            <p class="text-sm font-bold mt-1">Nicht erlaubt. Angestellte dürfen erst ab {euro0.format(b.pflichtgrenze)} € im Monat wechseln.</p>
+          )}
+        </div>
+      </div>
+      <div class="mt-auto rounded-xl bg-white/15 p-4">
+        <p>{b.aufloesung}</p>
+        <QuelleZeile q={b.quelle} />
+      </div>
+    </div>
+  );
+}
+
+/** Zeitreise: Stationen nacheinander aufdecken, an manchen erst raten. */
+function Zeitleiste({ z }: { z: NonNullable<Props['zeitleiste']> }) {
+  const [offen, setOffen] = useState(1);
+  const [antwort, setAntwort] = useState<Record<number, number>>({});
+  const sichtbar = z.stationen.slice(0, offen);
+  const letzte = z.stationen[offen - 1]!;
+  const wartet = !!letzte.raten && antwort[offen - 1] === undefined;
+  return (
+    <div class="flex flex-col gap-3 flex-1">
+      <Gross>{z.frage}</Gross>
+      <ol class="grid gap-3 border-l-2 border-white/40 pl-4">
+        {sichtbar.map((st, i) => {
+          const a = antwort[i];
+          const zeigen = !st.raten || a !== undefined;
+          return (
+            <li key={st.jahr + st.titel} class="relative">
+              <span class="absolute -left-[1.4rem] top-1 size-3 rounded-full bg-white" aria-hidden="true" />
+              <p class="text-sm font-bold opacity-80">{st.jahr}</p>
+              {st.raten && (i === offen - 1 || a === undefined) && (
+                <div class="mt-1">
+                  <p class="font-semibold">{st.raten.frage}</p>
+                  <div class="mt-2 grid gap-1.5">
+                    {st.raten.optionen.map((o, oi) => (
+                      <button key={o} type="button" disabled={a !== undefined} onClick={() => setAntwort({ ...antwort, [i]: oi })}
+                        class="rounded-lg px-3 py-2 text-left text-sm font-semibold"
+                        style={a === undefined ? { background: '#fff', color: '#0b0c0c' } : oi === st.raten!.richtig ? { background: 'var(--richtig)', color: '#fff' } : a === oi ? { background: 'var(--falsch)', color: '#fff' } : { background: 'rgba(255,255,255,0.15)', color: '#fff' }}>
+                        {a !== undefined && oi === st.raten!.richtig ? '✓ ' : a === oi ? '✗ ' : ''}{o}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {zeigen && (
+                <div class="mt-1">
+                  <p class="font-bold leading-snug">{st.titel}</p>
+                  {i === offen - 1 && (
+                    <>
+                      <p class="text-[0.95rem] opacity-90">{st.text}</p>
+                      <QuelleZeile q={st.quelle} />
+                    </>
+                  )}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      {offen < z.stationen.length && (
+        <button type="button" class="mt-auto rounded-xl bg-white text-[#0b0c0c] font-bold py-3 disabled:opacity-50" disabled={wartet} onClick={() => setOffen(offen + 1)}>
+          {wartet ? 'Erst raten' : `Weiter: ${z.stationen[offen]!.jahr}`}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Ländervergleich: erst raten, ob Deutschland oben, in der Mitte oder unten liegt. */
+function Vergleich({ v }: { v: NonNullable<Props['vergleich']> }) {
+  const [ki, setKi] = useState(0);
+  const [tipps, setTipps] = useState<Record<number, number>>({});
+  const k = v.kennzahlen[ki]!;
+  const sortiert = [...k.werte].sort((a, b) => b.wert - a.wert);
+  const rang = sortiert.findIndex((w) => w.land === v.fokus);
+  const drittel = rang < sortiert.length / 3 ? 0 : rang < (2 * sortiert.length) / 3 ? 1 : 2;
+  const tipp = tipps[ki];
+  const max = Math.max(...k.werte.map((w) => w.wert));
+  const lage = ['bei den höchsten Werten', 'in der Mitte', 'bei den niedrigsten Werten'];
+  const besserAls = k.besser === 'hoch' ? sortiert.length - 1 - rang : k.besser === 'niedrig' ? rang : null;
+  return (
+    <div class="flex flex-col gap-3 flex-1">
+      <Gross>{v.frage}</Gross>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Kennzahl">
+        {v.kennzahlen.map((kz, i) => (
+          <button key={kz.name} type="button" aria-pressed={ki === i} onClick={() => setKi(i)} class="rounded-full px-3 py-1.5 text-sm font-semibold"
+            style={ki === i ? { background: '#fff', color: '#0b0c0c' } : { background: 'rgba(255,255,255,0.18)' }}>
+            {tipps[i] !== undefined ? '✓ ' : ''}{kz.name}
+          </button>
+        ))}
+      </div>
+      {tipp === undefined ? (
+        <div class="grid gap-2">
+          <p class="font-semibold">{k.name}{k.einheit ? ` (${k.einheit})` : ''}: Wo liegt {v.fokus} unter {k.werte.length} Ländern?</p>
+          {lage.map((l, i) => (
+            <Weiss key={l} onClick={() => setTipps({ ...tipps, [ki]: i })}>{l[0]!.toUpperCase() + l.slice(1)}</Weiss>
+          ))}
+        </div>
+      ) : (
+        <>
+          <p class="font-bold">
+            {tipp === drittel ? '✓ Richtig eingeschätzt.' : `✗ ${v.fokus} liegt eher ${lage[drittel]}.`}
+            {besserAls !== null && ` ${k.werte.length - 1 - besserAls} von ${k.werte.length - 1} Ländern schneiden besser ab.`}
+          </p>
+          <div class="rounded-xl bg-white text-[#0b0c0c] p-3 grid gap-1.5">
+            {sortiert.map((w) => (
+              <div key={w.land} class="grid grid-cols-[7rem_1fr] items-center gap-2 text-sm">
+                <span class={w.land === v.fokus ? 'font-bold' : ''}>{w.land}</span>
+                <span class="flex items-center gap-2">
+                  <span class="h-3 rounded-full" style={{ width: `${(w.wert / max) * 75}%`, background: w.land === v.fokus ? '#a21caf' : '#9ca3af' }} />
+                  <span class="tabular-nums whitespace-nowrap">{fmt.format(w.wert)}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <div class="mt-auto rounded-xl bg-white/15 p-4">
+            <p>{k.text}</p>
+            <QuelleZeile q={k.quelle} />
+          </div>
+        </>
+      )}
     </div>
   );
 }

@@ -1,0 +1,121 @@
+# Gesundheit, Kapitel 1: Wer ist wo versichert? Recherche Stand 09.12.2026.
+bereich: system
+reihenfolge: 1
+status: entwurf
+stand: "2026-12-09"
+titel: Wer ist in Deutschland wo krankenversichert?
+frage: Wer ist gesetzlich, wer privat krankenversichert, und nach welcher Logik zahlen sie?
+kurz_erklaert:
+  - typ: fakt
+    text: Rund 89 von 100 Menschen sind gesetzlich versichert, rund 11 privat. Jeder fünfte gesetzlich Versicherte ist beitragsfrei mitversichert, meist Kinder.
+    quellen: [bmg-km1-2026-okt]
+  - typ: fakt
+    text: Mehr als die Hälfte der Privatversicherten sind Beamte, Pensionäre und ihre Familien. Die meisten Selbstständigen sind dagegen gesetzlich versichert.
+    quellen: [pkv-zahlenbericht-2024, destatis-kv-erwerbstaetige-2023]
+  - typ: fakt
+    text: Gesetzlich zahlt man nach Einkommen, die Familie ist mit drin. Privat zahlt jeder einzeln nach Alter und Gesundheit beim Eintritt.
+    quellen: [bmg-basistarif]
+
+pult:
+  rolle: kapitel
+  name: Wer ist wo versichert?
+  kurz: Wenn Deutschland 100 Menschen wäre. Und warum Privatversicherte nicht einfach die Reichen sind.
+  meinung: false
+
+runde:
+  texte:
+    - rolle: modell
+      titel: Zwei Systeme, zwei Logiken
+      text: Die gesetzliche Kasse rechnet wie eine Gemeinschaft. Jeder zahlt nach seinem Einkommen, Kinder und Ehepartner ohne eigenes Einkommen sind kostenlos dabei, und die Beiträge eines Jahres bezahlen die Behandlungen desselben Jahres. Die private Versicherung rechnet für jeden Menschen einzeln. Der Beitrag hängt vom Alter und der Gesundheit beim Eintritt ab, und in jungen Jahren wird für das Alter gespart.
+  hundert:
+    frage: Wenn Deutschland 100 Menschen wäre, wie viele davon wären privat krankenversichert?
+    schaetz_gruppen: [3, 4]
+    gruppen:
+      - label: zahlende Mitglieder
+        anzahl: 50
+        text: Beschäftigte, Arbeitslose, freiwillig Versicherte in der gesetzlichen Kasse.
+      - label: Rentnerinnen und Rentner
+        anzahl: 20
+        text: in der gesetzlichen Krankenversicherung der Rentner.
+      - label: beitragsfrei Mitversicherte
+        anzahl: 19
+        text: Kinder und Ehepartner ohne eigenes Einkommen, gesetzlich versichert.
+      - label: privat mit Beihilfe
+        anzahl: 6
+        text: Beamte, Pensionäre und ihre Familien. Der Staat zahlt einen Teil der Arztrechnungen.
+      - label: privat ohne Beihilfe
+        anzahl: 5
+        text: gut verdienende Angestellte, Selbstständige und ihre Familien.
+    aufloesung: Rund 11 von 100. Mehr als die Hälfte davon hat Anspruch auf Beihilfe, ist also Beamter oder Angehöriger. Unter den Privatversicherten sind auch 1,5 Millionen Kinder, jedes mit eigenem Beitrag.
+    quelle: pkv-zahlenbericht-2024
+  # Verbreitete Annahmen, je zwei richtige und falsche.
+  stimmt_das:
+    - aussage: Die meisten Privatversicherten sind Gutverdiener aus der freien Wirtschaft.
+      stimmt: false
+      erklaerung: Mehr als die Hälfte sind Beamte, Pensionäre und ihre Familien, etwa Lehrerinnen und Polizisten. Gut verdienende Angestellte sind eine kleinere Gruppe.
+      quelle: pkv-zahlenbericht-2024
+    - aussage: Die meisten Selbstständigen sind privat versichert.
+      stimmt: false
+      erklaerung: 63 % der Selbstständigen sind gesetzlich versichert, 37 % privat (2023). Viele verdienen zu wenig, als dass sich privat lohnen würde.
+      quelle: destatis-kv-erwerbstaetige-2023
+    - aussage: Seit 2009 muss jeder in Deutschland krankenversichert sein.
+      stimmt: true
+      erklaerung: Gesetzlich seit 2007, privat seit 2009. Trotzdem hatten 2023 rund 72.000 Menschen keinen Versicherungsschutz.
+      quelle: destatis-ohne-kv-2025
+    - aussage: Jeder fünfte gesetzlich Versicherte zahlt keinen eigenen Beitrag.
+      stimmt: true
+      erklaerung: 15,6 von 74,4 Millionen sind beitragsfrei mitversichert, meist Kinder und Ehepartner ohne eigenes Einkommen.
+      quelle: bmg-km1-2026-okt
+  schaetzen:
+    - frage: Wie viele Krankenkassen gibt es in Deutschland?
+      einheit: Kassen
+      min: 0
+      max: 400
+      schritt: 1
+      antwort: 93
+      aufloesung: 93 gesetzliche Kassen (Oktober 2026). Sie bieten fast dieselben Leistungen und unterscheiden sich vor allem im Zusatzbeitrag.
+      quelle: bmg-km1-2026-okt
+
+erklaerung:
+  - typ: fakt
+    text: Im Oktober 2026 waren 74,4 Millionen Menschen gesetzlich versichert, davon 58,8 Millionen Mitglieder und 15,6 Millionen Mitversicherte. Nur rund 100.000 Beamte sind freiwillig gesetzlich versichert.
+    quellen: [bmg-km1-2026-okt]
+  - typ: fakt
+    text: Ende 2024 waren 8,74 Millionen Menschen privat voll versichert, 53,3 % davon mit Beihilfe.
+    quellen: [pkv-zahlenbericht-2024]
+
+zielkonflikte:
+  - typ: wertung
+    text: Die gesetzliche Logik verteilt um, von Gesunden zu Kranken, von Gutverdienenden zu Geringverdienenden, von Kinderlosen zu Familien. Die private Logik belohnt, wer jung und gesund einsteigt, und spart fürs Alter vor. Beides hat Vor- und Nachteile, und in Deutschland gibt es beides nebeneinander.
+
+quellen:
+  - id: bmg-km1-2026-okt
+    titel: "GKV – Mitglieder, mitversicherte Angehörige und Krankenstand, Januar–Oktober 2026 (KM1)"
+    herausgeber: "Bundesministerium für Gesundheit"
+    jahr: 2026
+    url: https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/Statistiken/GKV/Mitglieder_Versicherte/KM1_Januar_bis_Oktober_2026.pdf
+    art: amtlich
+  - id: pkv-zahlenbericht-2024
+    titel: "PKV in Zahlen 2024 (Zahlenbericht)"
+    herausgeber: "Verband der Privaten Krankenversicherung"
+    jahr: 2026
+    url: https://www.pkv.de/fileadmin/user_upload/PKV/3_PDFs/Publikationen/Zahlenbericht_2024.pdf
+    art: verband
+  - id: destatis-kv-erwerbstaetige-2023
+    titel: "Qualität der Arbeit: Krankenversicherungsschutz (Mikrozensus 2023)"
+    herausgeber: "Statistisches Bundesamt"
+    jahr: 2025
+    url: https://www.destatis.de/DE/Themen/Arbeit/Arbeitsmarkt/Qualitaet-Arbeit/Dimension-2/krankenversicherungsschutz.htm
+    art: amtlich
+  - id: bmg-basistarif
+    titel: "Begriffe A–Z: Basistarif in der privaten Krankenversicherung"
+    herausgeber: "Bundesministerium für Gesundheit"
+    jahr: 2026
+    url: https://www.bundesgesundheitsministerium.de/service/begriffe-von-a-z/b/basistarif-in-der-privaten-krankenversicherung
+    art: amtlich
+  - id: destatis-ohne-kv-2025
+    titel: "72 000 Menschen ohne Krankenversicherungsschutz (PM N060)"
+    herausgeber: "Statistisches Bundesamt"
+    jahr: 2025
+    url: https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/10/PD25_N060_23.html
+    art: amtlich

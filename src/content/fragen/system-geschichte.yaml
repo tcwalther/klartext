@@ -1,0 +1,178 @@
+# Gesundheit, Kapitel 2: Wie es dazu kam. Recherche Stand 09.12.2026.
+bereich: system
+reihenfolge: 2
+status: entwurf
+stand: "2026-12-09"
+titel: Wie kam es zu gesetzlicher und privater Versicherung?
+frage: Warum hat Deutschland zwei Krankenversicherungssysteme nebeneinander?
+kurz_erklaert:
+  - typ: fakt
+    text: 1883 führte Bismarck die Krankenversicherung für Arbeiter ein, egal wie viel sie verdienten. Eine Einkommensgrenze galt nur für Angestellte.
+    quellen: [kvg-1883-wikisource]
+  - typ: fakt
+    text: Wer über der Grenze lag, sorgte selbst vor. Daraus wuchs die private Versicherung. Seit 1971 zahlen Arbeitgeber auch Privatversicherten einen Zuschuss.
+    quellen: [bpb-1971]
+  - typ: fakt
+    text: Das Nebeneinander wurde nie geplant, sondern ist gewachsen. Große Reformen haben es mehrfach verändert, aber nie abgeschafft.
+    quellen: [bverfg-2009-pm]
+
+pult:
+  rolle: kapitel
+  name: Wie es dazu kam
+  kurz: Eine Zeitreise von 1883 bis heute. Rate an jeder Station, was als Nächstes kam.
+  meinung: false
+
+runde:
+  texte:
+    - rolle: idee
+      titel: Ein System, das gewachsen ist
+      text: Niemand hat sich das deutsche Nebeneinander von gesetzlicher und privater Versicherung am Reißbrett ausgedacht. Es ist über 140 Jahre gewachsen, Schritt für Schritt. Wer die Schritte kennt, versteht, warum heute bestimmte Gruppen privat versichert sind.
+  zeitleiste:
+    frage: Wie aus einer Arbeiterversicherung zwei Systeme wurden
+    stationen:
+      - jahr: "1883"
+        titel: Bismarcks Krankenversicherung für Arbeiter
+        text: Arbeiter in Fabriken, Bergwerken und Handwerk wurden pflichtversichert, unabhängig vom Lohn. Für Angestellte in Büro und Aufsicht galt eine Grenze von rund 6⅔ Mark am Tag. Erfasst war etwa jeder Zehnte.
+        raten:
+          frage: Wer musste 1883 in die Krankenkasse?
+          optionen:
+            - Alle Arbeiter, egal wie viel sie verdienten
+            - Nur Arbeiter unter einer Einkommensgrenze
+            - Alle Bürgerinnen und Bürger
+          richtig: 0
+        quelle: kvg-1883-wikisource
+      - jahr: "1883"
+        titel: Arbeiter zahlten zwei Drittel
+        text: Die Beiträge trugen zu zwei Dritteln die Versicherten und zu einem Drittel die Arbeitgeber, nicht je zur Hälfte wie heute.
+        raten:
+          frage: Wer zahlte damals den größeren Teil des Beitrags?
+          optionen:
+            - Die Arbeiter
+            - Beide je zur Hälfte
+            - Die Arbeitgeber
+          richtig: 0
+        quelle: bmg-geschichte-gkv
+      - jahr: 1922–1959
+        titel: Beamte bekommen Beihilfe
+        text: Beamte waren nie Teil der Arbeiterversicherung. In den 1920er-Jahren gab es erste Notstandsbeihilfen. Das heutige Beihilfesystem beruht auf Vorschriften des Bundes von 1959.
+        quelle: bverfge-83-89
+      - jahr: "1971"
+        titel: Zuschuss auch für Privatversicherte
+        text: Die Einkommensgrenze steigt seither jedes Jahr mit den Löhnen. Und Arbeitgeber zahlen auch privat versicherten Angestellten die Hälfte des Beitrags dazu. Damit wurde die private Versicherung für Angestellte über der Grenze finanziell gleichgestellt.
+        raten:
+          frage: Was bekamen privat versicherte Angestellte ab 1971?
+          optionen:
+            - Einen Zuschuss vom Arbeitgeber
+            - Nichts, sie zahlten alles selbst
+            - Einen Zuschuss vom Staat
+          richtig: 0
+        quelle: bpb-1971
+      - jahr: "1989"
+        titel: Die Grenze gilt auch für Arbeiter
+        text: Bis dahin galt die Einkommensgrenze nur für Angestellte. Ein gut verdienender Arbeiter konnte nicht in die private Versicherung wechseln. Seit 1989 gilt die Grenze aus Gründen der Gleichbehandlung für alle Beschäftigten.
+        quelle: bt-drs-11-2237
+      - jahr: "2009"
+        titel: Versicherungspflicht für alle
+        text: Seitdem muss jeder versichert sein, auch privat. Private Versicherer müssen einen Basistarif anbieten, den sie niemandem verweigern dürfen. Das Verfassungsgericht billigte das und verlangte, die Entwicklung zu beobachten.
+        quelle: bverfg-2009-pm
+      - jahr: "2018"
+        titel: Hamburg öffnet die gesetzliche Kasse für Beamte
+        text: Neue Beamte können wählen, und der Staat zahlt dann die Hälfte des gesetzlichen Beitrags. Inzwischen machen das 11 Länder, der Bund nicht.
+        raten:
+          frage: Wie viele neue Hamburger Beamte wählten bis Ende 2023 die gesetzliche Kasse?
+          optionen:
+            - Rund jeder Sechste
+            - Etwa die Hälfte
+            - Fast alle
+          richtig: 0
+        quelle: wd6-038-25
+      - jahr: "2026"
+        titel: Gestritten wird über das eine, beschlossen das andere
+        text: In Talkshows ging es um die Bürgerversicherung. Beschlossen hat der Bundestag etwas Kleineres mit großer Wirkung. Ab 2027 steigen Beitrags- und Wechselgrenze außerplanmäßig um 300 € im Monat. Gutverdienende zahlen mehr, und weniger dürfen privat werden.
+        quelle: bt-drs-21-6130
+  # Je zwei richtige und falsche Aussagen.
+  stimmt_das:
+    - aussage: Die Beihilfe für Beamte gibt es schon seit Bismarcks Zeiten.
+      stimmt: false
+      erklaerung: Erste Notstandsbeihilfen gab es in den 1920er-Jahren. Das heutige System beruht auf Vorschriften von 1959.
+      quelle: bverfge-83-89
+    - aussage: Bis 1989 konnte ein gut verdienender Arbeiter nicht in die private Versicherung wechseln.
+      stimmt: true
+      erklaerung: Die Einkommensgrenze galt bis dahin nur für Angestellte. Arbeiter waren immer pflichtversichert.
+      quelle: bt-drs-11-2237
+    - aussage: Bismarcks Krankenversicherung erfasste schon die Hälfte der Bevölkerung.
+      stimmt: false
+      erklaerung: Es war etwa jeder Zehnte. Heute sind rund 89 % gesetzlich versichert.
+      quelle: bmg-geschichte-gkv
+    - aussage: Im Koalitionsvertrag von 2025 kommen weder Bürgerversicherung noch private Krankenversicherung vor.
+      stimmt: true
+      erklaerung: Beide Begriffe fehlen. Vereinbart ist eine Kommission, die bis Frühjahr 2027 Vorschläge zur Finanzierung macht.
+      quelle: kov-2025
+
+erklaerung:
+  - typ: fakt
+    text: Das Gesetz von 1883 erfasste etwa 10 % der Bevölkerung.
+    quellen: [bmg-geschichte-gkv]
+  - typ: fakt
+    text: Zwischen 2007 und 2010 durfte man erst nach drei Jahren über der Einkommensgrenze privat werden. Das Verfassungsgericht billigte das 2009 mit 5 zu 3 Stimmen, danach wurde die Frist wieder abgeschafft.
+    quellen: [bverfg-2009-pm]
+
+zielkonflikte:
+  - typ: wertung
+    text: Wer das System ändern will, muss mit dem umgehen, was gewachsen ist. Verträge, Rücklagen und Erwartungen von Millionen Menschen beruhen auf den Regeln von gestern.
+
+quellen:
+  - id: bt-drs-21-6130
+    titel: "Entwurf eines Gesetzes zur Stabilisierung der Beitragssätze in der gesetzlichen Krankenversicherung (GKV-Beitragssatzstabilisierungsgesetz), Drucksache 21/6130"
+    herausgeber: "Deutscher Bundestag"
+    jahr: 2026
+    url: https://dserver.bundestag.de/btd/21/061/2106130.pdf
+    art: amtlich
+  - id: kvg-1883-wikisource
+    titel: "Gesetz, betreffend die Krankenversicherung der Arbeiter (RGBl. 1883 S. 73)"
+    herausgeber: "Deutsches Reich (Transkription Wikisource)"
+    jahr: 1883
+    url: https://de.wikisource.org/wiki/Gesetz,_betreffend_die_Krankenversicherung_der_Arbeiter
+    art: gesetz
+  - id: bpb-1971
+    titel: "Deutschland-Chronik: 1. Januar 1971"
+    herausgeber: "Bundeszentrale für politische Bildung"
+    jahr: 1971
+    url: https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/131909/1-januar-1971
+    art: amtlich
+  - id: bverfg-2009-pm
+    titel: "Verfassungsbeschwerden in Sachen Private Krankenversicherung erfolglos (PM 59/2009, 1 BvR 706/08)"
+    herausgeber: "Bundesverfassungsgericht"
+    jahr: 2009
+    url: https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2009/bvg09-059.html
+    art: amtlich
+  - id: bmg-geschichte-gkv
+    titel: "Geschichte der gesetzlichen Krankenversicherung"
+    herausgeber: "Bundesministerium für Gesundheit"
+    jahr: 2026
+    url: https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/grundprinzipien/geschichte
+    art: amtlich
+  - id: bverfge-83-89
+    titel: "BVerfG, Beschluss vom 13.11.1990, 2 BvF 3/88 (BVerfGE 83, 89) – 100%-Grenze Beihilfe"
+    herausgeber: "Bundesverfassungsgericht (via servat.unibe.ch)"
+    jahr: 1990
+    url: https://www.servat.unibe.ch/dfr/bv083089.html
+    art: gesetz
+  - id: bt-drs-11-2237
+    titel: "Entwurf eines Gesundheits-Reformgesetzes (GRG), BT-Drs. 11/2237"
+    herausgeber: "Bundesregierung / Deutscher Bundestag"
+    jahr: 1988
+    url: https://dserver.bundestag.de/btd/11/022/1102237.pdf
+    art: amtlich
+  - id: wd6-038-25
+    titel: "Beihilfeausgaben und Beihilfegewährung bei freiwillig GKV-versicherten Beamten (WD 6 – 3000 – 038/25)"
+    herausgeber: "Wissenschaftliche Dienste des Bundestages"
+    jahr: 2025
+    url: https://www.bundestag.de/resource/blob/1106520/WD-6-038-25.pdf
+    art: wissenschaft
+  - id: kov-2025
+    titel: "Verantwortung für Deutschland – Koalitionsvertrag CDU, CSU und SPD, 21. Legislaturperiode"
+    herausgeber: "CDU/CSU/SPD"
+    jahr: 2025
+    url: https://www.spd.de/fileadmin/Dokumente/Koalitionsvertrag2025_bf.pdf
+    art: partei

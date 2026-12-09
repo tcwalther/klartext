@@ -1,0 +1,230 @@
+# Gesundheit, Kapitel 3: Warum Beamte privat versichert sind. Recherche Stand 09.12.2026.
+bereich: system
+reihenfolge: 3
+status: entwurf
+stand: "2026-12-09"
+titel: Warum sind Beamte privat versichert, und soll das so bleiben?
+frage: Beamte bekommen Beihilfe und versichern sich meist privat. Soll das so bleiben?
+kurzfrage: Beamte sind meist privat versichert. Wie soll es künftig sein?
+kurz_erklaert:
+  - typ: fakt
+    text: Beamte müssen nicht privat versichert sein. Wer gesetzlich versichert ist, zahlt aber bisher den ganzen Beitrag selbst, weil der Staat ihm keinen Arbeitgeberanteil zahlt, sondern Beihilfe.
+    quellen: [wd8-046-25]
+  - typ: fakt
+    text: Die Beihilfe zahlt der Staat erst, wenn Behandlungen anfallen. Bei jungen Beamten ist das günstig, bei Pensionären teuer. 2024 gingen drei Viertel der Beihilfe an Pensionäre.
+    quellen: [wd6-038-25]
+  - typ: fakt
+    text: Das Verfassungsgericht sagt, das Beihilfesystem könnte geändert werden. 11 Länder bieten neuen Beamten inzwischen die Wahl, der Bund nicht.
+    quellen: [bverfge-83-89, wd6-073-25]
+
+pult:
+  rolle: kapitel
+  name: Warum Beamte privat sind
+  kurz: Rechne nach, was Beamte gesetzlich und privat zahlen würden. Und was das den Staat kostet.
+
+runde:
+  texte:
+    - rolle: idee
+      titel: Beihilfe statt Arbeitgeberbeitrag
+      text: Für Angestellte zahlt der Arbeitgeber die Hälfte des Kassenbeitrags. Für Beamte zahlt der Staat keinen Beitrag, sondern Beihilfe. Er übernimmt die Hälfte oder mehr jeder Arztrechnung. Den Rest versichern Beamte privat. Probier aus, was das für die Wahl der Versicherung bedeutet.
+    - rolle: haken
+      titel: Umstellen ist nicht einfach
+      text: Würden neue Beamte gesetzlich versichert, müsste der Staat für sie sofort Beiträge zahlen, auch für die jungen und gesunden. Sparen würde er erst, wenn weniger Pensionäre Beihilfe bekommen, also nach Jahrzehnten. Ob der Bund Beamte überhaupt in die gesetzliche Kasse holen darf, ist rechtlich umstritten.
+      quelle: wd6-073-25
+  beitrag:
+    satz: 17.5
+    satz_ermaessigt: 16.9
+    bbg: 5812.5
+    pflichtgrenze: 6450
+    mindest_selbststaendig: 160
+    pkv_schnitt: 536
+    personen:
+      - name: Tim, Lehrer
+        status: beamter
+        einkommen: 4500
+        kinder: 0
+        text: Tim ist verbeamtet. Er darf sich gesetzlich oder privat versichern.
+      - name: Lena, Ingenieurin
+        status: angestellt
+        einkommen: 6800
+        kinder: 0
+        text: Lena verdient über der Grenze und darf deshalb wählen.
+      - name: Familie Kaya
+        status: angestellt
+        einkommen: 3800
+        kinder: 2
+        text: Herr Kaya verdient allein, seine Frau kümmert sich um die beiden Kinder.
+      - name: Aylin, Grafikerin
+        status: selbststaendig
+        einkommen: 2500
+        kinder: 0
+        text: Aylin ist selbstständig und darf wählen, unabhängig vom Einkommen.
+    aufloesung: "Beitrag ohne Pflegeversicherung: 17,5 % (allgemeiner Satz plus durchschnittlicher Zusatzbeitrag 2026), für Beamte 16,9 %. Für Beamte ist die gesetzliche Kasse fast immer teurer, solange der Staat keinen Anteil zahlt. Deshalb sind fast alle privat versichert."
+    quelle: wd8-046-25
+  schaetzen:
+    - frage: Wie viel Prozent der Beihilfe von Bund und Ländern gingen 2024 an Pensionäre?
+      einheit: "%"
+      min: 0
+      max: 100
+      schritt: 1
+      antwort: 74
+      aufloesung: Rund 74 %, gut 14 von 19 Mrd. €. Beim Bund waren es sogar 88 %, auch wegen der vielen pensionierten Bahn- und Postbeamten.
+      quelle: wd6-038-25
+  regler:
+    frage: Wie sollen Beamte künftig versichert sein?
+    namen: [Beamte, Gesetzlich Versicherte, Private Versicherer, Staatskasse]
+    start: 0
+    stufen:
+      - label: Beihilfe wie heute
+        text: Der Staat zahlt einen Teil jeder Arztrechnung, Beamte versichern den Rest privat. Fast alle sind privat versichert.
+        bestand: 0
+        suchende: 0
+        vermieter: 0
+        staat: 0
+        tempo: gilt heute
+        quelle: wd8-046-25
+      - label: Wahl mit halbem Beitrag
+        text: Wie in Hamburg und 10 weiteren Ländern. Neue Beamte können die gesetzliche Kasse wählen, der Staat zahlt die Hälfte. In Hamburg tat das bis Ende 2023 rund jeder Sechste. Ob der Staat dadurch mehr oder weniger zahlt, ist umstritten.
+        bestand: 1
+        suchende: 0
+        vermieter: 0
+        staat: null
+        tempo: über Jahre, für neue Beamte
+        quelle: wd6-038-25
+      - label: Alle neuen Beamten gesetzlich
+        text: Eine Studie für die Bertelsmann Stiftung rechnete 2017 mit über 60 Mrd. € Ersparnis für Bund und Länder bis 2030, wenn alle Beamten gesetzlich versichert wären. Einige Länder hätten aber Mehrkosten. Beamtenbund und private Versicherer halten die Rechnung für unseriös.
+        bestand: null
+        suchende: 1
+        vermieter: -2
+        staat: null
+        tempo: über Jahrzehnte
+        quelle: bst-spotlight-2017
+  # Je zwei richtige und falsche Aussagen.
+  stimmt_das:
+    - aussage: Beamte müssen sich privat versichern.
+      stimmt: false
+      erklaerung: Sie können frei wählen. Rund 100.000 sind gesetzlich versichert. Ohne Zuschuss zahlen sie aber den ganzen Beitrag selbst.
+      quelle: wd8-046-25
+    - aussage: Die Beihilfe für Beamte ist vom Grundgesetz garantiert.
+      stimmt: false
+      erklaerung: Das Verfassungsgericht sagt, das Beihilfesystem gehöre nicht zu den geschützten Grundsätzen und könne geändert werden. Garantiert ist nur, dass das Gehalt eine Krankenversicherung abdecken muss.
+      quelle: bverfge-83-89
+    - aussage: Auch in Spanien können Beamte zwischen staatlicher und privater Versorgung wählen.
+      stimmt: true
+      erklaerung: Jedes Jahr neu. Ende 2024 waren 68 % bei privaten Versicherern. Anders als in Deutschland zahlt der Staat dafür eine Pauschale pro Kopf.
+      quelle: muface-memoria-2024
+    - aussage: In Österreich haben Beamte eine eigene gesetzliche Krankenkasse.
+      stimmt: true
+      erklaerung: Die Versicherungsanstalt öffentlich Bediensteter ist eine Pflichtversicherung. In die Privatversicherung ausweichen können Beamte dort nicht.
+      quelle: bundestag-wd-at-2017
+
+optionen:
+  - id: beihilfe-bleibt
+    titel: Beihilfe wie heute
+    kurz: Der Staat zahlt einen Teil jeder Arztrechnung, Beamte versichern den Rest privat.
+    kurz_pro: Bewährt; macht den Staatsdienst attraktiv.
+    kurz_contra: Wird mit jedem Pensionär teurer.
+    pro:
+      - typ: position
+        wer: Bundesregierung
+        text: Die Beihilfe sei ein Attraktivitätsfaktor für den öffentlichen Dienst.
+        quellen: [bt-drs-21-2188]
+    contra:
+      - typ: fakt
+        text: 2024 gingen drei Viertel der Beihilfe von Bund und Ländern an Pensionäre, rund 14 von 19 Mrd. €.
+        quellen: [wd6-038-25]
+  - id: wahl
+    titel: Wahl mit halbem Beitrag
+    kurz: Neue Beamte können die gesetzliche Kasse wählen, der Staat zahlt die Hälfte.
+    kurz_pro: Mehr Freiheit, vor allem für Familien und chronisch Kranke.
+    kurz_contra: Nur wenige wählen es; die Kosten sind umstritten.
+    pro:
+      - typ: wertung
+        text: Wer viele Kinder hat oder krank ist, zahlt privat oft viel. Mit der Wahl kann er in die gesetzliche Kasse, ohne den ganzen Beitrag selbst zu tragen.
+    contra:
+      - typ: position
+        wer: PKV-Verband
+        text: Die pauschale Beihilfe belaste die öffentlichen Haushalte zusätzlich.
+        quellen: [pkv-pauschale-beihilfe-2025]
+  - id: alle-gesetzlich
+    titel: Neue Beamte gesetzlich
+    kurz: Alle neuen Beamten kommen in die gesetzliche Kasse, der Staat zahlt den Arbeitgeberanteil.
+    kurz_pro: Langfristig günstiger und solidarischer, laut einer Studie.
+    kurz_contra: Rechtlich umstritten; kostet zuerst Geld.
+    pro:
+      - typ: schaetzung
+        text: Laut einer Studie für die Bertelsmann Stiftung hätten Bund und Länder bis 2030 über 60 Mrd. € gespart, wenn alle Beamten gesetzlich versichert wären.
+        quellen: [bst-spotlight-2017]
+        unsicherheit: Die Methode wird vom Beamtenbund kritisiert, und einige Länder hätten Mehrkosten.
+    contra:
+      - typ: fakt
+        text: Ob der Bund Beamte in die gesetzliche Kasse einbeziehen darf, ist gerichtlich ungeklärt und rechtlich umstritten.
+        quellen: [wd6-073-25]
+
+erklaerung:
+  - typ: fakt
+    text: "Die Beihilfe übernimmt im Bund 50 % der Kosten für Beamte, 70 % mit zwei oder mehr Kindern und für Pensionäre, 80 % für Kinder. Die Länder haben ähnliche Regeln."
+    quellen: [wd6-038-25]
+  - typ: fakt
+    text: "Pauschale Beihilfe gibt es in Hamburg (seit 2018), Bremen, Brandenburg, Thüringen, Berlin, Baden-Württemberg, Sachsen, Niedersachsen, Sachsen-Anhalt, Mecklenburg-Vorpommern und eingeschränkt in Schleswig-Holstein."
+    quellen: [wd6-073-25]
+
+zielkonflikte:
+  - typ: wertung
+    text: Die Beihilfe ist heute günstig und morgen teuer. Eine Umstellung wäre heute teuer und morgen günstig. Welche Rechnung man aufmacht, hängt davon ab, wie weit man in die Zukunft schaut.
+
+quellen:
+  - id: wd8-046-25
+    titel: "Beamte in der GKV – Pauschale Beihilfe in einzelnen Bundesländern (WD 8 – 3000 – 046/25)"
+    herausgeber: "Wissenschaftliche Dienste des Bundestages"
+    jahr: 2025
+    url: https://www.bundestag.de/resource/blob/1108606/WD-8-046-25.pdf
+    art: wissenschaft
+  - id: wd6-038-25
+    titel: "Beihilfeausgaben und Beihilfegewährung bei freiwillig GKV-versicherten Beamten (WD 6 – 3000 – 038/25)"
+    herausgeber: "Wissenschaftliche Dienste des Bundestages"
+    jahr: 2025
+    url: https://www.bundestag.de/resource/blob/1106520/WD-6-038-25.pdf
+    art: wissenschaft
+  - id: bverfge-83-89
+    titel: "BVerfG, Beschluss vom 13.11.1990, 2 BvF 3/88 (BVerfGE 83, 89) – 100%-Grenze Beihilfe"
+    herausgeber: "Bundesverfassungsgericht (via servat.unibe.ch)"
+    jahr: 1990
+    url: https://www.servat.unibe.ch/dfr/bv083089.html
+    art: gesetz
+  - id: wd6-073-25
+    titel: "Die Verpflichtung von Neubeamten zur pauschalen Beihilfe (WD 6 – 3000 – 073/25)"
+    herausgeber: "Wissenschaftliche Dienste des Bundestages"
+    jahr: 2026
+    url: https://www.bundestag.de/resource/blob/1170366/WD-6-073-25.pdf
+    art: wissenschaft
+  - id: bst-spotlight-2017
+    titel: "GKV statt Beihilfe – Spotlight Gesundheit 1/2017 (IGES-Studie)"
+    herausgeber: "Bertelsmann Stiftung"
+    jahr: 2017
+    url: https://www.bertelsmann-stiftung.de/fileadmin/files/BSt/Publikationen/GrauePublikationen/SpotGes_GKV-statt-Beihilfe_final.pdf
+    art: gutachten
+  - id: muface-memoria-2024
+    titel: "Memoria 2024 (Tabla 4.1)"
+    herausgeber: "MUFACE, Spanien"
+    jahr: 2025
+    url: https://muface.es/content/dam/muface/sobre-muface/que-hacemos/memoria/2024/Memoria_2024.pdf
+    art: international
+  - id: bundestag-wd-at-2017
+    titel: "Überblick über die gesetzliche Krankenversicherung in Österreich (WD 9-3000-003/17)"
+    herausgeber: "Wissenschaftliche Dienste des Deutschen Bundestages"
+    jahr: 2017
+    url: https://www.bundestag.de/resource/blob/510386/0ca22d9e04d7f80653a5ec8a1fa3c2ef/WD-9-003-17-pdf-data.pdf
+    art: wissenschaft
+  - id: bt-drs-21-2188
+    titel: "Antwort der Bundesregierung: Kosten und Reformanstrengungen der Beihilfe (BT-Drs. 21/2188)"
+    herausgeber: "Bundesregierung"
+    jahr: 2025
+    url: https://dserver.bundestag.de/btd/21/021/2102188.pdf
+    art: amtlich
+  - id: pkv-pauschale-beihilfe-2025
+    titel: "Pauschale Beihilfe: zusätzliche Belastungen für öffentliche Haushalte"
+    herausgeber: "PKV-Verband (Verband)"
+    jahr: 2025
+    url: https://www.pkv.de/verband/presse/meldungen/pauschale-beihilfe-zusaetzliche-belastungen-fuer-oeffentliche-haushalte/
+    art: verband

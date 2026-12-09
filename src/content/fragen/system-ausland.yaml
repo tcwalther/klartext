@@ -1,0 +1,149 @@
+# Gesundheit, Kapitel 5: Ein Blick ins Ausland. Recherche Stand 09.12.2026.
+bereich: system
+reihenfolge: 5
+status: entwurf
+stand: "2026-12-09"
+titel: Wie machen es andere Länder?
+frage: Ist das deutsche Nebeneinander von gesetzlicher und privater Versicherung einzigartig, und was machen andere Länder?
+kurz_erklaert:
+  - typ: fakt
+    text: Deutschland ist das einzige EU-Land, in dem rund jeder Zehnte die gesetzliche Versicherung ganz durch eine private ersetzen darf.
+    quellen: [oecd-chp-de-2025]
+  - typ: fakt
+    text: Einzigartig ist die Größe der Gruppe, nicht die Idee. Spanien lässt seine Beamten wählen, Chile alle Beschäftigten.
+    quellen: [muface-memoria-2024, oecd-hag-2025]
+  - typ: fakt
+    text: Die Niederlande haben 2006 ihre Zweiteilung abgeschafft. Seitdem sind alle bei privatrechtlichen Versicherern, die jeden aufnehmen müssen.
+    quellen: [maarse-jeurissen-2024]
+
+pult:
+  rolle: kapitel
+  name: Ein Blick ins Ausland
+  kurz: Spanien, Niederlande, Schweiz, Chile. Rate, was dort passiert ist.
+  meinung: false
+
+runde:
+  texte:
+    - rolle: idee
+      titel: Steuer, Kasse oder Markt
+      text: Grob gibt es drei Modelle. Großbritannien und Schweden zahlen Gesundheit aus Steuern. Deutschland, Frankreich und die Niederlande haben Pflichtversicherungen mit Beiträgen. In den USA sind die meisten privat versichert. Fast jedes Land mischt die Modelle, und fast überall gibt es private Zusatzversicherungen.
+  vorhersagen:
+    - land: Niederlande
+      frage: Die Niederlande schafften 2006 die Trennung ab. Alle kamen zu privaten Versicherern, die jeden aufnehmen müssen. Was passierte?
+      optionen:
+        - Wenige große Versicherer, gute Versorgung, weniger Effekt als erhofft.
+        - Die Prämien explodierten, viele sind nicht mehr versichert.
+        - Es entstanden über hundert neue Versicherer.
+      richtig: 0
+      aufloesung: Aus 58 Versicherern wurden 20, vier Konzerne haben 84 % des Markts. Zugang und Wartezeiten sind sehr gut. Fachleute schreiben aber, die hohen Erwartungen an den Wettbewerb hätten sich größtenteils nicht erfüllt.
+      quelle: maarse-jeurissen-2024
+    - land: Chile
+      frage: In Chile können alle Beschäftigten ihren Pflichtbeitrag an eine private Versicherung statt an die staatliche zahlen. Was passierte?
+      optionen:
+        - Die Privaten nahmen die Gesunden, der Staat bekam die Kranken.
+        - Fast alle wechselten zu den Privaten.
+        - Die beiden Systeme ergänzen sich ohne Probleme.
+      richtig: 0
+      aufloesung: Private Versicherer staffelten die Preise nach Alter und Geschlecht. Ältere und Frauen landeten oft beim Staat. Nach Gerichtsurteilen müssen sie seit 2024 zu viel kassierte Prämien zurückzahlen. Seit 2020 haben sie ein Viertel ihrer Versicherten verloren.
+      quelle: sis-isapre-2025
+    - land: Schweiz
+      frage: In der Schweiz sind alle bei privaten Krankenkassen grundversichert, mit einer Prämie pro Kopf statt nach Einkommen. Wie werden Geringverdiener entlastet?
+      optionen:
+        - Mit Zuschüssen aus Steuergeld.
+        - Gar nicht, alle zahlen gleich viel.
+        - Sie werden vom Staat behandelt.
+      richtig: 0
+      aufloesung: Rund jeder Vierte bekommt eine Prämienverbilligung aus Steuergeld. Die Durchschnittsprämie lag 2026 bei 393 Franken im Monat. Die Schweizer sind sehr zufrieden mit ihrer Versorgung, zahlen aber auch viel selbst.
+      quelle: bag-praemien-2026
+  # Je zwei richtige und falsche Aussagen.
+  stimmt_das:
+    - aussage: Deutschland ist das einzige Land, in dem man die gesetzliche Versicherung privat ersetzen kann.
+      stimmt: false
+      erklaerung: Chile erlaubt das allen Beschäftigten, Spanien seinen Beamten, Österreich einigen Kammerberufen. Einzigartig ist, dass es in Deutschland jeden Zehnten betrifft.
+      quelle: oecd-chp-de-2025
+    - aussage: In Spanien sind die meisten Beamten bei privaten Versicherern.
+      stimmt: true
+      erklaerung: Ende 2024 waren es 68 %. Sie können jedes Jahr ins staatliche System zurück, und der Staat bezahlt die Privaten pro Kopf.
+      quelle: muface-memoria-2024
+    - aussage: In den Niederlanden waren Gutverdienende vor 2006 frei, sich privat oder gesetzlich zu versichern.
+      stimmt: false
+      erklaerung: Sie durften gar nicht in die gesetzliche Kasse. Wer über der Grenze verdiente, musste privat versichert sein.
+      quelle: oecd-phi-2004
+    - aussage: In Australien zahlen Gutverdienende ohne private Krankenhausversicherung eine Zusatzabgabe.
+      stimmt: true
+      erklaerung: 1 bis 1,5 % des Einkommens. So will der Staat Gutverdienende in die Privatversicherung lenken, ohne sie aus dem staatlichen System zu entlassen.
+      quelle: ato-mls-2025
+
+erklaerung:
+  - typ: fakt
+    text: Laut OECD und European Observatory macht diese „einzigartige Koexistenz“ von gesetzlicher und privater Versicherung den Versicherungsschutz in Deutschland nahezu universell.
+    quellen: [oecd-chp-de-2025]
+  - typ: fakt
+    text: In Österreich haben Beamte eine eigene gesetzliche Kasse, in Frankreich zahlt der Staat als Arbeitgeber die Hälfte einer Pflicht-Zusatzversicherung.
+    quellen: [bundestag-wd-at-2017, fp-psc-fr]
+
+zielkonflikte:
+  - typ: wertung
+    text: Jedes Modell hat seinen Preis. Ein System für alle vermeidet Rosinenpickerei, nimmt aber Wahlfreiheit. Wahlfreiheit belebt den Wettbewerb, kann aber Gesunde und Kranke trennen.
+
+quellen:
+  - id: oecd-chp-de-2025
+    titel: "State of Health in the EU – Country Health Profile 2025: Germany"
+    herausgeber: "OECD / European Observatory on Health Systems and Policies"
+    jahr: 2025
+    url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/country-health-profile-2025-country-notes_7e72146d/germany_51f2550b/a5911973-en.pdf
+    art: international
+  - id: muface-memoria-2024
+    titel: "Memoria 2024 (Tabla 4.1)"
+    herausgeber: "MUFACE, Spanien"
+    jahr: 2025
+    url: https://muface.es/content/dam/muface/sobre-muface/que-hacemos/memoria/2024/Memoria_2024.pdf
+    art: international
+  - id: oecd-hag-2025
+    titel: "Health at a Glance 2025: OECD Indicators (inkl. StatLink-Excel Abb. 3.1, 3.6, 5.1–5.3, 5.13, 7.1, 7.4, 7.6, 7.7, 7.9, 8.4, 8.13)"
+    herausgeber: "OECD"
+    jahr: 2025
+    url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/health-at-a-glance-2025_a894f72e/8f9e3f98-en.pdf
+    art: international
+  - id: maarse-jeurissen-2024
+    titel: "Healthcare reform in the Netherlands: after 15 years of regulated competition (Health Economics, Policy and Law 21(1))"
+    herausgeber: "Cambridge University Press"
+    jahr: 2024
+    url: https://www.cambridge.org/core/product/identifier/S1744133123000385/type/journal_article
+    art: wissenschaft
+  - id: sis-isapre-2025
+    titel: "Sistema Isapre registra 2,5 millones de beneficiarios a septiembre de 2025"
+    herausgeber: "Superintendencia de Salud, Chile"
+    jahr: 2026
+    url: https://www.superdesalud.gob.cl/noticias/2026/01/sistema-isapre-registra-25-millones-de-beneficiarios-a-septiembre-de-2025/
+    art: international
+  - id: bag-praemien-2026
+    titel: "Krankenkassenprämien erhöhen sich durchschnittlich um 4,4 Prozent"
+    herausgeber: "Bundesamt für Gesundheit (CH)"
+    jahr: 2025
+    url: https://www.bag.admin.ch/de/newnsb/d2okh_kUK_OFhmMDfpyiy
+    art: international
+  - id: oecd-phi-2004
+    titel: "Private Health Insurance in OECD Countries"
+    herausgeber: "OECD"
+    jahr: 2004
+    url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2004/11/private-health-insurance-in-oecd-countries_g1gh4315/9789264007451-en.pdf
+    art: international
+  - id: ato-mls-2025
+    titel: "Medicare levy surcharge income, thresholds and rates"
+    herausgeber: "Australian Taxation Office"
+    jahr: 2025
+    url: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income,-thresholds-and-rates
+    art: international
+  - id: bundestag-wd-at-2017
+    titel: "Überblick über die gesetzliche Krankenversicherung in Österreich (WD 9-3000-003/17)"
+    herausgeber: "Wissenschaftliche Dienste des Deutschen Bundestages"
+    jahr: 2017
+    url: https://www.bundestag.de/resource/blob/510386/0ca22d9e04d7f80653a5ec8a1fa3c2ef/WD-9-003-17-pdf-data.pdf
+    art: wissenschaft
+  - id: fp-psc-fr
+    titel: "Protection sociale complémentaire des agents publics"
+    herausgeber: "Ministère de la Fonction publique, Frankreich"
+    jahr: 2025
+    url: https://www.fonction-publique.gouv.fr/etre-agent-public/ma-protection-sociale/protection-sociale-complementaire-des-agents-publics
+    art: international

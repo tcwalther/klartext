@@ -1,4 +1,8 @@
 # Die Bereiche des Themas Gesundheit. Die Reihenfolge bestimmt die Anzeige.
+- id: system
+  titel: Das System verstehen
+  kurz: "Wer ist wo versichert, wie es dazu kam, warum Beamte privat sind, und wie Deutschland im Vergleich dasteht."
+  reihenfolge: 0
 - id: finanzierung
   titel: Finanzierung
   kurz: "Wer wie viel zahlt: Beiträge, Steuern, gesetzliche und private Versicherung."

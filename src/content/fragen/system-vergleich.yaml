@@ -1,0 +1,149 @@
+# Gesundheit, Kapitel 6: Was ist gut, was ist schlecht? Recherche Stand 09.12.2026.
+bereich: system
+reihenfolge: 6
+status: entwurf
+stand: "2026-12-09"
+titel: Was macht das deutsche Gesundheitssystem gut, was schlecht?
+frage: Wie schneidet das deutsche Gesundheitssystem im internationalen Vergleich ab?
+kurz_erklaert:
+  - typ: fakt
+    text: Deutschland gibt pro Kopf mehr für Gesundheit aus als jedes andere EU-Land. Die Lebenserwartung liegt aber nur im Durchschnitt.
+    quellen: [oecd-chp-de-2025]
+  - typ: fakt
+    text: Dafür bleibt kaum jemand ohne nötige Behandlung, und Zuzahlungen sind niedrig. Beim gerechten Zugang liegt Deutschland weit vorn.
+    quellen: [oecd-hag-2025, cwf-mirror-2024]
+  - typ: fakt
+    text: Die hohen Ausgaben kommen vor allem von sehr vielen Behandlungen, nicht von hohen Preisen. Deutschland hat außerdem besonders viele Krankenhausbetten.
+    quellen: [oecd-hag-2025]
+
+pult:
+  rolle: kapitel
+  name: Was ist gut, was ist schlecht?
+  kurz: Rate, wo Deutschland bei Kosten, Lebenserwartung und Wartezeiten steht.
+  meinung: false
+
+runde:
+  texte:
+    - rolle: idee
+      titel: Viel Zugang, viel Leistung, hohe Kosten
+      text: Fachleute fassen das deutsche System oft so zusammen. Viel Zugang, viel Leistung, hohe Kosten, Ergebnisse im Mittelfeld. Prüf selbst, ob das stimmt.
+    - rolle: haken
+      titel: Was die Zahlen nicht sagen
+      text: Die Vergleiche messen das ganze System. Ob Stärken oder Schwächen am Nebeneinander von gesetzlicher und privater Versicherung liegen, zeigen sie nicht. Lebenserwartung hängt auch an Rauchen, Ernährung und Einkommen, nicht nur an Ärzten.
+      quelle: oecd-chp-de-2025
+  vergleich:
+    frage: Rate zuerst, wo Deutschland liegt. Dann siehst du die Werte.
+    fokus: Deutschland
+    kennzahlen:
+      - name: Ausgaben pro Kopf
+        einheit: US-Dollar (KKP), 2024
+        besser: neutral
+        werte:
+          - { land: USA, wert: 14885 }
+          - { land: Schweiz, wert: 9963 }
+          - { land: Deutschland, wert: 9365 }
+          - { land: Niederlande, wert: 8436 }
+          - { land: Österreich, wert: 8401 }
+          - { land: Schweden, wert: 7871 }
+          - { land: Frankreich, wert: 7367 }
+          - { land: Dänemark, wert: 7071 }
+          - { land: Großbritannien, wert: 6747 }
+          - { land: Spanien, wert: 5346 }
+        text: Deutschland gibt pro Kopf mehr aus als jedes andere EU-Land. Die Preise liegen unter dem OECD-Schnitt, die Menge der Behandlungen ist die zweithöchste nach den USA.
+        quelle: oecd-hag-2025
+      - name: Lebenserwartung
+        einheit: Jahre, 2023
+        besser: hoch
+        werte:
+          - { land: Schweiz, wert: 84.3 }
+          - { land: Spanien, wert: 84.0 }
+          - { land: Schweden, wert: 83.4 }
+          - { land: Frankreich, wert: 83.0 }
+          - { land: Niederlande, wert: 81.9 }
+          - { land: Österreich, wert: 81.9 }
+          - { land: Dänemark, wert: 81.8 }
+          - { land: Deutschland, wert: 81.1 }
+          - { land: Großbritannien, wert: 81.0 }
+          - { land: USA, wert: 78.4 }
+        text: Mit 81,1 Jahren liegt Deutschland genau im OECD-Schnitt, trotz der hohen Ausgaben.
+        quelle: oecd-hag-2025
+      - name: Behandelbare Todesfälle
+        einheit: je 100.000, 2023
+        besser: niedrig
+        werte:
+          - { land: USA, wert: 95 }
+          - { land: Großbritannien, wert: 71 }
+          - { land: Deutschland, wert: 66 }
+          - { land: Dänemark, wert: 55 }
+          - { land: Österreich, wert: 54 }
+          - { land: Spanien, wert: 50 }
+          - { land: Niederlande, wert: 49 }
+          - { land: Frankreich, wert: 48 }
+          - { land: Schweden, wert: 47 }
+          - { land: Schweiz, wert: 34 }
+        text: Todesfälle, die mit rechtzeitiger und guter Behandlung vermeidbar gewesen wären. Deutschland liegt besser als der OECD-Schnitt (77), aber hinter den meisten Nachbarn.
+        quelle: oecd-hag-2025
+      - name: Wartezeit beim Facharzt
+        einheit: "% warten ≥ 1 Monat, 2023"
+        besser: niedrig
+        werte:
+          - { land: Frankreich, wert: 65 }
+          - { land: Großbritannien, wert: 62 }
+          - { land: Schweden, wert: 59 }
+          - { land: Australien, wert: 53 }
+          - { land: Deutschland, wert: 45 }
+          - { land: USA, wert: 41 }
+          - { land: Niederlande, wert: 36 }
+          - { land: Schweiz, wert: 36 }
+        text: Deutschland liegt besser als der Schnitt der zehn befragten Länder (52 %), aber nicht vorn. Die Angaben beruhen auf einer Befragung mit teils kleinen Stichproben.
+        quelle: oecd-hag-2025
+  # Je zwei richtige und falsche Aussagen.
+  stimmt_das:
+    - aussage: Die hohen Gesundheitsausgaben in Deutschland kommen vor allem von hohen Preisen.
+      stimmt: false
+      erklaerung: Die Preise liegen unter dem OECD-Schnitt. Teuer macht vor allem die Menge, Deutschland hat nach den USA die meisten Behandlungen pro Kopf.
+      quelle: oecd-hag-2025
+    - aussage: In Deutschland bleiben besonders wenige Menschen ohne nötige Behandlung.
+      stimmt: true
+      erklaerung: 0,8 % gegenüber 3,4 % im OECD-Schnitt (2024). Ausnahme ist die Psychotherapie, dort ist der ungedeckte Bedarf hoch.
+      quelle: oecd-hag-2025
+    - aussage: Deutschland hat weniger Krankenhausbetten als der EU-Durchschnitt.
+      stimmt: false
+      erklaerung: 7,7 Betten je 1.000 Einwohner, im EU-Schnitt 5,1. Nur Bulgarien hat mehr. Es gibt auch 40 % mehr Krankenhausfälle als im EU-Schnitt.
+      quelle: oecd-chp-de-2025
+    - aussage: Bei einem internationalen Vergleich von zehn Ländern landete Deutschland insgesamt fast ganz hinten.
+      stimmt: true
+      erklaerung: Platz 9 von 10 beim Commonwealth Fund 2024, vor den USA. Beim gerechten Zugang aber Platz 2, beim Zugang Platz 3.
+      quelle: cwf-mirror-2024
+
+erklaerung:
+  - typ: fakt
+    text: Laut OECD und European Observatory hat Deutschland nahezu universellen Versicherungsschutz, einen großzügigen Leistungskatalog und geringe Zuzahlungen, aber viele vermeidbare Krankenhausaufnahmen und die höchsten Arzneimittelausgaben der EU.
+    quellen: [oecd-chp-de-2025]
+  - typ: fakt
+    text: Deutschland hat 7,7 Krankenhausbetten je 1.000 Einwohner, der OECD-Schnitt liegt bei 4,2. Die Zahl der vermeidbaren Krankenhausaufnahmen ist fast doppelt so hoch wie im OECD-Schnitt.
+    quellen: [oecd-hag-2025]
+
+zielkonflikte:
+  - typ: wertung
+    text: Ein System, das viel und für alle leistet, ist teuer. Wer sparen will, muss sagen, worauf er verzichtet, etwa auf Krankenhäuser in der Nähe, schnelle Termine oder freie Arztwahl.
+
+quellen:
+  - id: oecd-chp-de-2025
+    titel: "State of Health in the EU – Country Health Profile 2025: Germany"
+    herausgeber: "OECD / European Observatory on Health Systems and Policies"
+    jahr: 2025
+    url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/country-health-profile-2025-country-notes_7e72146d/germany_51f2550b/a5911973-en.pdf
+    art: international
+  - id: oecd-hag-2025
+    titel: "Health at a Glance 2025: OECD Indicators (inkl. StatLink-Excel Abb. 3.1, 3.6, 5.1–5.3, 5.13, 7.1, 7.4, 7.6, 7.7, 7.9, 8.4, 8.13)"
+    herausgeber: "OECD"
+    jahr: 2025
+    url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/health-at-a-glance-2025_a894f72e/8f9e3f98-en.pdf
+    art: international
+  - id: cwf-mirror-2024
+    titel: "Mirror, Mirror 2024: A Portrait of the Failing U.S. Health System"
+    herausgeber: "Commonwealth Fund (Blumenthal u. a.)"
+    jahr: 2024
+    url: https://www.commonwealthfund.org/sites/default/files/2024-09/Blumenthal_mirror_mirror_2024_final_v2.pdf
+    art: international

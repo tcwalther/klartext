@@ -11,7 +11,7 @@ type Props = {
 const label = { fakt: 'Fakt', schaetzung: 'Schätzung', wertung: 'Wertung', position: 'Position' } as const;
 
 export default function FragenFlow({ fragen, bereiche }: Props) {
-  const { antworten, geladen } = useAntworten();
+  const { antworten, runden, geladen } = useAntworten();
   const [index, setIndex] = useState<number | null>(null);
   const [mehr, setMehr] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -22,7 +22,7 @@ export default function FragenFlow({ fragen, bereiche }: Props) {
     const p = new URLSearchParams(location.search);
     const byFrage = fragen.findIndex((f) => f.id === p.get('frage'));
     const byBereich = fragen.findIndex((f) => f.bereich === p.get('bereich'));
-    const offen = fragen.findIndex((f) => !antworten[f.id]);
+    const offen = fragen.findIndex((f) => !antworten[f.id] && !runden[f.id]?.fertig);
     setIndex(byFrage >= 0 ? byFrage : byBereich >= 0 ? byBereich : offen >= 0 ? offen : fragen.length);
   }, [geladen]);
 

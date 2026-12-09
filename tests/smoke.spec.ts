@@ -56,13 +56,15 @@ test('alle Fragen- und „Genau wissen“-Seiten laden, nichts wird abgeschnitte
 
 test('Durchlauf: führt zur ersten offenen Runde, am Ende zum Feedback', async ({ page }) => {
   await page.goto('/gesundheit/fragen/');
-  await expect(page).toHaveURL(/\/gesundheit\/finanzierung-[a-z-]+\/$/);
+  await expect(page).toHaveURL(/\/gesundheit\/system-wer\/$/);
   await expect(page.locator('section.karte')).toBeVisible();
 
-  // Alle Runden beantwortet: Der Durchlauf zeigt das Ende mit Feedback-Link
+  // Alles erledigt: Kapitel ohne Meinungsfrage gelten als fertig, Runden als beantwortet
   await page.evaluate(() => {
-    const ids = ['finanzierung-versicherungssystem', 'finanzierung-kostenanstieg', 'finanzierung-kassenvielfalt'];
+    const ids = ['finanzierung-versicherungssystem', 'finanzierung-kostenanstieg', 'finanzierung-kassenvielfalt', 'system-beamte'];
+    const fertig = ['system-wer', 'system-geschichte', 'system-alltag', 'system-ausland', 'system-vergleich'];
     localStorage.setItem('klartext:antworten:v1', JSON.stringify(Object.fromEntries(ids.map((id) => [id, { wahl: 'egal', zeit: 1 }]))));
+    localStorage.setItem('klartext:runden:v1', JSON.stringify(Object.fromEntries(fertig.map((id) => [id, { ergebnisse: {}, fertig: true }]))));
   });
   await page.goto('/gesundheit/fragen/');
   await page.getByRole('link', { name: /Feedback/ }).click();
@@ -271,4 +273,45 @@ test('Wohnen: Helga als Eigentümerin, Berlin gegen Stockholm', async ({ page })
   await expect(karte).toContainText('Davon gehen für den Wechsel drauf: 44.990 €');
   await karte.getByRole('button', { name: 'Stockholm' }).click();
   await expect(karte).toContainText('Davon gehen für den Wechsel drauf: 7.650 €');
+});
+
+test('Gesundheit: 100 Menschen, Zeitreise und Ländervergleich', async ({ page }) => {
+  const fehler: string[] = [];
+  page.on('pageerror', (e) => fehler.push(e.message));
+  await page.goto('/gesundheit/system-wer/');
+  const karte = page.locator('section.karte');
+  await page.getByRole('button', { name: /Weiter/ }).click();
+  await karte.locator('input[type=range]').fill('11');
+  await karte.getByRole('button', { name: 'Auflösen' }).click();
+  await expect(karte).toContainText('Gut geschätzt');
+  await expect(karte).toContainText('6 privat mit Beihilfe');
+
+  await page.goto('/gesundheit/system-geschichte/');
+  await page.getByRole('button', { name: /Weiter/ }).click();
+  await expect(karte.getByRole('button', { name: /Erst raten/ })).toBeDisabled();
+  await karte.getByRole('button', { name: /Alle Arbeiter/ }).click();
+  await expect(karte).toContainText('Bismarcks Krankenversicherung');
+  await karte.getByRole('button', { name: /^Weiter: 1883/ }).click();
+  await expect(karte).toContainText('Wer zahlte damals');
+
+  await page.goto('/gesundheit/system-vergleich/');
+  await page.getByRole('button', { name: /Weiter/ }).click();
+  await karte.getByRole('button', { name: 'In der Mitte' }).click();
+  await expect(karte).toContainText('Deutschland liegt eher bei den höchsten Werten');
+  expect(fehler).toEqual([]);
+});
+
+test('Gesundheit: Beitragsrechner zeigt, warum Beamte privat sind', async ({ page }) => {
+  await page.goto('/gesundheit/system-beamte/');
+  const karte = page.locator('section.karte');
+  await karte.getByRole('button', { name: /Weiß ich noch nicht/ }).click();
+  await page.waitForTimeout(350);
+  await page.getByRole('button', { name: /Weiter/ }).click();
+  // Tim, Beamter, 4.500 €: voller ermäßigter Beitrag 16,9 %
+  await expect(karte).toContainText('761 €');
+  await karte.getByRole('checkbox').check();
+  await expect(karte).toContainText('380 €');
+  await karte.getByRole('button', { name: /Familie Kaya/ }).click();
+  await expect(karte).toContainText('Nicht erlaubt');
+  await expect(karte).toContainText('Die 2 Kinder sind kostenlos mitversichert');
 });

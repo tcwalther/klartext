@@ -1,0 +1,125 @@
+# Gesundheit, Kapitel 4: Zwei Systeme, ein Arzt. Recherche Stand 09.12.2026.
+bereich: system
+reihenfolge: 4
+status: entwurf
+stand: "2026-12-09"
+titel: Was bedeutet das Nebeneinander für Patienten und Praxen?
+frage: Wie wirkt sich das Nebeneinander von gesetzlicher und privater Versicherung im Alltag aus?
+kurz_erklaert:
+  - typ: fakt
+    text: Für Privatpatienten rechnen Ärzte nach einer eigenen Gebührenordnung ab, meist mit höheren Sätzen. Patienten bekommen eine Rechnung und lassen sie sich erstatten.
+    quellen: [goae-5]
+  - typ: fakt
+    text: In einem Feldversuch bekamen Privatversicherte einen planbaren Facharzttermin im Schnitt nach 12 Tagen, gesetzlich Versicherte nach 25.
+    quellen: [werbeck-2021]
+  - typ: schaetzung
+    text: Laut dem Institut der Privatversicherer stammen rund 22 % der Einnahmen der Arztpraxen von Privatversicherten, obwohl sie nur gut 10 % der Patienten sind.
+    quellen: [wip-mehrumsatz-2026]
+    unsicherheit: Rechnung eines Instituts der Privatversicherer, unabhängig nicht nachgeprüft.
+
+pult:
+  rolle: kapitel
+  name: Zwei Systeme, ein Arzt
+  kurz: Was der Unterschied im Wartezimmer, auf der Rechnung und für die Praxis bedeutet.
+  meinung: false
+
+runde:
+  texte:
+    - rolle: idee
+      titel: Dieselbe Praxis, zwei Preislisten
+      text: Gesetzlich und privat Versicherte gehen zu denselben Ärzten. Die Praxis bekommt für sie aber unterschiedlich viel Geld. Für gesetzlich Versicherte gibt es Punkte, die über die Kassenärztliche Vereinigung bezahlt werden, oft mit Budget. Für Privatpatienten schreibt die Praxis eine Rechnung nach einer eigenen Gebührenordnung.
+    - rolle: haken
+      titel: Was folgt daraus, und was nicht?
+      text: Privatpatienten bekommen schneller planbare Termine. Für schlechtere Behandlungsergebnisse bei gesetzlich Versicherten gibt es aber keinen Beleg. Und das zusätzliche Geld der Privatversicherten ist kein Geschenk ans System, sondern Geld, das sie und die Beihilfe zahlen.
+      quelle: werbeck-2021
+  schaetzen:
+    - frage: Wie viel Prozent der Einnahmen einer Arztpraxis stammen im Schnitt von Privatversicherten?
+      einheit: "%"
+      min: 0
+      max: 100
+      schritt: 1
+      antwort: 22
+      aufloesung: Rund 22 % laut dem Institut der Privatversicherer, bei gut 10 % der Patienten. Gegenrechnungen gehen von einem kleineren Unterschied aus.
+      quelle: wip-mehrumsatz-2026
+    - frage: Wie viele Milliarden Euro haben private Versicherer fürs Alter ihrer Kunden zurückgelegt?
+      einheit: Mrd. €
+      min: 0
+      max: 1000
+      schritt: 5
+      antwort: 355
+      aufloesung: Gut 355 Mrd. € (2025). Das ist ungefähr so viel, wie alle gesetzlichen Kassen zusammen in einem ganzen Jahr ausgeben.
+      quelle: pkv-rechenschaftsbericht-2026
+  # Je zwei richtige und falsche Aussagen.
+  stimmt_das:
+    - aussage: Privatversicherte bekommen schneller einen Facharzttermin.
+      stimmt: true
+      erklaerung: Bei planbaren Terminen ja, im Feldversuch nach 12 statt 25 Tagen (2017/18). Beim Hausarzt und in akuten Fällen ist der Unterschied gering.
+      quelle: werbeck-2021
+    - aussage: Privatpatienten zahlen beim Arzt nie etwas selbst.
+      stimmt: false
+      erklaerung: Sie bekommen eine Rechnung, zahlen sie und reichen sie bei ihrer Versicherung und gegebenenfalls der Beihilfe ein.
+      quelle: goae-5
+    - aussage: Der Grundpreis in der Gebührenordnung für Privatpatienten wurde seit 1996 nicht erhöht.
+      stimmt: true
+      erklaerung: Der Punktwert liegt seit 1996 bei 5,82873 Cent. Ärzte und Privatversicherer haben 2026 eine neue Gebührenordnung vorgeschlagen, die Regierung muss sie noch erlassen.
+      quelle: aerzteblatt-goae-2026
+    - aussage: Wer privat versichert ist, bekommt automatisch die bessere Medizin.
+      stimmt: false
+      erklaerung: Für bessere Behandlungsergebnisse gibt es keinen Beleg. Belegt sind kürzere Wartezeiten auf planbare Termine und teils mehr Leistungen.
+      quelle: werbeck-2021
+
+erklaerung:
+  - typ: fakt
+    text: Für gesetzlich Versicherte zahlen die Kassen eine Gesamtvergütung an die Kassenärztlichen Vereinigungen. Die verteilen das Geld nach Punkten, ein großer Teil ist gedeckelt.
+    quellen: [kbv-ow-2026]
+  - typ: fakt
+    text: Neben den Ausgaben der privaten Versicherer zahlten Bund und Länder 2024 rund 19 Mrd. € Beihilfe.
+    quellen: [bt-wd-beihilfe-2025]
+
+zielkonflikte:
+  - typ: wertung
+    text: Höhere Preise für Privatpatienten bringen Praxen Geld, das sie auch für alle anderen nutzen können. Sie schaffen aber auch einen Anreiz, Privatpatienten zu bevorzugen. Wie man das bewertet, hängt davon ab, was man stärker gewichtet.
+
+quellen:
+  - id: goae-5
+    titel: "Gebührenordnung für Ärzte § 5"
+    herausgeber: "Bundesamt für Justiz"
+    jahr: 2026
+    url: https://www.gesetze-im-internet.de/go__1982/__5.html
+    art: amtlich
+  - id: werbeck-2021
+    titel: "Cream Skimming by Health Care Providers and Inequality in Health Care Access: Evidence from a Randomized Field Experiment"
+    herausgeber: "Werbeck, Wübker, Ziebarth, J Econ Behav Org 188"
+    jahr: 2021
+    url: https://doi.org/10.1016/j.jebo.2021.05.028
+    art: wissenschaft
+  - id: wip-mehrumsatz-2026
+    titel: "Mehrumsatz und Leistungsausgaben der Privatversicherten, Jahresbericht 2026"
+    herausgeber: "Wissenschaftliches Institut der PKV"
+    jahr: 2026
+    url: https://www.wip-pkv.de/fileadmin/DATEN/Dokumente/Studien_in_Buchform/WIP-2026-Mehrumsatz_und_Leistungsausgaben_der_Privatversicherten_Jahresbericht_2026.pdf
+    art: verband
+  - id: pkv-rechenschaftsbericht-2026
+    titel: "Rechenschaftsbericht 2026"
+    herausgeber: "Verband der Privaten Krankenversicherung"
+    jahr: 2026
+    url: https://www.pkv.de/fileadmin/user_upload/PKV/3_PDFs/Publikationen/PKV-Rechenschaftsbericht_2026.pdf
+    art: verband
+  - id: aerzteblatt-goae-2026
+    titel: "GOÄ-Entwurf erneut überarbeitet, Verordnungsverfahren läuft weiter"
+    herausgeber: "Deutsches Ärzteblatt"
+    jahr: 2026
+    url: https://www.aerzteblatt.de/news/goa-entwurf-erneut-uberarbeitet-verordnungsverfahren-lauft-weiter-3108be32-b2fb-48f2-ba0c-e9f18c6f4da8
+    art: presse
+  - id: kbv-ow-2026
+    titel: "Beschluss des Bewertungsausschusses (803. Sitzung): Orientierungswert 2026"
+    herausgeber: "Bewertungsausschuss (KBV/GKV-Spitzenverband)"
+    jahr: 2025
+    url: https://www.kbv.de/documents/infothek/rechtsquellen/bewertungsausschuss/gesamtverguetung/2026/ba-803-ow_2026.pdf
+    art: verband
+  - id: bt-wd-beihilfe-2025
+    titel: "Einzelfragen zu Beihilfeausgaben und zur Beihilfegewährung bei freiwillig gesetzlich versicherten Beamten (WD 6-3000-038/25)"
+    herausgeber: "Wissenschaftliche Dienste des Deutschen Bundestages"
+    jahr: 2025
+    url: https://www.bundestag.de/resource/blob/1106520/WD-6-038-25.pdf
+    art: wissenschaft

@@ -180,3 +180,13 @@ Ein Thema kann statt einzelner Runden ein Planspiel in Kapiteln sein. Jedes Kapi
 - **Der Haken** nennt die Nebenwirkung, die Befürworter gern weglassen. Jede Stellschraube hat einen, auch die, die gut klingt.
 - **Rechner sind Modelle, keine Prognosen.** Jede Annahme steht auf der Karte (etwa „Annahme, kein Durchschnittswert“ oder „abgestimmt auf die Rechnung der ARGE Kiel“). Ein Rechner darf vereinfachen, aber keine Zahl erfinden.
 - **Thesen von Nutzern und Testern sind Input, kein Inhalt.** Bevor eine Behauptung in ein Kapitel kommt, wird sie geprüft, auch gegen Gegenbelege. Beispiele aus Gesprächen (eine bestimmte Stadt, ein Bekannter) werden nicht wörtlich übernommen, wenn sie für die meisten Menschen keine Bedeutung haben.
+
+## 11. Verstehen vor Meinung (Kapitel ohne Meinungsfrage)
+
+Manche Kapitel sollen erklären, wie etwas funktioniert, bevor man darüber streitet. Sie haben keine Bauchgefühl- und Entscheidungskarte (`pult.meinung: false`) und gelten mit der Auswertung als erledigt.
+
+- **Irrtümer richtig korrigieren:** den Irrtum einmal nennen, dann den Fakt, dann den Mechanismus, warum es so ist. Korrekturen nach diesem Muster wirken nachweislich, die Sorge, eine Wiederholung des Irrtums verfestige ihn, ist kaum belegt.
+- **Erst raten, dann auflösen.** Die Vorhersage macht neugierig und zeigt einem selbst, was man falsch dachte.
+- **Eine wiederkehrende Darstellung** (etwa „Wenn Deutschland 100 Menschen wäre“) und **feste Personen** (Tim, Lena, Familie Kaya) statt abstrakter Gruppen.
+- **Debatte und Entscheidung trennen.** Wo öffentlich über das eine gestritten und politisch das andere beschlossen wird, sagt das Kapitel es ausdrücklich.
+- **Keine Erfolgsmessung behaupten, die es nicht gibt.** Für viele Fragen gibt es keine Umfrage, was die Menschen wissen. Dann schreiben wir nicht „die meisten glauben …“.

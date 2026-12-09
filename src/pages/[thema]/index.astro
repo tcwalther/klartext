@@ -52,8 +52,9 @@ const farben = ['#0b0c0c', 'var(--spiel-3)', 'var(--spiel-4)', 'var(--spiel-5)',
   // Erledigte Runden markieren (Antworten liegen nur im Browser)
   try {
     const antworten = JSON.parse(localStorage.getItem('klartext:antworten:v1') ?? '{}');
+    const runden = JSON.parse(localStorage.getItem('klartext:runden:v1') ?? '{}');
     document.querySelectorAll<HTMLElement>('.pult-karte').forEach((k) => {
-      if (antworten[k.dataset.frage ?? '']) k.querySelector('.pult-status')!.textContent = '✓ Erledigt · noch mal ansehen';
+      if (antworten[k.dataset.frage ?? ''] || runden[k.dataset.frage ?? '']?.fertig) k.querySelector('.pult-status')!.textContent = '✓ Erledigt · noch mal ansehen';
     });
   } catch {
     /* ohne Speicher bleibt alles unmarkiert */
