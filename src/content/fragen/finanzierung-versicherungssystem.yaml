@@ -47,7 +47,7 @@ optionen:
       - typ: wertung
         text: Unterschiedliche Honorare für gesetzlich und privat Versicherte können zu unterschiedlich schnellen Terminen führen. Viele empfinden das als ungerecht.
       - typ: fakt
-        text: "Der Weg in die PKV ist für viele eine Einbahnstraße: Zurück in die GKV kommt nur, wer wieder versicherungspflichtig wird, und ab 55 Jahren ist auch das praktisch ausgeschlossen. Wer im Alter hohe Prämien zahlt, kann deshalb kaum ausweichen."
+        text: "Der Weg in die PKV ist für viele eine Einbahnstraße: Zurück in die GKV kommt meist nur, wer wieder versicherungspflichtig wird. Ab 55 ist auch das in der Regel ausgeschlossen, wenn man zuvor fünf Jahre nicht gesetzlich versichert war. Wer im Alter hohe Prämien zahlt, kann deshalb kaum ausweichen."
         quellen: [iaq-wechsel-gkv-pkv]
     gewinnt: ["Wahlfreiheit für Gutverdienende, Selbstständige und Beamte", Kapitalgedeckte Altersvorsorge in der PKV, Einnahmen von Arztpraxen]
     kostet: [Breite der Finanzierungsbasis der GKV, Gleichbehandlung beim Zugang]
@@ -579,7 +579,7 @@ runde:
   stimmt_das:
     - aussage: Wer privat versichert ist, kann jederzeit zurück in die gesetzliche Kasse.
       stimmt: false
-      erklaerung: Zurück kommt nur, wer wieder versicherungspflichtig wird. Ab 55 Jahren ist auch das praktisch ausgeschlossen.
+      erklaerung: Zurück kommt meist nur, wer wieder versicherungspflichtig wird. Ab 55 geht das in der Regel nicht mehr, wenn man zuvor fünf Jahre nicht gesetzlich versichert war.
       quelle: iaq-wechsel-gkv-pkv
     - aussage: Privatversicherte bringen Arztpraxen und Kliniken zusätzliches Geld.
       stimmt: true
