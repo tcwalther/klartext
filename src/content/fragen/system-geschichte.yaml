@@ -1,4 +1,4 @@
-# Gesundheit, Kapitel 2: Wie es dazu kam. Recherche Stand 09.12.2026.
+# Gesundheit, Kapitel 2: Wie es dazu kam. Recherche Stand 09.12.2026 (zweite Recherche zur Geschichte).
 bereich: system
 reihenfolge: 2
 status: entwurf
@@ -7,103 +7,132 @@ titel: Wie kam es zu gesetzlicher und privater Versicherung?
 frage: Warum hat Deutschland zwei Krankenversicherungssysteme nebeneinander?
 kurz_erklaert:
   - typ: fakt
-    text: 1883 führte Bismarck die Krankenversicherung für Arbeiter ein, egal wie viel sie verdienten. Eine Einkommensgrenze galt nur für Angestellte.
-    quellen: [kvg-1883-wikisource]
+    text: Die heutige gesetzliche Krankenversicherung ist direkt aus Bismarcks Arbeiterversicherung von 1883 hervorgegangen. Schon damals gab es Orts-, Betriebs- und Innungskassen, aus denen AOK, BKK und IKK wurden.
+    quellen: [bt-drs-11-2237]
   - typ: fakt
-    text: Wer über der Grenze lag, sorgte selbst vor. Daraus wuchs die private Versicherung. Seit 1971 zahlen Arbeitgeber auch Privatversicherten einen Zuschuss.
-    quellen: [bpb-1971]
+    text: Wer nicht pflichtversichert war, sorgte selbst vor. So entstanden Anfang des 20. Jahrhunderts die ersten privaten Krankenversicherungen, etwa für Beamte und selbstständige Handwerker.
+    quellen: [ettelt-2020]
   - typ: fakt
-    text: Das Nebeneinander wurde nie geplant, sondern ist gewachsen. Große Reformen haben es mehrfach verändert, aber nie abgeschafft.
-    quellen: [bverfg-2009-pm]
+    text: Lange galten für Arbeiter und Angestellte verschiedene Regeln. Die letzten Unterschiede fielen erst zwischen 1989 und 2005.
+    quellen: [bverfge-82-126]
 
 pult:
   rolle: kapitel
   name: Wie es dazu kam
-  kurz: Eine Zeitreise von 1883 bis heute. Rate an jeder Station, was als Nächstes kam.
+  kurz: Von Bismarcks Arbeiterkasse zu zwei Systemen. Rate an jeder Station, was als Nächstes kam.
   meinung: false
 
 runde:
   texte:
-    - rolle: idee
-      titel: Ein System, das gewachsen ist
-      text: Niemand hat sich das deutsche Nebeneinander von gesetzlicher und privater Versicherung am Reißbrett ausgedacht. Es ist über 140 Jahre gewachsen, Schritt für Schritt. Wer die Schritte kennt, versteht, warum heute bestimmte Gruppen privat versichert sind.
+    - rolle: modell
+      titel: Arbeiter oder Angestellter?
+      text: Arbeiter arbeiteten vor allem mit den Händen und bekamen Lohn, etwa der Schlosser oder der Lagerarbeiter. Angestellte arbeiteten eher mit dem Kopf, im Büro oder als Aufsicht, und bekamen ein festes Gehalt, etwa Werkmeister, Kaufleute und Techniker. Lange galten für sie andere Regeln bei Rente, Kündigung, Lohn bei Krankheit und Krankenkasse. Genau daraus ist das deutsche Nebeneinander gewachsen.
+      quelle: bverfge-82-126
+    - rolle: haken
+      titel: Gestritten wird über das eine, beschlossen das andere
+      text: In Talkshows ging es 2026 um die Bürgerversicherung. Beschlossen hat der Bundestag etwas Kleineres mit großer Wirkung. Ab 2027 steigen Beitrags- und Wechselgrenze außerplanmäßig um 300 € im Monat. Gutverdienende zahlen dann mehr, und weniger dürfen in die private Versicherung wechseln.
+      quelle: bt-drs-21-6130
   zeitleiste:
     frage: Wie aus einer Arbeiterversicherung zwei Systeme wurden
     stationen:
       - jahr: "1883"
-        titel: Bismarcks Krankenversicherung für Arbeiter
-        text: Arbeiter in Fabriken, Bergwerken und Handwerk wurden pflichtversichert, unabhängig vom Lohn. Für Angestellte in Büro und Aufsicht galt eine Grenze von rund 6⅔ Mark am Tag. Erfasst war etwa jeder Zehnte.
+        titel: Bismarcks Krankenkasse für Arbeiter
+        text: Arbeiter in Fabriken, Bergwerken, Bau und Handwerk mussten in eine Krankenkasse, egal wie viel sie verdienten. Sie zahlten zwei Drittel, die Arbeitgeber ein Drittel. Beamte und Selbstständige blieben draußen. Erfasst war etwa jeder Zehnte.
         raten:
-          frage: Wer musste 1883 in die Krankenkasse?
+          frage: Wen versicherte die erste Krankenversicherung 1883?
           optionen:
-            - Alle Arbeiter, egal wie viel sie verdienten
-            - Nur Arbeiter unter einer Einkommensgrenze
+            - Arbeiter in Fabriken, Bergwerken und Handwerk
             - Alle Bürgerinnen und Bürger
+            - Beamte und Angestellte
           richtig: 0
         quelle: kvg-1883-wikisource
       - jahr: "1883"
-        titel: Arbeiter zahlten zwei Drittel
-        text: Die Beiträge trugen zu zwei Dritteln die Versicherten und zu einem Drittel die Arbeitgeber, nicht je zur Hälfte wie heute.
+        titel: Viele Kassen von Anfang an
+        text: Das Gesetz kannte Orts-, Betriebs-, Innungs- und Knappschaftskassen. Daraus wurden die heutigen AOK, BKK, IKK und die Knappschaft. Die gesetzliche Krankenversicherung von heute ist direkt aus dieser Arbeiterversicherung hervorgegangen.
+        quelle: bt-drs-11-2237
+      - jahr: "1884"
+        titel: Techniker gründen eine eigene Kasse
+        text: Architekten, Ingenieure und Techniker wollten nicht in die Kasse der Gesellen und Tagelöhner. Sie gründeten 1884 eine freie Hilfskasse, die die Pflicht ersetzen durfte. Daraus wurde laut eigener Darstellung die heutige Techniker Krankenkasse.
+        quelle: tk-geschichte
+      - jahr: "1905"
+        titel: Die ersten privaten Krankenversicherungen
+        text: 1905 gründeten Gemeindebeamte eine Krankenkasse, die heutige Debeka. 1907 folgte eine für selbstständige Handwerker, heute Signal Iduna. Die private Versicherung beginnt dort, wo die Pflicht nicht galt.
         raten:
-          frage: Wer zahlte damals den größeren Teil des Beitrags?
+          frage: Wer gründete 1905 eine der ersten privaten Krankenversicherungen?
           optionen:
-            - Die Arbeiter
-            - Beide je zur Hälfte
-            - Die Arbeitgeber
+            - Gemeindebeamte
+            - Fabrikbesitzer
+            - Ärzte
           richtig: 0
-        quelle: bmg-geschichte-gkv
-      - jahr: 1922–1959
-        titel: Beamte bekommen Beihilfe
-        text: Beamte waren nie Teil der Arbeiterversicherung. In den 1920er-Jahren gab es erste Notstandsbeihilfen. Das heutige Beihilfesystem beruht auf Vorschriften des Bundes von 1959.
+        quelle: debeka-od
+      - jahr: "1913"
+        titel: Angestellte bekommen eine eigene Rentenversicherung
+        text: Werkmeister, Kaufleute, Bürokräfte, Lehrer und Musiker galten als „Privatbeamte“. Sie wollten nicht in die Arbeiterversicherung und bekamen eine eigene Rentenkasse. Die Trennung von Arbeitern und Angestellten hielt sich in der Rentenversicherung bis 2005.
+        quelle: stier-somlo-1914
+      - jahr: "1914"
+        titel: Aus Hilfskassen werden Ersatzkassen
+        text: Die Reichsversicherungsordnung fasste die Krankenversicherung neu. Freie Hilfskassen durften die Pflicht nur noch als „Ersatzkassen“ ersetzen. Daraus wuchsen die heutigen Ersatzkassen, bei denen vor allem Angestellte versichert waren.
+        quelle: bt-drs-11-2237
+      - jahr: 1920er
+        titel: Die Mittelschicht versichert sich privat
+        text: Nach der Inflation wuchs die private Krankenversicherung stark. Selbstständige, Kaufleute, Freiberufler und Beamte, die nicht pflichtversichert waren, sicherten sich so ab.
+        quelle: ettelt-2020
+      - jahr: "1947"
+        titel: In der DDR eine Versicherung für alle
+        text: In der sowjetischen Zone gab es ab 1947 nur noch eine Sozialversicherung, für Arbeiter, Angestellte und Selbstständige. Private Krankenversicherung gab es dort nicht mehr. Das blieb bis 1990 so.
+        raten:
+          frage: Wie viele Krankenversicherungssysteme gab es in der DDR?
+          optionen:
+            - Eines für fast alle
+            - Zwei, wie im Westen
+            - Für jeden Betrieb eines
+          richtig: 0
+        quelle: fdgb-lexikon-sv
+      - jahr: "1959"
+        titel: Beihilfe für Beamte im Westen
+        text: Beamte waren nie Teil der Arbeiterversicherung. Nach ersten Notstandsbeihilfen in den 1920er-Jahren regelte der Bund 1959 die Beihilfe. Der Staat zahlt seither einen Teil der Arztrechnungen, den Rest versichern Beamte privat.
         quelle: bverfge-83-89
-      - jahr: "1971"
-        titel: Zuschuss auch für Privatversicherte
-        text: Die Einkommensgrenze steigt seither jedes Jahr mit den Löhnen. Und Arbeitgeber zahlen auch privat versicherten Angestellten die Hälfte des Beitrags dazu. Damit wurde die private Versicherung für Angestellte über der Grenze finanziell gleichgestellt.
+      - jahr: "1970"
+        titel: Lohn bei Krankheit auch für Arbeiter
+        text: Angestellte bekamen ihr Gehalt bei Krankheit schon lange sechs Wochen weiter. Arbeiter erst seit dem 1. Januar 1970.
         raten:
-          frage: Was bekamen privat versicherte Angestellte ab 1971?
+          frage: Seit wann bekommen Arbeiter bei Krankheit ihren Lohn vom Arbeitgeber weiter?
           optionen:
-            - Einen Zuschuss vom Arbeitgeber
-            - Nichts, sie zahlten alles selbst
-            - Einen Zuschuss vom Staat
+            - Seit 1970
+            - Seit 1919
+            - Seit 1949
           richtig: 0
+        quelle: lfzg-1969
+      - jahr: "1971"
+        titel: Arbeitgeberzuschuss auch für Privatversicherte
+        text: Die Einkommensgrenze steigt seither jedes Jahr mit den Löhnen. Und Arbeitgeber zahlen auch privat versicherten Angestellten die Hälfte des Beitrags dazu. Damit wurde die private Versicherung für Gutverdienende finanziell gleichgestellt.
         quelle: bpb-1971
       - jahr: "1989"
-        titel: Die Grenze gilt auch für Arbeiter
-        text: Bis dahin galt die Einkommensgrenze nur für Angestellte. Ein gut verdienender Arbeiter konnte nicht in die private Versicherung wechseln. Seit 1989 gilt die Grenze aus Gründen der Gleichbehandlung für alle Beschäftigten.
+        titel: Gleiche Grenze für alle
+        text: Bis 1988 mussten Arbeiter immer gesetzlich versichert sein, egal wie viel sie verdienten. Seit 1989 gilt die Einkommensgrenze für alle Beschäftigten. Die Regeln stehen seitdem im Fünften Sozialgesetzbuch.
         quelle: bt-drs-11-2237
+      - jahr: "1991"
+        titel: Das West-System gilt auch im Osten
+        text: Seit dem 1. Januar 1991 gilt das westdeutsche System auch in den neuen Ländern. Die Einheitsversicherung der DDR endete, gesetzliche Kassen und private Versicherer arbeiten seitdem in ganz Deutschland.
+        quelle: einigvtr-sgbv
       - jahr: "2009"
         titel: Versicherungspflicht für alle
         text: Seitdem muss jeder versichert sein, auch privat. Private Versicherer müssen einen Basistarif anbieten, den sie niemandem verweigern dürfen. Das Verfassungsgericht billigte das und verlangte, die Entwicklung zu beobachten.
         quelle: bverfg-2009-pm
-      - jahr: "2018"
-        titel: Hamburg öffnet die gesetzliche Kasse für Beamte
-        text: Neue Beamte können wählen, und der Staat zahlt dann die Hälfte des gesetzlichen Beitrags. Inzwischen machen das 11 Länder, der Bund nicht.
-        raten:
-          frage: Wie viele neue Hamburger Beamte wählten bis Ende 2023 die gesetzliche Kasse?
-          optionen:
-            - Rund jeder Sechste
-            - Etwa die Hälfte
-            - Fast alle
-          richtig: 0
-        quelle: wd6-038-25
-      - jahr: "2026"
-        titel: Gestritten wird über das eine, beschlossen das andere
-        text: In Talkshows ging es um die Bürgerversicherung. Beschlossen hat der Bundestag etwas Kleineres mit großer Wirkung. Ab 2027 steigen Beitrags- und Wechselgrenze außerplanmäßig um 300 € im Monat. Gutverdienende zahlen mehr, und weniger dürfen privat werden.
-        quelle: bt-drs-21-6130
   # Je zwei richtige und falsche Aussagen.
   stimmt_das:
+    - aussage: 1883 zahlten Arbeiter und Arbeitgeber den Beitrag je zur Hälfte.
+      stimmt: false
+      erklaerung: Die Arbeiter zahlten zwei Drittel, die Arbeitgeber ein Drittel. Die Teilung je zur Hälfte kam später.
+      quelle: bmg-geschichte-gkv
     - aussage: Die Beihilfe für Beamte gibt es schon seit Bismarcks Zeiten.
       stimmt: false
       erklaerung: Erste Notstandsbeihilfen gab es in den 1920er-Jahren. Das heutige System beruht auf Vorschriften von 1959.
       quelle: bverfge-83-89
-    - aussage: Bis 1989 konnte ein gut verdienender Arbeiter nicht in die private Versicherung wechseln.
+    - aussage: Bis 2005 hatten Arbeiter und Angestellte getrennte Rentenversicherungen.
       stimmt: true
-      erklaerung: Die Einkommensgrenze galt bis dahin nur für Angestellte. Arbeiter waren immer pflichtversichert.
-      quelle: bt-drs-11-2237
-    - aussage: Bismarcks Krankenversicherung erfasste schon die Hälfte der Bevölkerung.
-      stimmt: false
-      erklaerung: Es war etwa jeder Zehnte. Heute sind rund 89 % gesetzlich versichert.
-      quelle: bmg-geschichte-gkv
+      erklaerung: Erst am 1. Oktober 2005 wurden sie zur Deutschen Rentenversicherung zusammengelegt.
+      quelle: drv-orgreform-2015
     - aussage: Im Koalitionsvertrag von 2025 kommen weder Bürgerversicherung noch private Krankenversicherung vor.
       stimmt: true
       erklaerung: Beide Begriffe fehlen. Vereinbart ist eine Kommission, die bis Frühjahr 2027 Vorschläge zur Finanzierung macht.
@@ -111,8 +140,11 @@ runde:
 
 erklaerung:
   - typ: fakt
-    text: Das Gesetz von 1883 erfasste etwa 10 % der Bevölkerung.
-    quellen: [bmg-geschichte-gkv]
+    text: Die Rechtslinie reicht vom Gesetz von 1883 über die Reichsversicherungsordnung (Krankenversicherung ab 1914) bis zum Fünften Sozialgesetzbuch von 1989.
+    quellen: [bt-drs-11-2237]
+  - typ: fakt
+    text: 1990 entschied das Verfassungsgericht, dass kürzere Kündigungsfristen für Arbeiter als für Angestellte gegen den Gleichheitssatz verstoßen.
+    quellen: [bverfge-82-126]
   - typ: fakt
     text: Zwischen 2007 und 2010 durfte man erst nach drei Jahren über der Einkommensgrenze privat werden. Das Verfassungsgericht billigte das 2009 mit 5 zu 3 Stimmen, danach wurde die Frist wieder abgeschafft.
     quellen: [bverfg-2009-pm]
@@ -122,6 +154,24 @@ zielkonflikte:
     text: Wer das System ändern will, muss mit dem umgehen, was gewachsen ist. Verträge, Rücklagen und Erwartungen von Millionen Menschen beruhen auf den Regeln von gestern.
 
 quellen:
+  - id: bt-drs-11-2237
+    titel: "Entwurf eines Gesundheits-Reformgesetzes (GRG), BT-Drs. 11/2237"
+    herausgeber: "Bundesregierung / Deutscher Bundestag"
+    jahr: 1988
+    url: https://dserver.bundestag.de/btd/11/022/1102237.pdf
+    art: amtlich
+  - id: ettelt-2020
+    titel: "Statutory and private health insurance in Germany and Chile"
+    herausgeber: "Cambridge University Press"
+    jahr: 2020
+    url: https://doi.org/10.1017/9781139026468.006
+    art: wissenschaft
+  - id: bverfge-82-126
+    titel: "BVerfG, Beschluss vom 30.5.1990, 1 BvL 2/83 u. a. (Kündigungsfristen Arbeiter/Angestellte)"
+    herausgeber: "Bundesverfassungsgericht (via servat.unibe.ch)"
+    jahr: 1990
+    url: https://www.servat.unibe.ch/dfr/bv082126.html
+    art: gesetz
   - id: bt-drs-21-6130
     titel: "Entwurf eines Gesetzes zur Stabilisierung der Beitragssätze in der gesetzlichen Krankenversicherung (GKV-Beitragssatzstabilisierungsgesetz), Drucksache 21/6130"
     herausgeber: "Deutscher Bundestag"
@@ -134,12 +184,54 @@ quellen:
     jahr: 1883
     url: https://de.wikisource.org/wiki/Gesetz,_betreffend_die_Krankenversicherung_der_Arbeiter
     art: gesetz
+  - id: tk-geschichte
+    titel: "Krankenversicherung wird Pflicht – die Geburtsstunde der TK"
+    herausgeber: "Techniker Krankenkasse (Unternehmen)"
+    jahr: 2026
+    url: https://www.tk.de/techniker/unternehmensseiten/unternehmen/ueber-die-tk/krankenversicherung-wird-pflicht-die-geburtsstunde-der-tk-2012362
+    art: verband
+  - id: debeka-od
+    titel: "Ihr Team für den öffentlichen Dienst (Gründung 1905)"
+    herausgeber: "Debeka (Unternehmen)"
+    jahr: 2026
+    url: https://www.debeka.de/landingpages/sonstige/team-oeffentlicher-dienst.html
+    art: verband
+  - id: stier-somlo-1914
+    titel: "Die Angestelltenversicherung (Handbuch der Politik, Bd. 2, S. 325–329)"
+    herausgeber: "Fritz Stier-Somlo / Wikisource"
+    jahr: 1914
+    url: https://de.wikisource.org/wiki/Die_Angestelltenversicherung
+    art: wissenschaft
+  - id: fdgb-lexikon-sv
+    titel: "FDGB-Lexikon: Sozialversicherung (SV)"
+    herausgeber: "Friedrich-Ebert-Stiftung, Bibliothek"
+    jahr: 2009
+    url: https://library.fes.de/FDGB-Lexikon/texte/sachteil/s/Sozialversicherung_(SV).html
+    art: wissenschaft
+  - id: bverfge-83-89
+    titel: "BVerfG, Beschluss vom 13.11.1990, 2 BvF 3/88 (BVerfGE 83, 89) – 100%-Grenze Beihilfe"
+    herausgeber: "Bundesverfassungsgericht (via servat.unibe.ch)"
+    jahr: 1990
+    url: https://www.servat.unibe.ch/dfr/bv083089.html
+    art: gesetz
+  - id: lfzg-1969
+    titel: "Gesetz über die Fortzahlung des Arbeitsentgelts im Krankheitsfall … vom 27.7.1969 (BGBl. I S. 946)"
+    herausgeber: "Bundesamt für Justiz"
+    jahr: 1969
+    url: https://www.gesetze-im-internet.de/lfz_kvr_ndg/BJNR009469969.html
+    art: gesetz
   - id: bpb-1971
     titel: "Deutschland-Chronik: 1. Januar 1971"
     herausgeber: "Bundeszentrale für politische Bildung"
     jahr: 1971
     url: https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/131909/1-januar-1971
     art: amtlich
+  - id: einigvtr-sgbv
+    titel: "Einigungsvertrag, Anlage I Kap. VIII Sachgebiet G (SGB V im Beitrittsgebiet)"
+    herausgeber: "Bundesamt für Justiz"
+    jahr: 1990
+    url: https://www.gesetze-im-internet.de/einigvtr/BJNR208890990BJNE016900301.html
+    art: gesetz
   - id: bverfg-2009-pm
     titel: "Verfassungsbeschwerden in Sachen Private Krankenversicherung erfolglos (PM 59/2009, 1 BvR 706/08)"
     herausgeber: "Bundesverfassungsgericht"
@@ -152,24 +244,12 @@ quellen:
     jahr: 2026
     url: https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/grundprinzipien/geschichte
     art: amtlich
-  - id: bverfge-83-89
-    titel: "BVerfG, Beschluss vom 13.11.1990, 2 BvF 3/88 (BVerfGE 83, 89) – 100%-Grenze Beihilfe"
-    herausgeber: "Bundesverfassungsgericht (via servat.unibe.ch)"
-    jahr: 1990
-    url: https://www.servat.unibe.ch/dfr/bv083089.html
-    art: gesetz
-  - id: bt-drs-11-2237
-    titel: "Entwurf eines Gesundheits-Reformgesetzes (GRG), BT-Drs. 11/2237"
-    herausgeber: "Bundesregierung / Deutscher Bundestag"
-    jahr: 1988
-    url: https://dserver.bundestag.de/btd/11/022/1102237.pdf
+  - id: drv-orgreform-2015
+    titel: "Zehn Jahre Organisationsreform in der gesetzlichen Rentenversicherung"
+    herausgeber: "Deutsche Rentenversicherung"
+    jahr: 2015
+    url: https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Pressemitteilungen/Pressemitteilungen-archiv/2015/2015_10_01_zehn_jahre_orgreform
     art: amtlich
-  - id: wd6-038-25
-    titel: "Beihilfeausgaben und Beihilfegewährung bei freiwillig GKV-versicherten Beamten (WD 6 – 3000 – 038/25)"
-    herausgeber: "Wissenschaftliche Dienste des Bundestages"
-    jahr: 2025
-    url: https://www.bundestag.de/resource/blob/1106520/WD-6-038-25.pdf
-    art: wissenschaft
   - id: kov-2025
     titel: "Verantwortung für Deutschland – Koalitionsvertrag CDU, CSU und SPD, 21. Legislaturperiode"
     herausgeber: "CDU/CSU/SPD"

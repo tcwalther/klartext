@@ -278,7 +278,7 @@ const fragen = defineCollection({
                 }),
               )
               .min(3)
-              .max(8),
+              .max(14),
           })
           .optional(),
         // Ländervergleich: erst raten, wo Deutschland steht, dann die Werte

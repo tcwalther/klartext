@@ -287,12 +287,15 @@ test('Gesundheit: 100 Menschen, Zeitreise und Ländervergleich', async ({ page }
   await expect(karte).toContainText('6 privat mit Beihilfe');
 
   await page.goto('/gesundheit/system-geschichte/');
+  await expect(karte).toContainText('Arbeiter oder Angestellter?');
   await page.getByRole('button', { name: /Weiter/ }).click();
   await expect(karte.getByRole('button', { name: /Erst raten/ })).toBeDisabled();
-  await karte.getByRole('button', { name: /Alle Arbeiter/ }).click();
-  await expect(karte).toContainText('Bismarcks Krankenversicherung');
+  await karte.getByRole('button', { name: /Arbeiter in Fabriken/ }).click();
+  await expect(karte).toContainText('Bismarcks Krankenkasse für Arbeiter');
   await karte.getByRole('button', { name: /^Weiter: 1883/ }).click();
-  await expect(karte).toContainText('Wer zahlte damals');
+  await expect(karte).toContainText('Viele Kassen von Anfang an');
+  await karte.getByRole('button', { name: /^Weiter: 1884/ }).click();
+  await expect(karte).toContainText('Techniker gründen eine eigene Kasse');
 
   await page.goto('/gesundheit/system-vergleich/');
   await page.getByRole('button', { name: /Weiter/ }).click();
